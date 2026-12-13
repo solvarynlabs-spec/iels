@@ -610,6 +610,7 @@ I18N_PATTERNS.ar.push(
     ["Take the free test →", "Passer le test gratuit →", "اجتز الاختبار المجاني ←"], ["See my result →", "Voir mon résultat →", "عرض نتيجتي ←"], ["Your level:", "Votre niveau :", "مستواك:"],
     ["About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in the TOEFL preparation and Premium plans.", "Environ 1 h 30 · activez le son · micro nécessaire pour l'Expression orale. Inclus dans les offres Préparation TOEFL et Premium.", "حوالي ساعة ونصف · شغّل الصوت · الميكروفون ضروري للتحدث. متوفر في باقتي التحضير لـ TOEFL وPremium."],
     ["Take the test now →", "Passer le test maintenant →", "اجتز الاختبار الآن ←"], ["Open my course →", "Ouvrir mon cours →", "افتح درسي ←"],
+    ["Personal advice from your corrector", "Conseils personnels de votre correcteur", "نصائح شخصية من مصحّحك"],
     ["DA · free", "DA · gratuit", "دج · مجانًا"], ["Switch", "Changer", "تغيير"], ["placement test", "test de niveau", "اختبار تحديد المستوى"], ["for the placement test", "pour le test de niveau", "لاختبار تحديد المستوى"],
     ["A free placement test, then monthly plans in dinars.", "Un test de niveau gratuit, puis des abonnements mensuels en dinars.", "اختبار تحديد مستوى مجاني، ثم اشتراكات شهرية بالدينار."],
     ["Linguora is a monthly subscription paid in dinars (CIB or Edahabia), with no commitment. The placement test is free; then IELTS preparation or TOEFL preparation costs 2,500 DA a month.",

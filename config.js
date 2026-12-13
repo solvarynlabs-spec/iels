@@ -41,7 +41,7 @@ const PLANS = [
     features: ["Full course at your level: 72 corrected exercises", "The four skills, grammar and vocabulary", "2 full TOEFL iBT tests (2026 format)", "Your score out of 120 and CEFR level", "Study book, dashboard and weekly plan"],
     codeHashes: [] },
   { id: "premium", rank: 3, tracks: ["ielts", "toefl"], name: "Premium + Expert", price: 3000, tagline: "IELTS and TOEFL, with expert correctors",
-    features: ["IELTS preparation and TOEFL preparation", "Writing essays corrected by an expert", "Speaking recordings assessed by an expert", "Personal advice and messages with your corrector"],
+    features: ["IELTS preparation and TOEFL preparation", "Writing essays corrected by an expert", "Speaking recordings assessed by an expert", "Personal advice from your corrector"],
     codeHashes: [] },
   // Anciennes offres : plus vendues, gardées pour les élèves qui les ont déjà
   { id: "prep", rank: 2, tracks: ["ielts", "toefl"], name: "Full preparation", price: 2500, hidden: true, tagline: "", features: [], codeHashes: [] },
@@ -69,7 +69,7 @@ const TEACHER_PLANS = [
   { months: 3, name: "3 months", price: 8000, note: "Most chosen", best: true },
   { months: 12, name: "12 months", price: 28000, note: "Best value" }
 ];
-const TEACHER_FEATURES = ["Your teacher profile", "Correct Premium students' Writing and Speaking", "See each student's level, band and progress", "Message the students you correct", "Teacher dashboard with all your corrections"];
+const TEACHER_FEATURES = ["Your teacher profile", "Correct Premium students' Writing and Speaking", "See each student's level, band and progress", "Teacher dashboard with all your corrections"];
 
 /* =========================================================
    COMPTES ÉLÈVES (Google Cloud — « Se connecter avec Google »)

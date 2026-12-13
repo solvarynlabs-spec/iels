@@ -1888,3 +1888,4 @@ body.rtl .cmp-table th, body.rtl .cmp-table td { text-align: right; }
 @media (max-width: 1250px) { .plan-grid:has(.plan-free) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; } }
 @media (max-width: 700px) { .plan-grid:has(.plan-free) { grid-template-columns: 1fr; max-width: 520px; } }
 .plan-card.plan-free { background: var(--paper, #f6f7fb); border-style: dashed; }
+.team-grid:has(> :only-child) { grid-template-columns: minmax(0, 480px); justify-content: center; }

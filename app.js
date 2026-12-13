@@ -258,7 +258,6 @@ function updateTop() {
       ${isAdmin() ? link("admin", "grid", "Admin dashboard", null, "#141414") : ""}
       ${isAdmin() || isTeacherAcc() ? link("teach", "group", "Teacher space", null, "#0ea5e9") : ""}
       ${link("toefl", "target", "TOEFL iBT", null, "#0f6fb5")}
-      ${PROFILE ? link("messages", "group", "Messages" + (window.__unread ? ` <b class="unread-dot">${window.__unread}</b>` : ""), null, "#0ea5e9") : ""}
       ${link("rank", "trophy", "Weekly ranking", null, "#f59e0b")}
       ${link("teacher", "pen", "Teacher correction", null, "#f47b20")}
       ${link("plans", "star", planRank() ? "My plan" : "Plans", null, "#f47b20")}
@@ -2411,7 +2410,7 @@ function viewAbout() {
     <section class="sec team" style="padding-top:0">
       <div class="sec-head center reveal"><span class="eyebrow">Development</span><h2>Built by Solvarynlabs</h2><p>The platform is designed and developed by the Solvarynlabs team in ${STUDIO.city}, Algeria.</p></div>
       <div class="team-grid">
-        ${[["BENABOUD", "Roqia", "RB", "#f47b20", "#a84a08"], ["SALEM", "Abderrahim", "AS", "#0c1a40", "#24376e"]].map(([last, first, ini, c1, c2], i) => `
+        ${[["BOUDEBOUZ", "Doha", "DB", "#f47b20", "#a84a08"]].map(([last, first, ini, c1, c2], i) => `
         <article class="dev-card2 reveal" style="--d:${i * .15}s;--dc:${c1};--dc2:${c2}">
           <div class="dev-scene">${devScene(i)}</div>
           <div class="dev-medal"><span>${ini}</span></div>
@@ -3348,47 +3347,6 @@ async function fillSchool(box) {
   } catch { }
 }
 
-// ---------- 14. Messagerie ----------
-function viewMessages(withId) {
-  app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
-    <div class="chat-wrap"><aside class="chat-list" id="chatList"><p class="muted small" style="padding:14px">Loading…</p></aside>
-      <section class="chat-main" id="chatMain"><div class="chat-empty"><h3>Your messages</h3><p class="muted">Write to the teacher who corrected your work (or to your students). Choose a conversation on the left.</p></div></section></div></div>`;
-  let poll = 0; onLeave(() => clearTimeout(poll));
-  const loadList = async () => {
-    try {
-      const { chats } = await api("chatList");
-      const box = $("#chatList"); if (!box) return;
-      box.innerHTML = chats.length ? chats.map(c => `<a class="chat-item ${c.id === withId ? "on" : ""}" href="#/messages/${c.id}">${c.photo ? `<img src="${esc(c.photo)}" alt="" referrerpolicy="no-referrer">` : `<i>${initials(c.name)}</i>`}<span><b>${esc(c.name)}</b><small>${c.last ? (c.last.fromMe ? "You: " : "") + esc(c.last.body.slice(0, 40)) : roleLabel(c.role)}</small></span>${c.unread ? `<em>${c.unread}</em>` : ""}</a>`).join("")
-        : `<p class="muted small" style="padding:14px">Send your Writing or Speaking for correction first: you can then write to your teacher here.</p>`;
-    } catch (e) { $("#chatList").innerHTML = `<p class="pm-err small" style="padding:14px">${esc(e.message)}</p>`; }
-  };
-  const loadThread = async (scroll) => {
-    if (!withId) return;
-    try {
-      const d = await api("chatGet", { with: withId });
-      const main = $("#chatMain"); if (!main) return;
-      if (!$("#chatForm")) main.innerHTML = `<header class="chat-head"><b>${esc(d.with ? d.with.name : "")}</b><span class="muted small">${d.with ? roleLabel(d.with.role) : ""}</span></header><div class="chat-msgs" id="chatMsgs"></div>
-        <form class="chat-form" id="chatForm"><textarea id="chatIn" rows="2" maxlength="2000" placeholder="Write a message…" aria-label="Message"></textarea><button class="btn btn-primary">Send</button></form>`;
-      const box = $("#chatMsgs"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-      box.innerHTML = d.messages.length ? d.messages.map(m => `<div class="msg ${m.fromMe ? "me" : ""}"><p>${esc(m.body).replace(/\n/g, "<br>")}</p><time>${new Date(m.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</time></div>`).join("") : `<p class="muted small" style="text-align:center">No message yet. Say hello 👋</p>`;
-      if (scroll || atBottom) box.scrollTop = box.scrollHeight;
-      const f = $("#chatForm");
-      if (!f.dataset.bound) {
-        f.dataset.bound = "1";
-        const send = async e => { e && e.preventDefault(); const t = $("#chatIn").value.trim(); if (!t) return; $("#chatIn").value = ""; try { await api("chatSend", { to: withId, body: t }); loadThread(true); loadList(); } catch (err) { toast(err.message); } };
-        f.onsubmit = send;
-        $("#chatIn").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) send(e); };
-      }
-    } catch (e) { $("#chatMain").innerHTML = `<div class="chat-empty"><p class="pm-err">${esc(e.message)}</p></div>`; }
-  };
-  const loop = async () => { await loadThread(false); poll = setTimeout(loop, 8000); };
-  loadList(); if (withId) { loadThread(true).then(() => { poll = setTimeout(loop, 8000); }); }
-}
-async function pollUnread() {
-  if (!PROFILE) return;
-  try { const { unread } = await api("unread"); if (unread !== window.__unread) { window.__unread = unread; updateTop(); } } catch { }
-  setTimeout(pollUnread, 60000);
-}
 
 // ---------- 3. Rappel : fin de l'abonnement mensuel ----------
 function checkReminders() {
@@ -3795,7 +3753,7 @@ function viewToeflResult() {
    ========================================================= */
 const ROUTES = {
   "": viewHome, test: viewTest, result: viewResult,
-  dashboard: viewDashboard, grammar: viewGrammar, vocab: p => viewVocab(p, "cards"), toolkit: viewToolkit, books: viewBooks, book: viewBook, about: viewAbout, premium: viewPremium, plans: viewPlans, owner: viewOwner, teach: viewTeach, admin: viewAdmin, adminlogin: viewAdminLogin, messages: viewMessages, rank: viewRank, toefl: viewToefl, "toefl-test": viewToeflTest, "toefl-result": viewToeflResult, teacher: viewTeacher, login: viewLogin, signup: viewSignup, forgot: viewForgot, account: viewAccount,
+  dashboard: viewDashboard, grammar: viewGrammar, vocab: p => viewVocab(p, "cards"), toolkit: viewToolkit, books: viewBooks, book: viewBook, about: viewAbout, premium: viewPremium, plans: viewPlans, owner: viewOwner, teach: viewTeach, admin: viewAdmin, adminlogin: viewAdminLogin,  rank: viewRank, toefl: viewToefl, "toefl-test": viewToeflTest, "toefl-result": viewToeflResult, teacher: viewTeacher, login: viewLogin, signup: viewSignup, forgot: viewForgot, account: viewAccount,
   reading: viewReading, listening: viewListening, writing: viewWriting, speaking: p => viewSpeaking(p, "2"), progress: viewProgress
 };
 const NEEDS_LEVEL = ["toolkit", "dashboard", "grammar", "vocab", "reading", "listening", "writing", "speaking", "progress"];
@@ -3809,7 +3767,8 @@ function render() {
   const needsTest = ["test", "result", "toefl-test", "toefl-result"].includes(r), needsToefl = ["toefl-test", "toefl-result"].includes(r), needsPrep = NEEDS_LEVEL.includes(r) || ["books", "book"].includes(r);
   if (S.ownerTest && !fbUser) fbUser = { uid: "owner-test", displayName: "Owner Test", email: "", photoURL: "" };
   if (["teach", "admin"].includes(r) && !PROFILE) { if (r === "teach") { S.signupAs = "teacher"; toast("Create your teacher account"); location.hash = "#/signup"; } else { location.hash = "#/adminlogin"; } return; }
-  if (["messages", "rank"].includes(r) && !PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }
+  if (r === "messages") { location.hash = PROFILE ? homeForRole() : "#/"; return; } // la messagerie a été retirée
+  if (["rank"].includes(r) && !PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }
   if (r === "live") { location.hash = "#/plans"; return; } // les cours en direct ont été retirés
   if ((needsTest || needsPrep) && !fbUser) { toast("Create your free account first"); location.hash = "#/signup"; return; }
   if (needsToefl && !hasTrack("toefl") && !isTeacherAcc()) { toast("TOEFL tests are in the TOEFL preparation plan"); location.hash = "#/plans"; return; }
@@ -3846,7 +3805,7 @@ window.addEventListener("hashchange", render);
 (() => { const ref = new URLSearchParams(location.search).get("ref"); if (ref && /^R[A-Z0-9]{2,8}$/i.test(ref)) { S.refCode = ref.toUpperCase(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } } })();
 if (UI_LANG !== "en") { document.documentElement.lang = UI_LANG; document.documentElement.dir = UI_LANG === "ar" ? "rtl" : "ltr"; document.body.classList.toggle("rtl", UI_LANG === "ar"); }
 trObserver.observe(document.body, { childList: true, subtree: true });
-refreshMe().then(() => { pollUnread(); checkReminders(); setInterval(checkReminders, 5 * 60000); });
+refreshMe().then(() => { checkReminders(); setInterval(checkReminders, 5 * 60000); });
 contactFab();
 applyTheme();
 render();
