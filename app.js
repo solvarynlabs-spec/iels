@@ -334,6 +334,7 @@ document.addEventListener("click", e => {
 
 /* ---------------- Animations : titres, barre de lecture, parallaxe ---------------- */
 function splitTitles() {
+  if (UI_LANG === "ar") return; // le découpage en mots casse l'ordre des mots en arabe
   $$("h1.display", app).forEach(h => {
     if (h.dataset.split) return; h.dataset.split = 1;
     const words = h.textContent.trim().split(/\s+/);
@@ -2270,7 +2271,7 @@ function linguoraSectionsHTML() {
       <div class="bar-grid">
         ${[["01", "Cost and difficulty", "The scores needed to pass are hard to reach, and preparation is a heavy budget for a student.", "A free placement test, then monthly plans in dinars."],
            ["02", "Options that don't fit", "Global platforms are priced in dollars and explained in English only; local centres are expensive and often lack a structured method.", "A structured course, with the interface in English, French or Arabic."],
-           ["03", "No feedback", "Candidates lose most of their points in Writing and Speaking, because nobody guides them or corrects their mistakes.", "Instant automatic analysis, plus corrections by expert teachers."]]
+           ["03", "No feedback", "Candidates lose most of their points in Writing and Speaking, because nobody guides them or corrects their mistakes.", "Instant automatic analysis, plus corrections by Linguora experts."]]
           .map(([n, t, d, f], i) => `<article class="bar-card reveal" style="--d:${i * .1}s"><span class="bar-n">${n}</span><h3>${t}</h3><p>${d}</p><div class="bar-fix"><b>Linguora</b>${f}</div></article>`).join("")}
       </div>
     </section>
@@ -2303,7 +2304,7 @@ function linguoraSectionsHTML() {
       <div class="sec-head center reveal"><span class="eyebrow">Hybrid feedback</span><h2>Cracking the two hardest skills</h2><p>Speaking and Writing are where candidates lose the most points, because nobody guides them. Linguora combines two kinds of feedback.</p></div>
       <div class="hyb-grid">
         <article class="hyb-card reveal from-left"><span class="hyb-tag">Automatic · every day</span><h3>Instant correction</h3><p>Your Writing is analysed straight away on the four official criteria, and your Speaking is transcribed with your speed and hesitations measured — so you can practise every day.</p><a href="#/writing" class="link-arrow">Try Writing ${ic("arrow", "sm")}</a></article>
-        <article class="hyb-card human reveal from-right"><span class="hyb-tag">Premium · the human touch</span><h3>Expert teachers</h3><p>In the Premium plan, partner correctors and experts correct your essays and recordings in detail, with a band and personal advice for your next attempt.</p><a href="#/plans" class="link-arrow">See Premium ${ic("arrow", "sm")}</a></article>
+        <article class="hyb-card human reveal from-right"><span class="hyb-tag">Premium · the human touch</span><h3>Linguora experts</h3><p>In the Premium plan, partner correctors and experts correct your essays and recordings in detail, with a band and personal advice for your next attempt.</p><a href="#/plans" class="link-arrow">See Premium ${ic("arrow", "sm")}</a></article>
       </div>
     </section>
 
@@ -3407,7 +3408,9 @@ function adminSchools(body, created) {
 
 // ---------- 13. Langues de l'interface (English / Français / العربية) ----------
 const UI_LANGS = { en: "EN", fr: "FR", ar: "ع" };
-let UI_LANG = (() => { try { return localStorage.getItem(KEY + ":lang") || "en"; } catch { return "en"; } })();
+// langue : choix enregistré, sinon celle du navigateur (français ou arabe), sinon anglais
+const browserLang = () => { const l = ((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase(); return l === "fr" || l === "ar" ? l : "en"; };
+let UI_LANG = (() => { try { return localStorage.getItem(KEY + ":lang") || browserLang(); } catch { return browserLang(); } })();
 const I18N_ORIG = new WeakMap();
 function translateNode(root) {
   if (UI_LANG === "en" || typeof I18N === "undefined") return;
