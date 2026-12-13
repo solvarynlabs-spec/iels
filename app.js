@@ -228,7 +228,7 @@ function toggleTheme() {
 }
 
 const PAGE_TITLES = { dashboard: "Dashboard", grammar: "Grammar", vocab: "Vocabulary", reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking", progress: "My progress", toolkit: "Toolkit", books: "Collins books", book: "My study book", plans: "My plan", premium: "My plan", live: "Live classes", teach: "Teacher space", admin: "Admin", messages: "Messages", rank: "Weekly ranking", toefl: "TOEFL iBT", "toefl-test": "TOEFL test", "toefl-result": "TOEFL result", account: "My account", teacher: "Teacher correction" };
-const LOGO_SVG = `<svg class="lg-svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0c1a40"/><path d="M29.6 27.2A11.5 11.5 0 1 0 24.6 31l6 2.2-1-6z" fill="#fff"/><path d="M16.6 13.2v12.6h8.2" fill="none" stroke="#0c1a40" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 8.6a14.6 14.6 0 0 1 4.9 16.6" fill="none" stroke="#f47b20" stroke-width="3" stroke-linecap="round"/></svg>`;
+const LOGO_SVG = `<svg class="lg-svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0c1a40"/><path d="M13 9.5v19.5h14" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="square"/><rect x="24" y="9.5" width="5.5" height="5.5" fill="#f47b20"/></svg>`;
 const brandHTML = `<a href="#/" class="brand"><span class="brand-logo">${LOGO_SVG}</span><span>Lingu<b>ora</b></span></a>`;
 
 function updateTop() {
@@ -2271,7 +2271,7 @@ function linguoraSectionsHTML() {
         ${[["01", "Cost and difficulty", "The scores needed to pass are hard to reach, and preparation is a heavy budget for a student.", "Monthly plans in dinars, from 1,500 DA."],
            ["02", "Options that don't fit", "Global platforms are priced in dollars and explained in English only; local centres are expensive and often lack a structured method.", "A structured course, with the interface in English, French or Arabic."],
            ["03", "No feedback", "Candidates lose most of their points in Writing and Speaking, because nobody guides them or corrects their mistakes.", "Instant automatic analysis, plus corrections by expert teachers."]]
-          .map(([n, t, d, f], i) => `<article class="bar-card reveal" style="--d:${i * .1}s"><span class="bar-n">${n}</span><h3>${t}</h3><p>${d}</p><div class="bar-fix">${ic("check", "sm")} ${f}</div></article>`).join("")}
+          .map(([n, t, d, f], i) => `<article class="bar-card reveal" style="--d:${i * .1}s"><span class="bar-n">${n}</span><h3>${t}</h3><p>${d}</p><div class="bar-fix"><b>Linguora</b>${f}</div></article>`).join("")}
       </div>
     </section>
 
@@ -2303,7 +2303,6 @@ function linguoraSectionsHTML() {
       <div class="sec-head center reveal"><span class="eyebrow">Hybrid feedback</span><h2>Cracking the two hardest skills</h2><p>Speaking and Writing are where candidates lose the most points, because nobody guides them. Linguora combines two kinds of feedback.</p></div>
       <div class="hyb-grid">
         <article class="hyb-card reveal from-left"><span class="hyb-tag">Automatic · every day</span><h3>Instant correction</h3><p>Your Writing is analysed straight away on the four official criteria, and your Speaking is transcribed with your speed and hesitations measured — so you can practise every day.</p><a href="#/writing" class="link-arrow">Try Writing ${ic("arrow", "sm")}</a></article>
-        <div class="hyb-mid reveal zoom" aria-hidden="true">${ic("mic", "lg")}<i></i>${ic("pen", "lg")}</div>
         <article class="hyb-card human reveal from-right"><span class="hyb-tag">Premium · the human touch</span><h3>Expert teachers</h3><p>In the Premium plan, partner correctors and experts correct your essays and recordings in detail, with a band and personal advice for your next attempt.</p><a href="#/plans" class="link-arrow">See Premium ${ic("arrow", "sm")}</a></article>
       </div>
     </section>
@@ -2335,15 +2334,13 @@ function viewAbout() {
         <div class="ad-badges"><span>IELTS & TOEFL iBT</span><span>Paid in dinars</span><span>English · Français · العربية</span><span>Works on phone</span></div>
       </div>
       <div class="ad-visual">
-        <div class="ph-float ph-f1"><b>80 / 100</b><span>Mock test</span></div>
-        <div class="ph-float ph-f2"><i class="ph-dot"></i><span>TOEFL · band 4.5</span></div>
-        <div class="ph-float ph-f3"><b>✓</b><span>Writing corrected</span></div>
+        <div class="ph-float ph-f1"><b>4.5 / 6</b><span>TOEFL estimate</span></div>
         <div class="ad-phone">
           <div class="ph-notch"></div>
           <div class="ad-screen">
             <div class="ph-status"><span>9:41</span><span class="ph-icons"><i></i><i></i><i></i></span></div>
             <div class="ph-app"><span class="ph-logo">${LOGO_SVG}</span><b>Lingu<em>ora</em></b></div>
-            <div class="ph-tiles">${[["Listening", "#ec4899"], ["Reading", "#10b981"], ["Writing", "#f47b20"], ["Speaking", "#06b6d4"]].map(([t, c]) => `<span style="--c:${c}">${t}</span>`).join("")}</div>
+            <div class="ph-tiles">${[["Listening", "#f47b20"], ["Reading", "#f47b20"], ["Writing", "#f47b20"], ["Speaking", "#f47b20"]].map(([t, c]) => `<span style="--c:${c}">${t}</span>`).join("")}</div>
             <div class="ph-card"><small>Learning progress</small><svg viewBox="0 0 200 60" class="ph-chart" aria-hidden="true"><path d="M0 52 C30 50 40 38 70 36 S120 30 140 20 S180 8 200 4" fill="none" stroke="#46c86a" stroke-width="3"/><path d="M0 52 C30 50 40 38 70 36 S120 30 140 20 S180 8 200 4 V60 H0Z" fill="rgba(70,200,106,.15)"/></svg><span>Expected IELTS band 6.5</span></div>
             <div class="ph-card"><small>Practice tests</small><div class="ph-bar"><i style="width:70%"></i></div><div class="ph-bar"><i style="width:90%"></i></div></div>
             <div class="ph-cta">Continue my course →</div>
@@ -2386,8 +2383,8 @@ function viewAbout() {
     <section class="sec" style="padding-top:0">
       <div class="sec-head center reveal"><span class="eyebrow">Who it's for</span><h2>A growing demand across many groups</h2></div>
       <div class="aud-grid">
-        ${[["University students (B2C)", "Students who want to continue their studies abroad or win an international scholarship.", "🎓"], ["Academic elite", "Master's and PhD students and researchers who need a certificate for publishing and promotion.", "🔬"], ["Professionals", "Graduates and employees looking for an international job or planning to emigrate.", "💼"], ["Institutions (B2B)", "Universities and language centres looking for a digital partner to train their students.", "🏫"]]
-          .map(([t, d, e], i) => `<article class="aud-card reveal" style="--d:${i * .08}s"><span class="aud-ic">${e}</span><h3>${t}</h3><p>${d}</p></article>`).join("")}
+        ${[["University students (B2C)", "Students who want to continue their studies abroad or win an international scholarship."], ["Academic elite", "Master's and PhD students and researchers who need a certificate for publishing and promotion."], ["Professionals", "Graduates and employees looking for an international job or planning to emigrate."], ["Institutions (B2B)", "Universities and language centres looking for a digital partner to train their students."]]
+          .map(([t, d], i) => `<article class="aud-card reveal" style="--d:${i * .08}s"><span class="aud-n">0${i + 1}</span><h3>${t}</h3><p>${d}</p></article>`).join("")}
       </div>
     </section>
 
@@ -2404,8 +2401,8 @@ function viewAbout() {
       <div class="lead-cards">
         <span class="eyebrow">Vision and leadership</span>
         <h2 class="h2-sec">Academics leading the language shift in Algeria</h2>
-        <article class="lead-card reveal"><span class="lead-ic">🎓</span><div><h3>Doha Boudebouz</h3><p>Researcher and founder of the project · English / Didactics of foreign languages (Master 2).</p></div></article>
-        <article class="lead-card reveal"><span class="lead-ic">👨‍🏫</span><div><h3>Dr Karim Ayadi</h3><p>Academic supervision · Faculty of Letters and Languages, Department of English.</p></div></article>
+        <article class="lead-card reveal"><span class="lead-ic">DB</span><div><h3>Doha Boudebouz</h3><p>Researcher and founder of the project · English / Didactics of foreign languages (Master 2).</p></div></article>
+        <article class="lead-card reveal"><span class="lead-ic">KA</span><div><h3>Dr Karim Ayadi</h3><p>Academic supervision · Faculty of Letters and Languages, Department of English.</p></div></article>
         <p class="muted small">We combine academic expertise and technical innovation to build the future of education in Algeria.</p>
       </div>
     </section>
@@ -3013,8 +3010,8 @@ function viewAccount() {
     </div>
     <p class="small muted" style="margin-top:16px">Your level, scores and progress are saved in your account and loaded on every device where you log in.${lastSync ? " Last saved " + lastSync.toLocaleTimeString("en-GB") + "." : ""}</p>
     <div class="grid grid-2 acc-tools">
-      <div class="card"><h3>📱 Linguora on your phone</h3><p class="muted small">Install the app on your home screen: it opens in one tap, full screen.</p><button class="btn btn-dark btn-sm" data-install>Install the app</button></div>
-      <div class="card"><h3>🎯 TOEFL iBT too</h3><p class="muted small">Your plan includes the two TOEFL iBT practice tests (2026 format), with your band from 1 to 6 for each section.</p><a class="btn btn-dark btn-sm" href="#/toefl">Open TOEFL</a></div>
+      <div class="card"><h3>Linguora on your phone</h3><p class="muted small">Install the app on your home screen: it opens in one tap, full screen.</p><button class="btn btn-dark btn-sm" data-install>Install the app</button></div>
+      <div class="card"><h3>TOEFL iBT too</h3><p class="muted small">Your plan includes the two TOEFL iBT practice tests (2026 format), with your band from 1 to 6 for each section.</p><a class="btn btn-dark btn-sm" href="#/toefl">Open TOEFL</a></div>
     </div>
     <div id="refBox"></div><div id="schoolBox"></div>
   </div>`;

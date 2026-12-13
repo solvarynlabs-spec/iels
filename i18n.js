@@ -558,7 +558,7 @@ I18N_PATTERNS.ar.push(
     ["weeks", "semaines", "أسابيع"], ["mock test a week", "examen blanc par semaine", "اختبار تجريبي أسبوعيًا"], ["teacher corrections", "corrections par un prof", "تصحيحات الأساتذة"],
     ["Plan valid until", "Offre valable jusqu'au", "الباقة صالحة إلى غاية"], ["No end date", "Sans date de fin", "بدون تاريخ نهاية"], ["Expired", "Expirée", "منتهية"],
     ["Renew my plan →", "Renouveler mon offre →", "جدّد باقتي ←"], ["Renew", "Renouveler", "تجديد"], ["Expired · renew", "Expirée · renouveler", "منتهية · جدّد"],
-    ["🎯 TOEFL iBT too", "🎯 Le TOEFL iBT aussi", "🎯 و TOEFL iBT أيضًا"],
+    ["TOEFL iBT too", "Le TOEFL iBT aussi", "و TOEFL iBT أيضًا"],
     ["Your plan includes the two TOEFL iBT practice tests (2026 format), with your band from 1 to 6 for each section.", "Votre offre inclut les deux tests TOEFL iBT (format 2026), avec votre note de 1 à 6 par section.", "باقتك تشمل اختباري TOEFL iBT التدريبيين (صيغة 2026)، مع علامتك من 1 إلى 6 لكل قسم."],
     ["Open TOEFL", "Ouvrir le TOEFL", "افتح TOEFL"],
     ["Get a free month", "Gagnez un mois gratuit", "احصل على شهر مجاني"],
