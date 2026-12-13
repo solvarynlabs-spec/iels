@@ -1,4 +1,4 @@
-# IELTS Pro
+# Linguora
 
 An IELTS Academic practice website: a 15-minute placement test, then a personalised course from band 4 to band 8.
 

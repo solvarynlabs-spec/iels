@@ -1,5 +1,5 @@
 /* =========================================================
-   IELTS Pro — content (English)
+   Linguora — content (English)
    a = index of the correct answer (options are shuffled on screen)
    d = difficulty (1 to 4) → weighting in the placement test
    fr = French translation of each vocabulary word

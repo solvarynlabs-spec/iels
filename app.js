@@ -1,6 +1,6 @@
 "use strict";
 /* =========================================================
-   IELTS Pro — application (SPA sans dépendance)
+   Linguora — application (SPA sans dépendance)
    ========================================================= */
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -228,7 +228,8 @@ function toggleTheme() {
 }
 
 const PAGE_TITLES = { dashboard: "Dashboard", grammar: "Grammar", vocab: "Vocabulary", reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking", progress: "My progress", toolkit: "Toolkit", books: "Collins books", book: "My study book", plans: "My plan", premium: "My plan", live: "Live classes", teach: "Teacher space", admin: "Admin", messages: "Messages", rank: "Weekly ranking", toefl: "TOEFL iBT", "toefl-test": "TOEFL test", "toefl-result": "TOEFL result", account: "My account", teacher: "Teacher correction" };
-const brandHTML = `<a href="#/" class="brand"><span class="brand-logo">i</span><span>IELTS<b>Pro</b></span></a>`;
+const LOGO_SVG = `<svg class="lg-svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0c1a40"/><path d="M29.6 27.2A11.5 11.5 0 1 0 24.6 31l6 2.2-1-6z" fill="#fff"/><path d="M16.6 13.2v12.6h8.2" fill="none" stroke="#0c1a40" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 8.6a14.6 14.6 0 0 1 4.9 16.6" fill="none" stroke="#f47b20" stroke-width="3" stroke-linecap="round"/></svg>`;
+const brandHTML = `<a href="#/" class="brand"><span class="brand-logo">${LOGO_SVG}</span><span>Lingu<b>ora</b></span></a>`;
 
 function updateTop() {
   const [route, p] = location.hash.replace(/^#\/?/, "").split("/");
@@ -251,17 +252,16 @@ function updateTop() {
       ${link("dashboard", "grid", "Dashboard", null, "#8b5cf6")}
       ${link("progress", "chart", "My progress", null, "#10b981")}
       ${link("toolkit", "layers", "Toolkit", null, "#f43f5e")}
-      ${link("book", "open", "My study book", null, "#e4002b")}
-      ${link("books", "book", "Collins books", null, "#e4002b")}
+      ${link("book", "open", "My study book", null, "#f47b20")}
+      ${link("books", "book", "Collins books", null, "#f47b20")}
       <div class="side-label">Premium</div>
       ${isAdmin() ? link("admin", "grid", "Admin dashboard", null, "#141414") : ""}
       ${isAdmin() || isTeacherAcc() ? link("teach", "group", "Teacher space", null, "#0ea5e9") : ""}
       ${link("toefl", "target", "TOEFL iBT", null, "#0f6fb5")}
-      ${link("live", "play", "Live classes", null, "#e4002b")}
       ${PROFILE ? link("messages", "group", "Messages" + (window.__unread ? ` <b class="unread-dot">${window.__unread}</b>` : ""), null, "#0ea5e9") : ""}
       ${link("rank", "trophy", "Weekly ranking", null, "#f59e0b")}
-      ${link("teacher", "pen", "Teacher correction", null, "#e4002b")}
-      ${link("plans", "star", planRank() ? "My plan" : "Plans", null, "#e4002b")}
+      ${link("teacher", "pen", "Teacher correction", null, "#f47b20")}
+      ${link("plans", "star", planRank() ? "My plan" : "Plans", null, "#f47b20")}
       <div class="side-label">${L.id} modules</div>
       ${MODULES.map(m => link(m.route, m.icon, m.name, m.key, m.color)).join("")}
       <div class="side-level">
@@ -276,23 +276,23 @@ function updateTop() {
         <span class="chip-stat xp" title="Activity points">${ic("chart")}${S.xp} <span class="lbl">pts</span></span>
         ${themeBtn}${fbUser ? `<a class="avatar" href="#/account" title="My account">${initials(fbUser.displayName || fbUser.email)}</a>` : `<a class="btn btn-ghost btn-sm" href="#/login">Log in</a>`}
       </div>`;
-    $("#footer").innerHTML = `<div class="app-footer">IELTS Pro · made in Aïn Beïda by <a href="#/about">Solvarynlabs</a> · scores are estimates, not official results.</div>`;
+    $("#footer").innerHTML = `<div class="app-footer">Linguora · developed by <a href="#/about">Solvarynlabs</a> · scores are estimates, not official results.</div>`;
   } else {
     $("#sidebar").innerHTML = "";
     const onHome = route === "";
     $("#topbar").innerHTML = `${brandHTML}
-      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="toefl" class="nav-toefl">TOEFL <em>new</em></button><button data-go="live">Live classes</button>${isAdmin() ? `<button data-go="admin">Admin</button>` : isTeacherAcc() ? `<button data-go="teach">Teacher space</button>` : `<button data-go="teach">Teach</button>`}<button data-go="plans" class="nav-premium">Plans</button></nav>
+      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="toefl" class="nav-toefl">TOEFL <em>new</em></button>${isAdmin() ? `<button data-go="admin">Admin</button>` : isTeacherAcc() ? `<button data-go="teach">Teacher space</button>` : `<button data-go="teach">Teach</button>`}<button data-go="plans" class="nav-premium">Plans</button></nav>
       <div class="top-actions">${themeBtn}${fbUser ? `<a class="avatar" href="#/account" title="My account">${initials(fbUser.displayName || fbUser.email)}</a>` : `<a class="btn btn-ghost btn-sm auth-link" href="#/login">Log in</a>`}
         ${S.level ? `<a class="btn btn-dark btn-sm" href="#/dashboard">My dashboard ${ic("arrow", "sm arrow")}</a>` : route === "test" ? "" : `<a class="btn btn-primary btn-sm" href="#/test">Take the test ${ic("arrow", "sm arrow")}</a>`}
       </div>`;
     $("#footer").innerHTML = onHome ? `<footer class="site-footer"><div class="wrap">
         <div class="foot-grid">
-          <div>${brandHTML}${flagPair("foot")}<p style="max-width:320px;margin-top:14px">Complete IELTS Academic preparation: a placement test, a personalised course and progress tracking.</p></div>
+          <div>${brandHTML}${flagPair("foot")}<p style="max-width:320px;margin-top:14px">Your platform to pass IELTS and TOEFL iBT with confidence: diagnostic tests, a personalised course and mock tests.</p></div>
           <div><h4>Get started</h4><a href="#/test">Placement test</a>${S.level ? `<a href="#/dashboard">Dashboard</a>` : ""}</div>
           <div><h4>Practice</h4><button data-scroll="modules">Reading & Listening</button><button data-scroll="modules">Writing</button><button data-scroll="modules">Speaking</button></div>
-          <div><h4>Help</h4><button data-scroll="faq">FAQ</button><button data-scroll="levels">Levels</button><a href="#/about">About IELTS Pro</a></div>
+          <div><h4>Help</h4><button data-scroll="faq">FAQ</button><button data-scroll="levels">Levels</button><a href="#/about">About Linguora</a></div>
         </div>
-        <div class="foot-bottom"><span>© ${new Date().getFullYear()} IELTS Pro — made in Aïn Beïda, Algeria by <a href="#/about" style="color:#fff">Solvarynlabs</a>. An independent practice site, not affiliated with IELTS, the British Council, IDP or Cambridge.</span><span>Scores are estimates, not official results.</span></div>
+        <div class="foot-bottom"><span>© ${new Date().getFullYear()} Linguora — a start-up project from Larbi Ben M'hidi University, Oum El Bouaghi · developed by <a href="#/about" style="color:#fff">Solvarynlabs</a>. An independent practice platform, not affiliated with IELTS, ETS (TOEFL), the British Council, IDP or Cambridge.</span><span>Scores are estimates, not official results.</span></div>
       </div></footer>` : "";
   }
   bindPrefs();
@@ -568,7 +568,7 @@ function recorder(el, { maxSec = 0, label = "🎙️ Start speaking", onResult }
         <div class="metric"><div class="muted small">Speed</div><div class="v">${wpm ? wpm + " <span class='small muted'>wpm</span>" : "—"}</div></div>
         <div class="metric"><div class="muted small">Fillers</div><div class="v">${words.length ? fillers : "—"}</div></div>
       </div>
-      ${url ? `<div style="margin-top:12px"><div class="muted small">🔁 Listen back:</div><audio controls src="${url}" style="width:100%;margin-top:6px"></audio><a class="btn btn-ghost btn-sm" style="margin-top:8px" href="${url}" download="ielts-pro-speaking.webm">Download my recording</a></div>` : ""}
+      ${url ? `<div style="margin-top:12px"><div class="muted small">🔁 Listen back:</div><audio controls src="${url}" style="width:100%;margin-top:6px"></audio><a class="btn btn-ghost btn-sm" style="margin-top:8px" href="${url}" download="linguora-speaking.webm">Download my recording</a></div>` : ""}
       <ul class="feedback-list" style="margin-top:12px">
         ${words.length ? `<li>${wpm >= 100 && wpm <= 170 ? "✅" : "⚠️"} Speed ${wpm} words/min — ideally between 110 and 160.</li>
         <li>${fillers <= 3 ? "✅" : "⚠️"} ${fillers} filler(s) (um, like, you know…). ${fillers > 3 ? "Replace them with a short pause." : ""}</li>
@@ -725,23 +725,24 @@ function viewHome() {
     ["How long does it take to improve by half a band?", "It depends on your starting level and how much you study. The higher you go, the longer it takes: moving from 6.5 to 7 usually needs more work than from 5 to 5.5. Regular daily practice works better than long, occasional sessions."],
     ["Which section loses candidates the most marks?", "For most candidates it is Writing: no overview in Task 1, an unclear position in Task 2, and repeated errors (articles, plurals, prepositions). The Toolkit explains them in detail."],
     ["Does Speaking practice work in every browser?", "Voice recording works everywhere. Automatic transcription works in Chrome and Edge."],
-    ["Do I need an account?", "No. Your progress is saved in your browser. Always use the same browser to find it again."]
+    ["How much does it cost?", "Linguora is a monthly subscription paid in dinars (CIB or Edahabia), from 1,500 DA a month, with no commitment. Every plan includes IELTS and TOEFL iBT."],
+    ["Can I get explanations in Arabic or French?", "Yes. Use the 🌐 menu at the top to show the interface in English, French or Arabic. The exam content itself stays in English, like the real test."]
   ];
   app.innerHTML = `
   <div class="wrap">
     <section class="hero2">
       <div class="stagger">
-        <span class="eyebrow">IELTS Academic preparation</span>
-        <h1 class="display">Prepare for IELTS the way examiners mark it.</h1>
-        <p class="lead">A 15-minute placement test or 5 full timed tests (Listening, Reading, Grammar, Writing), then ${exercises} corrected exercises aligned with the official marking criteria, from band 4 to band 8.</p>
+        <span class="eyebrow">Linguora · IELTS & TOEFL iBT</span>
+        <h1 class="display">Your platform to pass <em>IELTS</em> and <em>TOEFL</em> with confidence.</h1>
+        <p class="lead">A digital platform designed for Algerian learners, breaking the language and cost barriers on the way to the world: a diagnostic test, ${exercises} corrected exercises in the four skills and mock tests in the real exam format — paid in dinars, with the interface in English, French or Arabic.</p>
         <div class="row" style="margin-top:30px">
           ${has ? `<a class="btn btn-primary btn-lg" href="#/dashboard">Continue my course ${ic("arrow", "arrow")}</a><a class="btn btn-ghost btn-lg" href="#/test">Take a full test</a>`
                 : `<a class="btn btn-primary btn-lg" href="#/test">Take the placement test ${ic("arrow", "arrow")}</a><a class="btn btn-ghost btn-lg" href="#/test">5 full tests</a>`}
         </div>
         <div class="hero-facts">
-          <div><b>5</b><span>full timed placement tests</span></div>
+          <div><b>2</b><span>tracks: IELTS and TOEFL iBT</span></div>
           <div><b>${exercises}</b><span>corrected exercises</span></div>
-          <div><b>4</b><span>official criteria analysed</span></div>
+          <div><b>1 500</b><span>DA a month, from</span></div>
         </div>
       </div>
       <div class="hero-visual">
@@ -763,6 +764,8 @@ function viewHome() {
     </section>
 
 
+${linguoraSectionsHTML()}
+
     <section class="toefl-band reveal">
       <div class="tb-badge">NEW</div>
       <div class="tb-copy"><span class="eyebrow">TOEFL iBT · 2026 format</span><h2>Preparing for TOEFL too?</h2>
@@ -773,9 +776,9 @@ function viewHome() {
 
     <section class="route reveal">
       <div class="route-copy">
-        <span class="eyebrow">From Algeria to the UK</span>
-        <h2>Your path to a British university starts here</h2>
-        <p>IELTS Pro is built for Algerian students preparing for study in the United Kingdom: an English-only course, real exam formats and British English audio.</p>
+        <span class="eyebrow">From Algeria to the world</span>
+        <h2>Your path to a university abroad starts here</h2>
+        <p>Linguora is built for Algerian students, researchers and professionals who need a recognised English certificate for scholarships, university admission and international jobs.</p>
         <div class="route-facts">
           <div><b>≈ 1,850 km</b><span>Aïn Beïda → London</span></div>
           <div><b>6.0 – 7.0</b><span>band most UK universities ask for</span></div>
@@ -800,7 +803,7 @@ function viewHome() {
     </section>
     <a class="made-strip reveal" href="#/about">
       ${stampSVG("stampStrip")}
-      <div><b>Made in Aïn Beïda, Algeria — by Solvarynlabs</b><span>A free IELTS coach designed and built in eastern Algeria. Discover the project and share it with your friends.</span></div>
+      <div><b>A start-up project — Larbi Ben M'hidi University, Oum El Bouaghi</b><span>Master 2 · Didactics of foreign languages. Discover the vision and the team behind Linguora.</span></div>
       <span class="btn btn-primary">Discover ${ic("arrow", "arrow")}</span>
     </a>
   </div>
@@ -1196,7 +1199,7 @@ function viewResult() {
             <button class="btn btn-ghost btn-lg" id="certBtn">${ic("trophy", "sm")} My certificate</button>
           </div>
           ${planRank() >= 2 ? `<p class="small muted" style="margin:12px 0 0">Your ${L.id} course is now open. We start with your weakest skill.</p>`
-            : `<div class="plan-upsell"><b>Want to prepare for the exam at level ${L.id}?</b><span>Upgrade to IELTS preparation to open your ${L.id} course: 72 corrected exercises, your study book and a 7-day plan.</span><a class="btn btn-primary btn-sm" href="#/plans">Upgrade ${ic("arrow", "sm arrow")}</a></div>`}
+            : `<div class="plan-upsell"><b>Want to prepare for the exam at level ${L.id}?</b><span>Upgrade to Full preparation to open your ${L.id} course: 72 corrected exercises, your study book and a 7-day plan.</span><a class="btn btn-primary btn-sm" href="#/plans">Upgrade ${ic("arrow", "sm arrow")}</a></div>`}
         </div>
       </div>
     </div>
@@ -2012,8 +2015,8 @@ function viewBooks() {
   app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
     ${pageHero("vocab", "Revise with books", "Collins English for IELTS", "A guide to the Collins books for IELTS: which one to choose for your level, what each covers, and how to use it with the exercises on this site.",
       `<div class="hero-timer"><div class="small">My reading list</div><span class="timer">${done}/${owned || 0}</span></div>`)}
-    <div class="free-books"><div class="sec-head" style="margin-bottom:20px"><span class="eyebrow">Free</span><h2>IELTS Pro study books — free for every level</h2><p>Read online or save as PDF. Your placement test tells you which one to start with.</p></div>
-      <div class="fb-grid">${LEVELS.map(l => `<a class="fb-card" href="#/book/${l.id}" style="--bc:${BOOK_COLORS[l.id]}"><div class="b3-cover small"><span>IELTS Pro · free</span><b>${l.id}</b><em>${l.name}</em></div><div><b>${l.id} study book</b><span>Band ${l.band} · ${S.placement && S.placement.level === l.id ? "recommended for you" : buildBook(l).length + " chapters"}</span></div></a>`).join("")}</div></div>
+    <div class="free-books"><div class="sec-head" style="margin-bottom:20px"><span class="eyebrow">Free</span><h2>Linguora study books — free for every level</h2><p>Read online or save as PDF. Your placement test tells you which one to start with.</p></div>
+      <div class="fb-grid">${LEVELS.map(l => `<a class="fb-card" href="#/book/${l.id}" style="--bc:${BOOK_COLORS[l.id]}"><div class="b3-cover small"><span>Linguora · free</span><b>${l.id}</b><em>${l.name}</em></div><div><b>${l.id} study book</b><span>Band ${l.band} · ${S.placement && S.placement.level === l.id ? "recommended for you" : buildBook(l).length + " chapters"}</span></div></a>`).join("")}</div></div>
     <h2 class="paid-title">Collins English for IELTS <span>(paid books, optional)</span></h2>
     <div class="books-intro">
       <p>These books are sold by the publisher HarperCollins and are not included on this site. Use the links to see each book on <b>collins.co.uk</b>. Mark the ones you have so you can track your progress.</p>
@@ -2066,7 +2069,7 @@ function viewBooks() {
 }
 
 
-/* ---------------- Livres de révision gratuits (IELTS Pro) ---------------- */
+/* ---------------- Livres de révision gratuits (Linguora) ---------------- */
 const FREE_RESOURCES = [
   ["IELTS — official preparation resources", "Free sample questions and practice materials from the IELTS partners.", "https://ielts.org/take-a-test/preparation-resources"],
   ["IDP IELTS — Prepare", "Free practice tests, videos and preparation tips.", "https://ielts.idp.com/prepare"],
@@ -2082,7 +2085,7 @@ function buildBook(L) {
   const shuffled = qs => qs.map((q, k) => { if (q.noShuffle) return q; const order = q.o.map((_, i) => i); const rot = (k * 3 + 1) % order.length; const o = order.slice(rot).concat(order.slice(0, rot)); return { ...q, o: o.map(i => q.o[i]), a: o.indexOf(q.a) }; });
 
   ch.push({ kicker: "Welcome", title: `Your ${L.id} study book`, html: `
-    <p class="lead-p">This free book goes with the <b>${L.id} — ${L.name}</b> course on IELTS Pro (band ${L.band}). Your target is <b>band ${L.target.toFixed(1)}</b>.</p>
+    <p class="lead-p">This free book goes with the <b>${L.id} — ${L.name}</b> course on Linguora (band ${L.band}). Your target is <b>band ${L.target.toFixed(1)}</b>.</p>
     <p>${esc(L.goal)}</p>
     <h3>How to use this book</h3>
     <ol><li>Read one chapter a day, in order.</li><li>Do the exercises <b>before</b> opening the answers.</li><li>After each chapter, do the matching exercise on the site to check your progress.</li><li>Keep a notebook of new words and your own mistakes.</li></ol>
@@ -2146,7 +2149,7 @@ function buildBook(L) {
   ch.push({ kicker: "Next steps", title: "Free official resources", html: `
     <p>When you finish this book, take a full practice test in exam conditions. These resources are <b>free</b>:</p>
     <div class="res-list">${FREE_RESOURCES.map(([t, d, u]) => `<a class="res" href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span><small>${u.replace(/^https:\/\//, "")}</small></a>`).join("")}</div>
-    <p>Then come back to IELTS Pro, finish every exercise of your level at 70% and move up to the next level.</p>` });
+    <p>Then come back to Linguora, finish every exercise of your level at 70% and move up to the next level.</p>` });
   return ch;
 }
 
@@ -2159,7 +2162,7 @@ function viewBook(p) {
   const color = BOOK_COLORS[L.id];
   app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
     <div class="book-top" style="--bc:${color}">
-      <div class="book-3d"><div class="b3-cover"><span>IELTS Pro · free study book</span><b>${L.id}</b><em>${L.name}</em><small>Band ${L.band} → ${L.target.toFixed(1)}</small></div></div>
+      <div class="book-3d"><div class="b3-cover"><span>Linguora · free study book</span><b>${L.id}</b><em>${L.name}</em><small>Band ${L.band} → ${L.target.toFixed(1)}</small></div></div>
       <div>
         <span class="eyebrow">Free study book</span><h1 class="book-h1">${L.id} — ${L.name}</h1>
         <p class="muted">${chapters.length} chapters · grammar, vocabulary, the four skills, model answers and an answer key. Free to read online or save as PDF.</p>
@@ -2200,7 +2203,7 @@ function viewBook(p) {
   const key = e => { if (e.target.matches("input,textarea")) return; if (e.key === "ArrowRight") $("#bkNext").click(); if (e.key === "ArrowLeft" && cur > 0) $("#bkPrev").click(); };
   document.addEventListener("keydown", key); onLeave(() => document.removeEventListener("keydown", key));
   $("#bkPdf").onclick = () => {
-    $("#printBook").innerHTML = `<div class="pb-cover" style="--bc:${color}"><span>IELTS Pro · free study book</span><h1>${L.id} — ${L.name}</h1><p>Band ${L.band} → target ${L.target.toFixed(1)}</p></div>` +
+    $("#printBook").innerHTML = `<div class="pb-cover" style="--bc:${color}"><span>Linguora · free study book</span><h1>${L.id} — ${L.name}</h1><p>Band ${L.band} → target ${L.target.toFixed(1)}</p></div>` +
       chapters.map((c, i) => `<section class="pb-ch"><div class="sheet-kicker">Chapter ${i + 1} · ${esc(c.kicker)}</div><h2>${esc(c.title)}</h2>${c.html}</section>`).join("");
     $$("#printBook details").forEach(d => d.open = true);
     toast("Choose “Save as PDF” in the print window");
@@ -2251,36 +2254,99 @@ function devScene(i) {
   </svg>`;
 }
 
+const DZ_PATH = "M384 291 L323 329.4 L271.5 369 L246.4 378 L226.7 379.9 L226.5 367.1 L218.3 363.8 L207.2 358.1 L202.9 348.6 L142.9 304.7 L82.9 260.7 L16 211.9 L16.3 208 L16.3 206.7 L16.2 182.8 L44.9 167.9 L62.7 164.8 L77.2 159.4 L84 149.3 L104.9 141.4 L105.6 126.4 L115.9 124.7 L124 117.2 L147.2 113.8 L150.5 106 L145.8 101.7 L139.7 80.5 L138.6 68.2 L131.9 55.3 L149 44.3 L168.2 40.8 L179.5 32.5 L196.6 26.3 L226.8 22.7 L256.2 21.1 L265.2 24.1 L281.9 16.2 L300.9 16 L308.2 20.7 L320.3 19.5 L316.7 29.8 L319.5 49 L315.4 65.6 L304.4 76.9 L306 92.1 L320.5 104.1 L320.7 108.9 L331.6 117.1 L339.2 153.2 L345 171 L345.9 180.4 L342.8 196.8 L344.1 206 L341.8 217 L343.4 229.7 L336.3 238.1 L346.8 252.8 L347.5 261.5 L353.8 272.7 L362.1 269 L376.2 278.4 L384 291 Z";
+/* ---------- Sections de l'accueil reprises de la présentation Linguora ---------- */
+function linguoraSectionsHTML() {
+  const Y = `<span class="cmp y">✓ Yes</span>`, N = t => `<span class="cmp n">✕ ${t || "No"}</span>`, P = t => `<span class="cmp p">− ${t || "Partly"}</span>`;
+  const rows = [
+    ["Pay in dinars, at a fair price", Y, N("Dollars"), N("Expensive"), N("Expensive"), Y],
+    ["Explanations in your language (Arabic / French)", Y, N("English only"), P(), P(), P()],
+    ["Organised digital content, always available", Y, Y, N(), N(), N()],
+    ["Feedback on Writing and Speaking", Y, Y, P("Limited"), Y, N()]
+  ];
+  return `
+    <section class="sec lg-barriers" id="why">
+      <div class="sec-head reveal"><span class="eyebrow">Why Linguora</span><h2>Three walls between Algerian learners and their score</h2><p>Linguora was designed to break each of them.</p></div>
+      <div class="bar-grid">
+        ${[["01", "Cost and difficulty", "The scores needed to pass are hard to reach, and preparation is a heavy budget for a student.", "Monthly plans in dinars, from 1,500 DA."],
+           ["02", "Options that don't fit", "Global platforms are priced in dollars and explained in English only; local centres are expensive and often lack a structured method.", "A structured course, with the interface in English, French or Arabic."],
+           ["03", "No feedback", "Candidates lose most of their points in Writing and Speaking, because nobody guides them or corrects their mistakes.", "Instant automatic analysis, plus corrections by expert teachers."]]
+          .map(([n, t, d, f], i) => `<article class="bar-card reveal" style="--d:${i * .1}s"><span class="bar-n">${n}</span><h3>${t}</h3><p>${d}</p><div class="bar-fix">${ic("check", "sm")} ${f}</div></article>`).join("")}
+      </div>
+    </section>
+
+    <section class="sec lg-tracks" id="tracks" style="padding-top:0">
+      <div class="sec-head reveal"><span class="eyebrow">Two parallel tracks</span><h2>One platform, built to international test standards</h2><p>Two complete, independent tracks to prepare for IELTS and for TOEFL iBT.</p></div>
+      <div class="track-grid">
+        <article class="track-card t-ielts reveal from-left"><h3>IELTS</h3><ol>
+          <li><b>Diagnostic test</b><span>A precise placement test, or 5 full timed tests, to find your current level and band.</span></li>
+          <li><b>Focused training in the four skills</b><span>Reading, Listening, Writing and Speaking at your level, with grammar and vocabulary.</span></li>
+          <li><b>Full mock tests</b><span>The real exam format and the real time pressure.</span></li></ol>
+          <a class="btn btn-white" href="#/test">Start the IELTS track ${ic("arrow", "sm arrow")}</a></article>
+        <article class="track-card t-toefl reveal from-right"><h3>TOEFL iBT</h3><ol>
+          <li><b>Standard diagnostic test</b><span>Your band from 1 to 6 for each section, like the new 2026 test.</span></li>
+          <li><b>Training units in the four skills</b><span>The 12 new task types: Complete the Words, Build a Sentence, Listen and Repeat…</span></li>
+          <li><b>Interactive mock tests</b><span>A simulation of the TOEFL digital test environment, with a timer for each section.</span></li></ol>
+          <a class="btn btn-white" href="#/toefl">Start the TOEFL track ${ic("arrow", "sm arrow")}</a></article>
+      </div>
+    </section>
+
+    <section class="sec lg-journey" style="padding-top:0">
+      <div class="sec-head reveal"><span class="eyebrow">The learner's journey</span><h2>5 steps, from zero to fully ready</h2></div>
+      <ol class="journey">
+        ${[["Sign up and assess", "Take a diagnostic test to know exactly where you start."], ["Set your goal", "Choose your test (IELTS or TOEFL) and the score your university or job asks for."], ["Your personal plan", "Get a weekly study plan that fits your pace."], ["Train", "Work on the four skills at your level, with every exercise corrected."], ["Track and measure", "See your expected score all along, to be sure you are ready before the official exam."]]
+          .map(([t, d], i) => `<li class="reveal" style="--d:${i * .08}s"><span class="j-n">${i + 1}</span><div><b>Step ${i + 1} · ${t}</b><p>${d}</p></div></li>`).join("")}
+      </ol>
+    </section>
+
+    <section class="sec lg-hybrid" style="padding-top:0">
+      <div class="sec-head center reveal"><span class="eyebrow">Hybrid feedback</span><h2>Cracking the two hardest skills</h2><p>Speaking and Writing are where candidates lose the most points, because nobody guides them. Linguora combines two kinds of feedback.</p></div>
+      <div class="hyb-grid">
+        <article class="hyb-card reveal from-left"><span class="hyb-tag">Automatic · every day</span><h3>Instant correction</h3><p>Your Writing is analysed straight away on the four official criteria, and your Speaking is transcribed with your speed and hesitations measured — so you can practise every day.</p><a href="#/writing" class="link-arrow">Try Writing ${ic("arrow", "sm")}</a></article>
+        <div class="hyb-mid reveal zoom" aria-hidden="true">${ic("mic", "lg")}<i></i>${ic("pen", "lg")}</div>
+        <article class="hyb-card human reveal from-right"><span class="hyb-tag">Premium · the human touch</span><h3>Expert teachers</h3><p>In the Premium plan, partner correctors and experts correct your essays and recordings in detail, with a band and personal advice for your next attempt.</p><a href="#/plans" class="link-arrow">See Premium ${ic("arrow", "sm")}</a></article>
+      </div>
+    </section>
+
+    <section class="sec lg-compare" style="padding-top:0">
+      <div class="sec-head reveal"><span class="eyebrow">Compare</span><h2>How Linguora compares with the alternatives</h2></div>
+      <div class="cmp-wrap reveal"><table class="cmp-table">
+        <thead><tr><th>What matters</th><th class="cmp-us">Linguora</th><th>Global platforms</th><th>Language institutes</th><th>Private lessons</th><th>YouTube</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) => `<td class="${i === 0 ? "cmp-us" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+    </section>`;
+}
+
 function viewAbout() {
-  const exercises = LEVELS.reduce((n, l) => n + allItemsCount(l), 0);
-  const share = encodeURIComponent(`IELTS Pro — find your IELTS level and prepare for the exam, made in Aïn Beïda by Solvarynlabs: ${SITE_URL}`);
+  const share = encodeURIComponent(`Linguora — your platform to pass IELTS and TOEFL with confidence: ${SITE_URL}`);
   app.innerHTML = `
   <section class="ad-hero">
-    <div class="ad-bg" aria-hidden="true">${["IELTS", "BAND 7", "READING", "WRITING", "SPEAKING", "LISTENING", "UK"].map((w, i) => `<span style="--i:${i}">${w}</span>`).join("")}</div>
+    <div class="ad-bg" aria-hidden="true">${["IELTS", "TOEFL", "READING", "WRITING", "SPEAKING", "LISTENING", "B2 · C1"].map((w, i) => `<span style="--i:${i}">${w}</span>`).join("")}</div>
     <div class="ad-glow" aria-hidden="true"></div>
     <div class="wrap ad-hero-in">
       <div class="ad-copy">
-        <h1 class="display ad-title">Your <em>IELTS coach</em>, in your pocket.</h1>
-        <p class="ad-lead">Find your real level, follow the course made for it and practise with real teachers in live video classes. Built by <b>${STUDIO.name}</b> for every student who wants to study in the UK and beyond.</p>
+        <span class="eyebrow" style="color:#fff">A start-up project · Larbi Ben M'hidi University</span>
+        <h1 class="display ad-title"><em>Linguora</em>: your gateway to the world.</h1>
+        <p class="ad-lead">A digital platform designed for Algerian learners, breaking the language and cost barriers to pass IELTS and TOEFL with confidence.</p>
         <div class="row" style="margin-top:28px">
-          <a class="btn btn-white btn-lg" href="#/test">Take the placement test ${ic("arrow", "arrow")}</a>
-          <button class="btn btn-outline-white btn-lg" data-scroll="share">${ic("play", "sm")} Watch the video</button>
+          <a class="btn btn-white btn-lg" href="#/test">Start with a diagnostic test ${ic("arrow", "arrow")}</a>
+          <button class="btn btn-outline-white btn-lg" data-scroll="team">Meet the team</button>
         </div>
-        <div class="ad-badges"><span>5 full timed tests</span><span>Live video classes</span><span>Works on phone</span><span>British English</span></div>
+        <div class="ad-badges"><span>IELTS & TOEFL iBT</span><span>Paid in dinars</span><span>English · Français · العربية</span><span>Works on phone</span></div>
       </div>
       <div class="ad-visual">
-        <div class="ph-float ph-f1"><b>Band 7.0</b><span>Overall score</span></div>
-        <div class="ph-float ph-f2"><i class="ph-dot"></i><span>Live class · 17:00</span></div>
+        <div class="ph-float ph-f1"><b>80 / 100</b><span>Mock test</span></div>
+        <div class="ph-float ph-f2"><i class="ph-dot"></i><span>TOEFL · band 4.5</span></div>
         <div class="ph-float ph-f3"><b>✓</b><span>Writing corrected</span></div>
         <div class="ad-phone">
           <div class="ph-notch"></div>
           <div class="ad-screen">
             <div class="ph-status"><span>9:41</span><span class="ph-icons"><i></i><i></i><i></i></span></div>
-            <div class="ph-app"><span class="ph-logo">i</span><b>IELTS<em>Pro</em></b><span class="ph-live">● LIVE</span></div>
-            <div class="ph-video"><video id="heroVid" src="assets/ielts-pro-promo.mp4" poster="assets/ielts-pro-promo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="IELTS Pro promotional video"></video>
-              <button class="ph-sound" id="heroSound" aria-label="Turn the sound on">🔇</button></div>
-            <div class="ph-card"><small>Your level</small><b>B2 · band 6.5</b><div class="ph-bar"><i></i></div><span>Target band 7.0</span></div>
-            <div class="ph-cta">Start my course →</div>
+            <div class="ph-app"><span class="ph-logo">${LOGO_SVG}</span><b>Lingu<em>ora</em></b></div>
+            <div class="ph-tiles">${[["Listening", "#ec4899"], ["Reading", "#10b981"], ["Writing", "#f47b20"], ["Speaking", "#06b6d4"]].map(([t, c]) => `<span style="--c:${c}">${t}</span>`).join("")}</div>
+            <div class="ph-card"><small>Learning progress</small><svg viewBox="0 0 200 60" class="ph-chart" aria-hidden="true"><path d="M0 52 C30 50 40 38 70 36 S120 30 140 20 S180 8 200 4" fill="none" stroke="#46c86a" stroke-width="3"/><path d="M0 52 C30 50 40 38 70 36 S120 30 140 20 S180 8 200 4 V60 H0Z" fill="rgba(70,200,106,.15)"/></svg><span>Expected IELTS band 6.5</span></div>
+            <div class="ph-card"><small>Practice tests</small><div class="ph-bar"><i style="width:70%"></i></div><div class="ph-bar"><i style="width:90%"></i></div></div>
+            <div class="ph-cta">Continue my course →</div>
           </div>
           <div class="ph-shine"></div>
         </div>
@@ -2290,46 +2356,64 @@ function viewAbout() {
 
   <div class="wrap">
     <section class="ad-strip reveal">
-      ${[["5", "full timed placement tests"], [String(exercises), "corrected exercises"], ["Live", "video classes with teachers"], ["4", "study books"]].map(([n, l], i) => `<div style="--d:${i * .08}s"><b>${n}</b><span>${l}</span></div>`).join("")}
+      ${[["27,675", "Algerian students in France in 2024-2025 (Campus France)"], ["+1,600", "academic programmes taught in English in France alone"], ["2", "tracks: IELTS and TOEFL iBT"], ["1 500", "DA a month, from"]].map(([n, l], i) => `<div style="--d:${i * .08}s"><b>${n}</b><span>${l}</span></div>`).join("")}
     </section>
 
     <section class="sec ad-where">
       <div class="reveal from-left">
-        <span class="eyebrow">Where it's made</span>
-        <h2 class="h2-sec">From ${STUDIO.city} to the world</h2>
-        <p class="muted">${STUDIO.name} is a small studio based in <b>${STUDIO.city}</b> (${STUDIO.region}), in eastern Algeria. We built IELTS Pro because good IELTS preparation is often expensive and hard to find. Our goal: give every Algerian student a serious, affordable way to reach band 6.5 and 7 — the score most UK universities ask for.</p>
-        <ul class="ad-list"><li>Designed and developed in ${STUDIO.city}</li><li>Content written for IELTS Academic, in English</li><li>Open to everyone, everywhere</li></ul>
-        <a class="btn btn-ghost" href="${STUDIO.github}" target="_blank" rel="noopener">${STUDIO.name} on GitHub ${ic("arrow", "sm arrow")}</a>
+        <span class="eyebrow">The opportunity</span>
+        <h2 class="h2-sec">Algeria's strategic shift to English</h2>
+        <p class="muted">Algeria is officially moving towards English in its schools and universities. Students and researchers urgently need recognised certificates to win scholarships, get into universities and find international jobs. Linguora answers this demand with a serious, affordable preparation, designed for the Algerian learner.</p>
+        <ul class="ad-list"><li>A complete, structured course in the four skills</li><li>Explanations available in Arabic and French</li><li>Light digital content that works even on a weak connection</li></ul>
       </div>
       <div class="ad-map reveal from-right">
-        <div class="map-head"><span class="flag">${flagDZ()}</span><div><b>Aïn Beïda</b><span>Oum El Bouaghi · Algeria · 35.80° N, 7.39° E</span></div></div>
-        <svg viewBox="-10 -14 420 420" class="map-svg" aria-label="Map of Algeria showing Aïn Beïda in the north-east">
+        <div class="map-head"><span class="flag">${flagDZ()}</span><div><b>Oum El Bouaghi</b><span>Larbi Ben M'hidi University · Algeria</span></div></div>
+        <svg viewBox="-10 -14 420 420" class="map-svg" aria-label="Map of Algeria showing Oum El Bouaghi in the north-east">
           <text x="200" y="2" text-anchor="middle" class="sea-label">MEDITERRANEAN SEA</text>
-          <path class="dz-shape" d="M384 291 L323 329.4 L271.5 369 L246.4 378 L226.7 379.9 L226.5 367.1 L218.3 363.8 L207.2 358.1 L202.9 348.6 L142.9 304.7 L82.9 260.7 L16 211.9 L16.3 208 L16.3 206.7 L16.2 182.8 L44.9 167.9 L62.7 164.8 L77.2 159.4 L84 149.3 L104.9 141.4 L105.6 126.4 L115.9 124.7 L124 117.2 L147.2 113.8 L150.5 106 L145.8 101.7 L139.7 80.5 L138.6 68.2 L131.9 55.3 L149 44.3 L168.2 40.8 L179.5 32.5 L196.6 26.3 L226.8 22.7 L256.2 21.1 L265.2 24.1 L281.9 16.2 L300.9 16 L308.2 20.7 L320.3 19.5 L316.7 29.8 L319.5 49 L315.4 65.6 L304.4 76.9 L306 92.1 L320.5 104.1 L320.7 108.9 L331.6 117.1 L339.2 153.2 L345 171 L345.9 180.4 L342.8 196.8 L344.1 206 L341.8 217 L343.4 229.7 L336.3 238.1 L346.8 252.8 L347.5 261.5 L353.8 272.7 L362.1 269 L376.2 278.4 L384 291 Z"/>
+          <path class="dz-shape" d="${DZ_PATH}"/>
           <text x="215" y="235" text-anchor="middle" class="map-name">ALGERIA</text>
           <circle cx="224.9" cy="23.3" r="4" class="city-dot"/>
           <text x="219" y="40" text-anchor="end" class="city-label">Algiers</text>
-          <circle class="pin-pulse" cx="302" cy="42.6" r="9"/>
-          <circle class="pin-pulse p2" cx="302" cy="42.6" r="9"/>
-          <circle cx="302" cy="42.6" r="6.5" fill="var(--red)" stroke="#fff" stroke-width="2.5"/>
-          <g class="pin-tag"><rect x="318" y="48" width="86" height="26" rx="3"/><text x="361" y="66" text-anchor="middle">Aïn Beïda</text></g>
+          <circle class="pin-pulse" cx="298" cy="40" r="9"/>
+          <circle class="pin-pulse p2" cx="298" cy="40" r="9"/>
+          <circle cx="298" cy="40" r="6.5" fill="var(--red)" stroke="#fff" stroke-width="2.5"/>
+          <g class="pin-tag"><rect x="306" y="48" width="104" height="26" rx="3"/><text x="358" y="66" text-anchor="middle">Oum El Bouaghi</text></g>
         </svg>
         <p class="map-src">Borders: Natural Earth (public domain).</p>
       </div>
     </section>
 
     <section class="sec" style="padding-top:0">
-      <div class="sec-head center reveal"><span class="eyebrow">What you get</span><h2>Everything to pass IELTS, in one place</h2></div>
+      <div class="sec-head center reveal"><span class="eyebrow">Who it's for</span><h2>A growing demand across many groups</h2></div>
+      <div class="aud-grid">
+        ${[["University students (B2C)", "Students who want to continue their studies abroad or win an international scholarship.", "🎓"], ["Academic elite", "Master's and PhD students and researchers who need a certificate for publishing and promotion.", "🔬"], ["Professionals", "Graduates and employees looking for an international job or planning to emigrate.", "💼"], ["Institutions (B2B)", "Universities and language centres looking for a digital partner to train their students.", "🏫"]]
+          .map(([t, d, e], i) => `<article class="aud-card reveal" style="--d:${i * .08}s"><span class="aud-ic">${e}</span><h3>${t}</h3><p>${d}</p></article>`).join("")}
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0">
+      <div class="sec-head center reveal"><span class="eyebrow">Impact</span><h2>More than a platform</h2></div>
       <div class="ad-feats">
-        ${[["01", "Placement test", "21 questions, 15 minutes, your estimated band and your level."], ["02", "Personal course", "Grammar, vocabulary, Reading, Listening, Writing and Speaking at your level."], ["03", "Free study books", "One book per level, readable online or saved as PDF."], ["04", "Writing analysis", "Your essays checked on the four official criteria, with model answers."], ["05", "Speaking practice", "Cue cards, timer, live transcription and your own recording."], ["06", "Score calculator", "See how each section changes your overall band."]]
+        ${[["01", "Supporting the national vision", "Following the State's strategy to strengthen English in education and scientific research."], ["02", "Creating economic value", "Qualified local jobs: trainers, correctors, EdTech developers and content experts."], ["03", "Empowering individuals", "Opening the doors of study, scholarships and work, while saving time and money on the way to the required score."]]
           .map(([n, t, d], i) => `<div class="ad-feat reveal" style="--d:${(i % 3) * .1}s"><span>${n}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}
       </div>
     </section>
 
-    <section class="sec team" id="team" style="padding-top:0">
-      <div class="sec-head center reveal"><span class="eyebrow">The team</span><h2>Meet the developers</h2><p>IELTS Pro is designed and developed by the Solvarynlabs team in Aïn Beïda, Algeria.</p></div>
+    <section class="sec lg-vision" id="team" style="padding-top:0">
+      <div class="vision-quote reveal from-left"><p>“For Linguora to become the leading platform in Algeria, and the safe gateway for students and researchers to the world.”</p><span>Our vision</span></div>
+      <div class="lead-cards">
+        <span class="eyebrow">Vision and leadership</span>
+        <h2 class="h2-sec">Academics leading the language shift in Algeria</h2>
+        <article class="lead-card reveal"><span class="lead-ic">🎓</span><div><h3>Doha Boudebouz</h3><p>Researcher and founder of the project · English / Didactics of foreign languages (Master 2).</p></div></article>
+        <article class="lead-card reveal"><span class="lead-ic">👨‍🏫</span><div><h3>Dr Karim Ayadi</h3><p>Academic supervision · Faculty of Letters and Languages, Department of English.</p></div></article>
+        <p class="muted small">We combine academic expertise and technical innovation to build the future of education in Algeria.</p>
+      </div>
+    </section>
+
+    <section class="sec team" style="padding-top:0">
+      <div class="sec-head center reveal"><span class="eyebrow">Development</span><h2>Built by Solvarynlabs</h2><p>The platform is designed and developed by the Solvarynlabs team in ${STUDIO.city}, Algeria.</p></div>
       <div class="team-grid">
-        ${[["BENABOUD", "Roqia", "RB", "#e4002b", "#7a0017"], ["SALEM", "Abderrahim", "AS", "#141414", "#3a3a3a"]].map(([last, first, ini, c1, c2], i) => `
+        ${[["BENABOUD", "Roqia", "RB", "#f47b20", "#a84a08"], ["SALEM", "Abderrahim", "AS", "#0c1a40", "#24376e"]].map(([last, first, ini, c1, c2], i) => `
         <article class="dev-card2 reveal" style="--d:${i * .15}s;--dc:${c1};--dc2:${c2}">
           <div class="dev-scene">${devScene(i)}</div>
           <div class="dev-medal"><span>${ini}</span></div>
@@ -2337,29 +2421,23 @@ function viewAbout() {
             <span class="dev-role">Developer · ${STUDIO.name}</span>
             <h3><span class="dev-first">${first}</span> <span class="dev-last">${last}</span></h3>
             <p class="dev-place"><span class="flag">${flagDZ()}</span> ${STUDIO.city}, ${STUDIO.country}</p>
-            <div class="dev-line"><span>0${i + 1}</span><i></i><span>IELTS Pro</span></div>
+            <div class="dev-line"><span>0${i + 1}</span><i></i><span>Linguora</span></div>
           </div>
         </article>`).join("")}
       </div>
     </section>
 
     <section class="sec ad-share" id="share" style="padding-top:0">
-      <div class="ad-poster-wrap ad-video-wrap reveal zoom">
-        <video id="promoVid" src="assets/ielts-pro-promo.mp4" poster="assets/ielts-pro-promo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="IELTS Pro promotional video"></video>
-        <button class="vid-sound" id="vidSound" aria-label="Turn the sound on"><span class="vs-ic">🔇</span><span class="vs-txt">Tap for sound</span></button>
-        <button class="vid-toggle" id="vidToggle" aria-label="Pause the video">❚❚</button>
-        <canvas id="poster" width="1080" height="1080" hidden></canvas>
-      </div>
+      <div class="ad-poster-wrap reveal zoom"><canvas id="poster" width="1080" height="1080"></canvas></div>
       <div class="reveal">
         <span class="eyebrow">Spread the word</span>
-        <h2 class="h2-sec">Share IELTS Pro</h2>
-        <p class="muted">Help a friend, a cousin or your classmates prepare for IELTS. Download the video or the poster for Instagram, Facebook, TikTok or WhatsApp status, or share the link directly.</p>
+        <h2 class="h2-sec">Share Linguora</h2>
+        <p class="muted">Help a friend, a cousin or your classmates prepare for IELTS or TOEFL. Download the poster for Instagram, Facebook, TikTok or WhatsApp status, or share the link directly.</p>
         <div class="share-grid">
-          <a class="share-btn" href="assets/ielts-pro-promo.mp4" download="ielts-pro-solvarynlabs.mp4"><b>Download video</b><span>MP4 · 1080 × 1080 · 16 s · with music</span></a>
           <button class="share-btn" id="dlPoster"><b>Download poster</b><span>PNG · 1080 × 1080</span></button>
           <a class="share-btn" href="https://wa.me/?text=${share}" target="_blank" rel="noopener"><b>WhatsApp</b><span>Send to a contact</span></a>
           <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}" target="_blank" rel="noopener"><b>Facebook</b><span>Share on your page</span></a>
-          <a class="share-btn" href="https://t.me/share/url?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent("IELTS Pro — find your IELTS level and prepare for the exam, made in Aïn Beïda by Solvarynlabs")}" target="_blank" rel="noopener"><b>Telegram</b><span>Share in a group</span></a>
+          <a class="share-btn" href="https://t.me/share/url?url=${encodeURIComponent(SITE_URL)}&text=${share}" target="_blank" rel="noopener"><b>Telegram</b><span>Share in a group</span></a>
           <button class="share-btn" id="copyLink"><b>Copy link</b><span>${SITE_URL.replace("https://", "")}</span></button>
         </div>
       </div>
@@ -2368,36 +2446,15 @@ function viewAbout() {
     <section class="cta-band reveal zoom">
       <img src="${photo("friends", 1600)}" alt="" loading="lazy">
       <div>
-        <span class="eyebrow" style="color:#fff">IELTS Pro · by ${STUDIO.name}</span>
-        <h2>Made in ${STUDIO.city}. Built for your future.</h2>
-        <p>Create your account, find your level and start the course for your level.</p>
-        <div class="row" style="margin-top:24px"><a class="btn btn-white btn-lg" href="#/test">Take the test ${ic("arrow", "arrow")}</a></div>
+        <span class="eyebrow" style="color:#fff">Linguora</span>
+        <h2>Your score, your scholarship, your future.</h2>
+        <p>Create your account, take the diagnostic test and start the course for your level.</p>
+        <div class="row" style="margin-top:24px"><a class="btn btn-white btn-lg" href="#/test">Take the test ${ic("arrow", "arrow")}</a><a class="btn btn-outline-white btn-lg" href="#/toefl">TOEFL iBT</a></div>
       </div>
     </section>
   </div>`;
   drawPoster($("#poster"));
-  const hv = $("#heroVid"), hs = $("#heroSound");
-  if (hv && hs) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) hv.pause();
-    hs.onclick = () => { hv.muted = !hv.muted; if (!hv.muted) { hv.currentTime = 0; hv.play(); } hs.textContent = hv.muted ? "🔇" : "🔊"; hs.setAttribute("aria-label", hv.muted ? "Turn the sound on" : "Turn the sound off"); };
-    onLeave(() => hv.pause());
-  }
-  const vid = $("#promoVid"), vt = $("#vidToggle");
-  if (vid && vt) {
-    vt.onclick = () => { if (vid.paused) { vid.play(); vt.textContent = "❚❚"; vt.setAttribute("aria-label", "Pause the video"); } else { vid.pause(); vt.textContent = "▶"; vt.setAttribute("aria-label", "Play the video"); } };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { vid.pause(); vid.removeAttribute("autoplay"); vt.textContent = "▶"; }
-    const vs = $("#vidSound");
-    vs.onclick = () => {
-      vid.muted = !vid.muted;
-      if (!vid.muted) { vid.currentTime = 0; vid.play(); vt.textContent = "❚❚"; }
-      vs.classList.toggle("on", !vid.muted);
-      vs.querySelector(".vs-ic").textContent = vid.muted ? "🔇" : "🔊";
-      vs.querySelector(".vs-txt").textContent = vid.muted ? "Tap for sound" : "Sound on";
-      vs.setAttribute("aria-label", vid.muted ? "Turn the sound on" : "Turn the sound off");
-    };
-    onLeave(() => { vid.pause(); });
-  }
-  $("#dlPoster").onclick = () => { const a = document.createElement("a"); a.download = "ielts-pro-solvarynlabs.png"; a.href = $("#poster").toDataURL("image/png"); a.click(); toast("Poster downloaded"); };
+  $("#dlPoster").onclick = () => { const a = document.createElement("a"); a.download = "linguora.png"; a.href = $("#poster").toDataURL("image/png"); a.click(); toast("Poster downloaded"); };
   $("#copyLink").onclick = async () => { try { await navigator.clipboard.writeText(SITE_URL); toast("Link copied"); } catch { toast(SITE_URL); } };
 }
 
@@ -2405,15 +2462,16 @@ function viewAbout() {
 function drawPoster(c) {
   if (!c) return;
   const x = c.getContext("2d"), W = 1080, F = "Barlow, Arial, sans-serif";
-  x.fillStyle = "#e4002b"; x.fillRect(0, 0, W, W);
-  x.fillStyle = "#141414"; x.beginPath(); x.moveTo(0, 700); x.lineTo(W, 560); x.lineTo(W, W); x.lineTo(0, W); x.fill();
+  x.fillStyle = "#0c1a40"; x.fillRect(0, 0, W, W);
+  x.fillStyle = "#f47b20"; x.beginPath(); x.moveTo(0, 700); x.lineTo(W, 560); x.lineTo(W, W); x.lineTo(0, W); x.fill();
   // grands mots en filigrane
   x.save(); x.globalAlpha = .1; x.fillStyle = "#fff"; x.font = `800 150px ${F}`;
   ["READING", "WRITING", "SPEAKING"].forEach((w, i) => x.fillText(w, -40 + i * 60, 210 + i * 150)); x.restore();
   x.fillStyle = "#fff"; x.font = `800 46px ${F}`; x.fillText("ONLINE · IN ENGLISH", 80, 120);
-  x.font = `800 190px ${F}`; x.fillText("IELTS", 70, 330); x.fillText("PRO", 70, 500);
-  x.font = `600 46px ${F}`; x.fillText("Placement test · 72 exercises", 80, 580);
-  x.fillText("5 full tests · Band 7 method", 80, 640);
+  x.font = `800 170px ${F}`; x.fillText("Linguora", 70, 330);
+  x.font = `700 56px ${F}`; x.fillStyle = "#f9a35f"; x.fillText("IELTS · TOEFL iBT", 80, 420);
+  x.fillStyle = "#fff"; x.font = `600 46px ${F}`; x.fillText("Diagnostic test · 4 skills", 80, 540);
+  x.fillText("Mock tests · paid in dinars", 80, 600);
   // drapeau algérien
   const fx = 80, fy = 780, fw = 150, fh = 100;
   x.fillStyle = "#006233"; x.fillRect(fx, fy, fw / 2, fh); x.fillStyle = "#fff"; x.fillRect(fx + fw / 2, fy, fw / 2, fh);
@@ -2421,8 +2479,8 @@ function drawPoster(c) {
   x.fillStyle = "#fff"; x.beginPath(); x.arc(fx + fw / 2 + 8, fy + fh / 2, 25, 0, Math.PI * 2); x.fill();
   x.fillStyle = "#d21034"; x.beginPath();
   for (let i = 0; i < 10; i++) { const r = i % 2 ? 7 : 16, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(fx + fw / 2 + 18 + Math.cos(a) * r, fy + fh / 2 + Math.sin(a) * r); } x.fill();
-  x.fillStyle = "#fff"; x.font = `800 54px ${F}`; x.fillText("Made in Aïn Beïda", 260, 830);
-  x.font = `600 40px ${F}`; x.fillStyle = "#ffb3c0"; x.fillText("by Solvarynlabs", 260, 880);
+  x.fillStyle = "#fff"; x.font = `800 50px ${F}`; x.fillText("For Algerian learners", 260, 830);
+  x.font = `600 40px ${F}`; x.fillStyle = "#0c1a40"; x.fillText("from 1 500 DA / month", 260, 880);
   x.fillStyle = "#fff"; x.font = `700 38px ${F}`; x.fillText(SITE_URL.replace("https://", ""), 80, 1000);
 }
 
@@ -2434,10 +2492,7 @@ const planOf = id => PLAN_LIST.find(p => p.id === id);
 // Rang de l'offre active : 0 = aucune, 1 = niveau, 2 = préparation, 3 = préparation + professeur
 const planRank = () => S.ownerTest || isAdmin() ? 3 : PROFILE && planOf(PROFILE.plan) ? planOf(PROFILE.plan).rank : 0;
 const isPremium = () => planRank() >= 3;
-const LIVE_LIST = typeof LIVE_PACKS !== "undefined" ? LIVE_PACKS : [];
-const LC = typeof LIVE_CONFIG !== "undefined" ? LIVE_CONFIG : { teacher: "Your teacher", minutes: 60, closedDays: [5], slots: ["17:00"], roomBase: "https://meet.jit.si/" };
-const offerOf = id => planOf(id) || LIVE_LIST.find(p => p.id === id);
-const liveState = () => (S.live = S.live || { credits: 0, sessions: [], used: [] });
+const offerOf = id => planOf(id);
 const money = n => `${Number(n).toLocaleString("fr-FR").replace(/\s/g, " ")} ${PC.currency}`;
 const priceTxt = () => `${PC.price.toLocaleString("fr-FR").replace(/ /g, " ")} ${PC.currency}`;
 async function sha256Hex(txt) {
@@ -2505,7 +2560,7 @@ function watchOrder(ref, box) {
       const d = await api("checkOrder", { ref });
       if (d.order.status === "paid") {
         setProfile(d.profile); S.pendingOrder = null; save(); confetti();
-        if (box) box.innerHTML = `<b>✓ Payment confirmed — your purchase is active!</b><span>${d.order.kind === "live" ? `<a href="#/live">Book your live class →</a>` : d.order.kind === "teacher" ? `<a href="#/teach">Open my teacher space →</a>` : `<a href="${S.level ? "#/dashboard" : "#/test"}">Continue →</a>`}</span>`;
+        if (box) box.innerHTML = `<b>✓ Payment confirmed — your purchase is active!</b><span>${d.order.kind === "teacher" ? `<a href="#/teach">Open my teacher space →</a>` : `<a href="${S.level ? "#/dashboard" : "#/test"}">Continue →</a>`}</span>`;
         toast("Payment confirmed!"); updateTop(); return;
       }
     } catch { }
@@ -2528,74 +2583,54 @@ function viewPlans(p) {
     <section class="plans-head fade-in">
       <span class="eyebrow">${name ? `Welcome, ${esc(name)}` : "Choose your plan"}</span>
       <h1 class="display">What do you want to do?</h1>
-      <p class="lead">Only want your IELTS band? Or want to prepare for the exam at your level? Choose a plan: you take the test right after, and the course for your level opens automatically.</p>
+      <p class="lead">A monthly subscription in dinars, with no commitment. Only want your IELTS or TOEFL level? Or want to prepare at your level? Choose a plan: you take the test right after, and the course for your level opens automatically.</p>
       <p class="plan-both">✅ Every plan includes <b>IELTS and TOEFL iBT</b> — the two TOEFL practice tests (2026 format) are included. <a href="#/toefl">See TOEFL →</a></p>
-      ${cur ? `<div class="plan-current">${ic("check", "sm")} Your plan: <b>${esc(cur.name)}</b> ${PROFILE.plan_since ? " · since " + new Date(PROFILE.plan_since).toLocaleDateString("en-GB") : ""}${!S.level ? ` · <a href="#/test">Take the test now →</a>` : ` · <a href="#/dashboard">Open my course →</a>`}</div>` : ""}
+      ${cur ? `<div class="plan-current">${ic("check", "sm")} Your plan: <b>${esc(cur.name)}</b> ${PROFILE.plan_until ? " · until " + new Date(PROFILE.plan_until).toLocaleDateString("en-GB") : PROFILE.plan_since ? " · since " + new Date(PROFILE.plan_since).toLocaleDateString("en-GB") : ""}${!S.level ? ` · <a href="#/test">Take the test now →</a>` : ` · <a href="#/dashboard">Open my course →</a>`}</div>` : ""}
     </section>
 
     <section class="plan-grid">
       ${PLAN_LIST.map((pl, i) => {
         const owned = rank >= pl.rank, upgrade = rank > 0 && !owned;
         return `<article class="plan-card ${pl.best ? "best" : ""} ${owned ? "owned" : ""}" style="--d:${i * .08}s">
-          ${pl.best ? `<span class="plan-badge">Most chosen</span>` : ""}
+          ${pl.best ? `<span class="plan-badge">Most chosen</span>` : ""}${PROFILE && PROFILE.plan_expired === pl.id && !PROFILE.plan ? `<span class="plan-badge plan-exp">Expired · renew</span>` : ""}
           <h3>${esc(pl.name)}</h3>
           <p class="plan-tag">${esc(pl.tagline)}</p>
-          <div class="plan-price">${Number(pl.price).toLocaleString("fr-FR").replace(/\s/g, " ")}<small>${PC.currency}</small></div>
-          <span class="plan-note">one payment · CIB or Edahabia</span>
+          <div class="plan-price">${Number(pl.price).toLocaleString("fr-FR").replace(/\s/g, " ")}<small>${PC.currency} / month</small></div>
+          <span class="plan-note">CIB or Edahabia · no commitment · cancel anytime</span>
           <ul>${pl.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-          ${owned ? `<button class="btn btn-ghost" disabled>${ic("check", "sm")} Included in your plan</button>`
+          ${owned && !(cur && cur.id === pl.id && PROFILE.plan_until) ? `<button class="btn btn-ghost" disabled>${ic("check", "sm")} Included in your plan</button>`
+            : owned && canPay ? `<button class="btn btn-dark" data-plan="${pl.id}">Add 1 month · ${money(pl.price)} ${ic("arrow", "sm arrow")}</button>`
             : canPay ? `<button class="btn ${pl.best ? "btn-primary" : "btn-dark"}" data-plan="${pl.id}">${upgrade ? "Upgrade" : "Choose"} · ${money(pl.price)} ${ic("arrow", "sm arrow")}</button>`
             : `<button class="btn btn-ghost" disabled>Online payment coming soon</button>`}
         </article>`;
       }).join("")}
     </section>
 
-    <section class="live-offer" id="live">
-      <div class="live-offer-head">
-        <div>
-          <span class="eyebrow">Live classes · video call</span>
-          <h2 class="h2-sec">Study face to face with a teacher, online.</h2>
-          <p class="muted">A private video class, like Zoom, between you and your IELTS teacher. Practise Speaking for real, review your Writing on screen and ask all your questions. Works on phone and computer, nothing to install.</p>
-        </div>
-        ${liveCallMock()}
-      </div>
-      <div class="plan-grid">
-        ${LIVE_LIST.map((pk, i) => `<article class="plan-card ${pk.best ? "best" : ""}" style="--d:${i * .08}s">
-          ${pk.best ? `<span class="plan-badge">Best value</span>` : ""}
-          <h3>${esc(pk.name)}</h3>
-          <p class="plan-tag">${esc(pk.tagline)}</p>
-          <div class="plan-price">${Number(pk.price).toLocaleString("fr-FR").replace(/\s/g, " ")}<small>${PC.currency}</small></div>
-          <span class="plan-note">${pk.sessions > 1 ? `${money(Math.round(pk.price / pk.sessions))} per session · ` : ""}${LC.minutes} min each</span>
-          <ul>${pk.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-          ${canPay ? `<button class="btn ${pk.best ? "btn-primary" : "btn-dark"}" data-live="${pk.id}">Book · ${money(pk.price)} ${ic("arrow", "sm arrow")}</button>` : `<button class="btn btn-ghost" disabled>Online payment coming soon</button>`}
-        </article>`).join("")}
-      </div>
-      ${PROFILE && PROFILE.live_credits ? `<p class="plan-current" style="display:flex">${ic("check", "sm")} You have <b>${PROFILE.live_credits}</b> live session(s) left · <a href="#/live">Book or join a class →</a></p>` : ""}
+    <section class="school-offer">
+      <div><span class="eyebrow">Universities and language schools (B2B)</span><h2 class="h2-sec">Linguora for your institution</h2>
+        <p class="muted">Long-term partnerships to train large groups. Buy accounts for a whole class (from 10 students) at a group price: your students join with one school code, and you follow their level, scores and weekly work from your school space.</p></div>
+      <div class="school-facts"><div><b>−25 %</b><span>from 10 students</span></div><div><b>1</b><span>code for the whole class</span></div><div><b>Live</b><span>progress of each student</span></div></div>
+      <div class="row">${contactButtons("Linguora — institution offer", "Hello, we are a university / language school and we are interested in Linguora accounts for our students. Number of students: ")}</div>
     </section>
 
-    <section class="school-offer">
-      <div><span class="eyebrow">Language schools</span><h2 class="h2-sec">IELTS Pro for your school</h2>
-        <p class="muted">Buy accounts for a whole class (from 10 students) at a group price. Your students join with one school code, and you follow their level, scores and weekly work from your school space.</p></div>
-      <div class="school-facts"><div><b>−25 %</b><span>from 10 students</span></div><div><b>1</b><span>code for the whole class</span></div><div><b>Live</b><span>progress of each student</span></div></div>
-      <div class="row">${contactButtons("IELTS Pro — school offer", "Hello, we are a language school and we are interested in IELTS Pro accounts for our students. Number of students: ")}</div>
+    <section class="school-offer bootcamp-offer">
+      <div><span class="eyebrow">Bootcamps</span><h2 class="h2-sec">Intensive packs before your exam date</h2>
+        <p class="muted">Your official IELTS or TOEFL is in a few weeks? A focused programme: one full mock test every week, daily Writing and Speaking practice, and teacher corrections. Tell us your exam date and your target score.</p></div>
+      <div class="school-facts"><div><b>2–6</b><span>weeks</span></div><div><b>1</b><span>mock test a week</span></div><div><b>✓</b><span>teacher corrections</span></div></div>
+      <div class="row">${contactButtons("Linguora — bootcamp", "Hello, I am interested in a Linguora bootcamp. My exam (IELTS / TOEFL): … Exam date: … Target score: …")}</div>
     </section>
 
     <section class="pm-steps">
       <h2 class="h2-sec">How it works</h2>
       <ol>
-        <li><span class="pm-n">01</span><div><b>Choose a plan and pay with SofizPay</b><p>Pay by CIB or Edahabia card. The payment page is run by SofizPay: IELTS Pro never sees your card details. <b>Your purchase is activated automatically</b> when the payment is confirmed.</p></div></li>
-        <li><span class="pm-n">02</span><div><b>Not activated after a few minutes?</b><p>Send a screenshot of your receipt${pending ? ` for <b>${esc(pending.name)}</b>` : ""}. We reply with your personal activation code.</p><div class="row">${contactButtons("IELTS Pro — payment receipt", `Hello, I have paid for IELTS Pro (${pending ? pending.name : "plan"}). Here is my receipt (attached). My name: ${fbUser ? fbUser.displayName : ""} · ${fbUser ? fbUser.email : ""}`)}</div></div></li>
-        <li><span class="pm-n">03</span><div><b>Enter your activation code</b><p>The code unlocks your plan or your live classes. Then you take the placement test and go straight to the course for your level.</p>
-          <form class="pm-code" id="codeForm" autocomplete="off"><input id="codeIn" placeholder="IELTS-XXXX-XXXX or LIVE-XXXX-XXXX" maxlength="20" aria-label="Activation code"><button class="btn btn-primary">Activate</button></form>
+        <li><span class="pm-n">01</span><div><b>Choose a plan and pay with SofizPay</b><p>Pay by CIB or Edahabia card. The payment page is run by SofizPay: Linguora never sees your card details. <b>Your purchase is activated automatically</b> when the payment is confirmed.</p></div></li>
+        <li><span class="pm-n">02</span><div><b>Not activated after a few minutes?</b><p>Send a screenshot of your receipt${pending ? ` for <b>${esc(pending.name)}</b>` : ""}. We reply with your personal activation code.</p><div class="row">${contactButtons("Linguora — payment receipt", `Hello, I have paid for Linguora (${pending ? pending.name : "plan"}). Here is my receipt (attached). My name: ${fbUser ? fbUser.displayName : ""} · ${fbUser ? fbUser.email : ""}`)}</div></div></li>
+        <li><span class="pm-n">03</span><div><b>Enter your activation code</b><p>The code unlocks your plan. Then you take the placement test and go straight to the course for your level.</p>
+          <form class="pm-code" id="codeForm" autocomplete="off"><input id="codeIn" placeholder="IELTS-XXXX-XXXX" maxlength="20" aria-label="Activation code"><button class="btn btn-primary">Activate</button></form>
           <p class="small" id="codeMsg"></p></div></li>
       </ol>
     </section>
   </div>`;
-  $$("[data-live]", app).forEach(b => b.onclick = () => {
-    if (!fbUser) { toast("Create your account first"); location.hash = "#/signup"; return; }
-    const pk = offerOf(b.dataset.live); openPayForm({ kind: "live", value: pk.sessions, name: pk.name, price: pk.price });
-  });
-  if (p === "live") setTimeout(() => $("#live")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
   $$("[data-plan]", app).forEach(b => b.onclick = () => {
     if (!fbUser) { toast("Create your account first"); location.hash = "#/signup"; return; }
     const pl = planOf(b.dataset.plan); openPayForm({ kind: "plan", value: pl.id, name: pl.name, price: pl.price });
@@ -2618,13 +2653,12 @@ function viewPlans(p) {
       msg.textContent = "Wrong owner PIN."; msg.className = "small pm-err"; return;
     }
     if (!PROFILE) { toast("Log in first to use your code"); location.hash = "#/login"; return; }
-    if (!/^(IELTS|LIVE|TEACH|SCHOOL)-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { msg.textContent = "The code should look like IELTS-XXXX-XXXX, LIVE-XXXX-XXXX, TEACH-XXXX-XXXX or SCHOOL-XXXX-XXXX."; msg.className = "small pm-err"; return; }
+    if (!/^(IELTS|LIVE|TEACH|SCHOOL)-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { msg.textContent = "The code should look like IELTS-XXXX-XXXX, TEACH-XXXX-XXXX or SCHOOL-XXXX-XXXX."; msg.className = "small pm-err"; return; }
     const btn = $("#codeForm button"); btn.disabled = true; msg.textContent = "Checking your code…"; msg.className = "small";
     try {
       const d = await api("redeem", { code });
       setProfile(d.profile); S.payStarted = null; save(); confetti();
-      if (d.kind === "live") { toast(`${d.value} live session(s) added!`); location.hash = "#/live"; }
-      else if (d.kind === "teacher") { toast(`Teacher subscription active for ${d.value} month(s)!`); location.hash = "#/teach"; }
+      if (d.kind === "teacher") { toast(`Teacher subscription active for ${d.value} month(s)!`); location.hash = "#/teach"; }
       else if (d.kind === "school") { toast(`Welcome to ${d.school}! Your plan is active.`); location.hash = S.level ? "#/dashboard" : "#/test"; }
       else { toast(`${planOf(d.value).name} activated!`); location.hash = S.level ? (planRank() >= 2 ? "#/dashboard" : "#/result") : "#/test"; }
     } catch (err) { msg.textContent = err.message; msg.className = "small pm-err"; btn.disabled = false; }
@@ -2638,9 +2672,9 @@ function viewOwner() {
   app.innerHTML = `<div class="wrap" style="padding-top:40px;padding-bottom:60px"><div class="owner-card fade-in">
     <span class="eyebrow">Solvarynlabs · owner</span>
     <h1>Test mode</h1>
-    <p class="muted">Unlocks everything on <b>this device only</b> so you can test the site without paying: placement tests, the course, books, live classes and teacher correction. Students stay locked.</p>
+    <p class="muted">Unlocks everything on <b>this device only</b> so you can test the site without paying: placement tests, TOEFL, the course, books and teacher correction. Students stay locked.</p>
     ${on ? `<div class="owner-on">${ic("check", "sm")} Test mode is ON on this device.</div>
-      <div class="row" style="margin-top:18px"><a class="btn btn-primary" href="#/test">Test the placement test</a><a class="btn btn-dark" href="#/live">Test live classes</a><a class="btn btn-ghost" href="#/plans">See the plans page</a></div>
+      <div class="row" style="margin-top:18px"><a class="btn btn-primary" href="#/test">Test the placement test</a><a class="btn btn-dark" href="#/toefl">Test TOEFL</a><a class="btn btn-ghost" href="#/plans">See the plans page</a></div>
       <button class="btn btn-ghost" id="ownerOff" style="margin-top:22px">Turn test mode off</button>`
     : `<form class="pm-code" id="ownerForm" autocomplete="off" style="margin-top:18px"><input id="ownerPin" type="password" placeholder="Owner PIN" aria-label="Owner PIN"><button class="btn btn-primary">Unlock</button></form><p class="small" id="ownerMsg"></p>`}
   </div></div>`;
@@ -2651,178 +2685,15 @@ function viewOwner() {
     let h = ""; try { h = await sha256Hex(pin); } catch { msg.textContent = "Needs a secure connection (https)."; msg.className = "small pm-err"; return; }
     if (typeof OWNER_PIN_HASH === "undefined" || h !== OWNER_PIN_HASH) { msg.textContent = "Wrong PIN."; msg.className = "small pm-err"; return; }
     S.ownerTest = { since: new Date().toISOString() };
-    const L = liveState(); if (L.credits < 10) L.credits = 10;
     save(); toast("Test mode ON — everything is unlocked on this device"); render();
   };
   const off = $("#ownerOff");
   if (off) off.onclick = () => { S.ownerTest = null; if (fbUser && fbUser.uid === "owner-test") fbUser = null; save(); toast("Test mode OFF"); location.hash = "#/"; };
 }
 
-/* ---------- Cours en direct (vidéo) ---------- */
-function liveCallMock() {
-  const me = fbUser ? initials(fbUser.displayName || fbUser.email) : "YOU";
-  return `<div class="call-mock" aria-hidden="true">
-    <div class="cm-top"><span class="cm-live">● LIVE</span><span>IELTS Speaking · Part 2</span><span class="cm-time">24:18</span></div>
-    <div class="cm-tiles">
-      <div class="cm-tile cm-teacher"><div class="cm-av">T</div><span class="cm-name">${esc(LC.teacher)}</span><i class="cm-wave">${"<b></b>".repeat(5)}</i></div>
-      <div class="cm-tile cm-me"><div class="cm-av">${esc(me)}</div><span class="cm-name">You</span></div>
-    </div>
-    <div class="cm-card"><small>Cue card</small><b>Describe a place you would like to visit in the UK.</b></div>
-    <div class="cm-bar"><span>🎙️</span><span>📷</span><span>🖥️</span><span>💬</span><span class="cm-end">Leave</span></div>
-  </div>`;
-}
 const pad2 = n => String(n).padStart(2, "0");
 const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-const sessionStart = ss => new Date(`${ss.day}T${ss.slot}:00`);
-const roomUrl = ss => LC.roomBase + ss.room;
-const fmtSession = ss => sessionStart(ss).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + " · " + ss.slot;
-function sessionMessage(ss) {
-  return `Hello, I booked an IELTS Pro live class.\n\nStudent: ${fbUser ? fbUser.displayName : ""} (${fbUser ? fbUser.email : ""})\nLevel: ${S.level || "not tested yet"}\nDate: ${fmtSession(ss)} (${LC.minutes} min)\nTopic: ${ss.topic}\nVideo room: ${roomUrl(ss)}\n\nPlease confirm. Thank you!`;
-}
-function camTestHTML() {
-  return `<section class="live-block live-check">
-      <div><h2 class="h2-sec">Check your camera and microphone</h2><p class="muted">Test them before your class, so you don't lose time. Allow access when your browser asks.</p>
-        <button class="btn btn-dark" id="camTest">${ic("play", "sm")} Start the test</button><p class="small" id="camMsg"></p></div>
-      <div class="cam-box"><video id="camVid" playsinline muted></video><div class="mic-meter"><i id="micBar"></i></div><span class="cam-ph" id="camPh">Camera preview</span></div>
-    </section>`;
-}
-function bindCamTest() {
-  let stream = null, raf = 0, actx = null;
-  const stop = () => { cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; if (actx) actx.close(); actx = null; };
-  onLeave(stop);
-  const btn = $("#camTest"); if (!btn) return;
-  btn.onclick = async () => {
-    const msg = $("#camMsg");
-    if (stream) { stop(); btn.innerHTML = `${ic("play", "sm")} Start the test`; $("#camPh").hidden = false; return; }
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      const v = $("#camVid"); v.srcObject = stream; await v.play(); $("#camPh").hidden = true;
-      actx = new AudioContext(); const an = actx.createAnalyser(); an.fftSize = 256; actx.createMediaStreamSource(stream).connect(an);
-      const buf = new Uint8Array(an.frequencyBinCount);
-      const tick = () => { an.getByteTimeDomainData(buf); let m = 0; for (const x of buf) m = Math.max(m, Math.abs(x - 128)); $("#micBar").style.width = Math.min(100, m * 1.6) + "%"; raf = requestAnimationFrame(tick); };
-      tick();
-      msg.textContent = "✓ Camera and microphone work. Say something: the red bar moves."; msg.className = "small ok-txt";
-      btn.innerHTML = "Stop the test";
-    } catch { msg.textContent = "Your browser blocked the camera or microphone. Allow access in the address bar, then try again."; msg.className = "small pm-err"; }
-  };
-}
-const bkStart = b => new Date(`${b.day}T${b.slot}:00`);
-const bkWhen = b => bkStart(b).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + " · " + b.slot;
-function bookingCard(b, asTeacher) {
-  const st = bkStart(b).getTime(), now = Date.now(), open = now >= st - 15 * 60000;
-  const mins = Math.round((st - now) / 60000);
-  const when = mins > 1440 ? `in ${Math.round(mins / 1440)} day(s)` : mins > 60 ? `in ${Math.round(mins / 60)} h` : mins > 0 ? `in ${mins} min` : "now";
-  const who = asTeacher ? `${esc(b.student.name)}${b.student.summary && b.student.summary.level ? ` · level ${esc(b.student.summary.level)}${b.student.summary.band ? " · band " + Number(b.student.summary.band).toFixed(1) : ""}` : " · not tested yet"}` : `with ${esc(b.teacher.name)}`;
-  return `<article class="sess-card ${open ? "open" : ""}">
-    <div class="sess-date"><b>${bkStart(b).getDate()}</b><span>${bkStart(b).toLocaleDateString("en-GB", { month: "short" })}</span></div>
-    <div class="sess-info"><b>${esc(bkWhen(b))}</b><span>${who} · ${esc(b.topic)} · <em>${when}</em></span><code>${esc((LC.roomBase + b.room).replace("https://", ""))}</code></div>
-    <div class="sess-actions">
-      <a class="btn ${open ? "btn-primary" : "btn-dark"} btn-sm" href="${LC.roomBase + b.room}" target="_blank" rel="noopener">${ic("play", "sm")} ${open ? "Join the class now" : "Open the class room"}</a>
-      ${asTeacher ? `<button class="btn btn-ghost btn-sm" data-done="${b.id}">Mark as done</button>` : ""}
-      <a class="btn btn-ghost btn-sm" href="#/messages/${asTeacher ? b.student_id : b.teacher_id}">Message</a>
-      <button class="link-btn" data-cancel="${b.id}">Cancel</button>
-    </div>
-  </article>`;
-}
-function bindBookingActions(reload) {
-  $$("[data-cancel]").forEach(b => b.onclick = async () => {
-    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Click again to cancel"; return; }
-    try { await api("cancelBooking", { id: b.dataset.cancel }); toast("Class cancelled · the session goes back to the student"); await refreshMe(); reload(); } catch (e) { toast(e.message); }
-  });
-  $$("[data-done]").forEach(b => b.onclick = async () => { try { await api("markDone", { id: b.dataset.done }); toast("Class marked as done"); reload(); } catch (e) { toast(e.message); } });
-}
 
-function viewLive(p) {
-  const wrapCls = S.level ? "" : "wrap", wrapSty = S.level ? "" : "padding-top:30px;padding-bottom:60px";
-  const credits = PROFILE ? PROFILE.live_credits || 0 : 0;
-  app.innerHTML = `<div class="${wrapCls}" style="${wrapSty}">
-    <section class="live-hero fade-in">
-      <div>
-        <span class="eyebrow" style="color:#fff">Live classes · video call</span>
-        <h1 class="display">Your class with a real teacher.</h1>
-        <p>Choose a teacher, pick a free time and book a ${LC.minutes}-minute video class. At the time of your class, click "Join": it opens in your browser, on phone or computer. Nothing to install.</p>
-        <div class="live-credits"><b>${credits}</b><span>session(s) left</span>${credits ? "" : `<a class="btn btn-white btn-sm" href="#/plans/live">Buy live sessions ${ic("arrow", "sm arrow")}</a>`}</div>
-      </div>
-      ${liveCallMock()}
-    </section>
-    <div id="liveBody"><p class="muted" style="margin-top:30px">Loading teachers and your classes…</p></div>
-    ${camTestHTML()}
-  </div>`;
-  bindCamTest();
-  if (!PROFILE) { $("#liveBody").innerHTML = `<div class="pm-lock" style="margin-top:30px"><h3>Log in to book a class</h3><p class="muted">Live classes are linked to your account, so your teacher sees your booking.</p><a class="btn btn-primary" href="#/login">Log in with Google</a></div>`; return; }
-  const load = async () => {
-    const body = $("#liveBody"); if (!body) return;
-    let T, B;
-    try { [T, B] = await Promise.all([api("teachers"), api("myBookings")]); }
-    catch (e) { body.innerHTML = `<p class="pm-err" style="margin-top:30px">${esc(e.message)}</p>`; return; }
-    const now = Date.now();
-    B.bookings = B.bookings || [];
-    const upcoming = B.bookings.filter(b => b.status === "booked" && bkStart(b).getTime() + LC.minutes * 60000 > now);
-    const past = B.bookings.filter(b => b.status === "done" || (b.status === "booked" && bkStart(b).getTime() + LC.minutes * 60000 <= now));
-    const teachers = T.teachers || [];
-    const topics = ["Speaking practice", "Writing review", "Listening & Reading strategies", "Full mock test", "TOEFL Speaking", "TOEFL Writing", "My questions"];
-    body.innerHTML = `
-      ${upcoming.length ? `<section class="live-block"><h2 class="h2-sec">My next classes</h2><div class="sess-list">${upcoming.map(b => bookingCard(b, false)).join("")}</div></section>` : ""}
-      <section class="live-block live-book">
-        <h2 class="h2-sec">Book a class</h2>
-        ${!teachers.length ? `<div class="pm-lock" style="margin:0"><h3>No teacher available yet</h3><p class="muted">Teachers are joining IELTS Pro. Come back soon.</p></div>`
-        : !PROFILE.live_credits ? `<div class="pm-lock" style="margin:0"><h3>No live session left</h3><p class="muted">Buy a session or a pack to book your video class with a teacher.</p><a class="btn btn-primary" href="#/plans/live">See live class prices ${ic("arrow", "sm arrow")}</a></div>`
-        : `<form id="bookForm">
-          <p class="small muted" style="margin:0">1. Choose your teacher</p>
-          <div class="teacher-row">${teachers.map((t, i) => `<label class="teacher-pick"><input type="radio" name="teacher" value="${t.id}" ${i === 0 ? "checked" : ""}><span>
-            ${t.photo ? `<img src="${esc(t.photo)}" alt="" referrerpolicy="no-referrer">` : `<i>${initials(t.name)}</i>`}<b>${esc(t.name)} ${t.reviews ? `<em class="stars-sm">★ ${t.rating.toFixed(1)} <small>(${t.reviews})</small></em>` : `<em class="stars-sm new">New</em>`}</b><small>${esc((t.bio || "IELTS teacher").slice(0, 110))}</small>${t.lastReviews && t.lastReviews[0] ? `<q>${esc(t.lastReviews[0].comment.slice(0, 90))}</q>` : ""}</span></label>`).join("")}</div>
-          <p class="small muted">2. Choose a day</p>
-          <div class="chip-row" id="dayRow"></div>
-          <p class="small muted">3. Choose a time</p>
-          <div class="chip-row" id="slotRow"></div>
-          <p class="small muted">4. What do you want to work on?</p>
-          <div class="chip-row">${topics.map((t, i) => `<label class="chip chip-wide"><input type="radio" name="topic" value="${esc(t)}" ${i === 0 ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>
-          <button class="btn btn-primary btn-lg" type="submit">Book this class · 1 session ${ic("arrow", "arrow")}</button>
-          <p class="small" id="bookMsg"></p>
-        </form>`}
-      </section>
-      ${past.length ? `<section class="live-block"><h2 class="h2-sec">Past classes</h2><ul class="past-list">${past.map(b => `<li><span>${esc(bkWhen(b))} · ${esc(b.topic)} · with ${esc(b.teacher.name)}</span>${b.my_stars ? `<span class="stars-sm">${"★".repeat(b.my_stars)}${"☆".repeat(5 - b.my_stars)}</span>` : `<button class="btn btn-ghost btn-sm" data-rate="${b.id}" data-tname="${esc(b.teacher.name)}">Rate this class</button>`} <a class="link-btn" href="#/messages/${b.teacher_id}">Message</a></li>`).join("")}</ul></section>` : ""}`;
-    $$("[data-rate]").forEach(btn => btn.onclick = () => openRating(btn.dataset.rate, btn.dataset.tname, load));
-    bindBookingActions(load);
-    const bf = $("#bookForm"); if (!bf) return;
-    const teacherOf = () => teachers.find(t => t.id === $("input[name=teacher]:checked").value);
-    const drawDays = () => {
-      const t = teacherOf(), days = [];
-      for (let i = 1; days.length < 12 && i < 40; i++) { const d = new Date(); d.setDate(d.getDate() + i); if (!(t.closed || []).includes(d.getDay())) days.push(d); }
-      $("#dayRow").innerHTML = days.map((d, i) => `<label class="chip"><input type="radio" name="day" value="${isoDay(d)}" ${i === 0 ? "checked" : ""}><span><small>${d.toLocaleDateString("en-GB", { weekday: "short" })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-GB", { month: "short" })}</small></span></label>`).join("");
-      $$("input[name=day]").forEach(r => r.onchange = drawSlots); drawSlots();
-    };
-    const drawSlots = () => {
-      const t = teacherOf(), day = ($("input[name=day]:checked") || {}).value, busy = new Set(t.busy || []);
-      $("#slotRow").innerHTML = (t.slots || []).length ? t.slots.map(sl => { const b = busy.has(day + " " + sl); return `<label class="chip ${b ? "busy" : ""}"><input type="radio" name="slot" value="${sl}" ${b ? "disabled" : ""}><span><b>${sl}</b><small>${b ? "booked" : LC.minutes + " min"}</small></span></label>`; }).join("") : `<p class="muted small">This teacher has no hours yet.</p>`;
-      const first = $("#slotRow input[name=slot]:not(:disabled)"); if (first) first.checked = true;
-    };
-    $$("input[name=teacher]").forEach(r => r.onchange = drawDays); drawDays();
-    bf.onsubmit = async e => {
-      e.preventDefault();
-      const d = new FormData(bf), msg = $("#bookMsg");
-      if (!d.get("slot")) { msg.textContent = "Choose a free time."; msg.className = "small pm-err"; return; }
-      const btn = $("button[type=submit]", bf); btn.disabled = true; msg.textContent = "Booking…"; msg.className = "small";
-      try {
-        await api("book", { teacherId: d.get("teacher"), day: d.get("day"), slot: d.get("slot"), topic: d.get("topic") });
-        confetti(); toast("Class booked! Your teacher sees it in their space."); await refreshMe(); viewLive();
-      } catch (err) { msg.textContent = err.message; msg.className = "small pm-err"; btn.disabled = false; }
-    };
-  };
-  load();
-}
-function reqCard(r, asTeacher) {
-  const nl = t => esc(t).replace(/\n/g, "<br>");
-  return `<article class="req-card ${r.status}">
-    <div class="req-top"><span class="tag">${esc(r.kind)}</span><b>${esc((r.task || "Answer").slice(0, 90))}</b><div class="spacer"></div>
-      ${r.status === "answered" ? `<span class="req-band">Band ${r.band != null ? Number(r.band).toFixed(1) : "—"}</span>` : `<span class="muted small">${asTeacher ? esc(r.student_name) + (r.student_level ? " · " + esc(r.student_level) : "") + " · " : "Waiting for a teacher · "}sent ${new Date(r.created_at).toLocaleDateString("en-GB")}</span>`}</div>
-    ${r.audio_url ? `<audio controls preload="none" src="${esc(r.audio_url)}" style="width:100%"></audio>` : ""}
-    ${r.content ? (asTeacher ? `<p class="req-text">${nl(r.content)}</p>` : `<details><summary>My answer</summary><p class="req-text">${nl(r.content)}</p></details>`) : ""}
-    ${r.status === "answered" ? `<div class="req-fb"><small>Feedback${r.teacher_name ? " from " + esc(r.teacher_name) : ""}</small><p>${nl(r.feedback)}</p></div>`
-      : asTeacher ? `<form class="req-answer" data-req="${r.id}"><label>Your feedback (Task, Coherence, Vocabulary, Grammar)<textarea name="feedback" required minlength="20" style="min-height:140px"></textarea></label>
-        <div class="row"><label class="band-in">Band <input name="band" type="number" min="0" max="9" step="0.5" required></label><button class="btn btn-primary btn-sm">Send the correction</button></div></form>` : ""}
-  </article>`;
-}
 function viewTeacher(p) {
   const prem = isPremium();
   const L = lvl() || LEVELS[0];
@@ -2833,7 +2704,7 @@ function viewTeacher(p) {
       <div class="pm-lock">
         <div class="pm-lock-ic">${ic("trophy", "lg")}</div>
         <h2>This feature is part of Premium</h2>
-        <p class="muted">Your essays and recordings are corrected by a teacher, with clear advice on Task Achievement, Coherence, Vocabulary and Grammar. Premium costs ${priceTxt()} (${esc(PC.priceNote)}).</p>
+        <p class="muted">Your essays and recordings are corrected by a teacher, with clear advice on Task Achievement, Coherence, Vocabulary and Grammar. Premium costs ${priceTxt()} ${esc(PC.priceNote)}.</p>
         <a class="btn btn-primary btn-lg" href="#/plans">See the plans ${ic("arrow", "arrow")}</a>
       </div>
     </div>`;
@@ -2873,7 +2744,7 @@ function viewTeacher(p) {
         <div class="row" style="margin-top:8px"><span class="tag" id="tWc">0 words</span></div>
       </div>
       <div class="card"><h3>3. Send to the teacher</h3>
-        <p class="muted">Your essay goes to the IELTS Pro teachers. The correction appears on this page, with your band and advice on the 4 criteria.</p>
+        <p class="muted">Your essay goes to the Linguora teachers. The correction appears on this page, with your band and advice on the 4 criteria.</p>
         <div class="row" id="tSend"></div>
         <div class="tipbox" style="margin-top:18px">Tip: run the automatic analysis on the Writing page first and fix the easy mistakes. The teacher can then focus on what really matters.</div>
       </div></div>`;
@@ -2881,7 +2752,7 @@ function viewTeacher(p) {
       const i = $("#tTask").value, t = i === "own" ? null : tasks[+i], txt = $("#tText").value.trim(), n = countWords(txt);
       $("#tPrompt").textContent = t ? t.prompt : "Write the task you answered at the top of your essay.";
       $("#tWc").textContent = `${n} word${n === 1 ? "" : "s"}`;
-      const subject = `IELTS Pro — Writing correction (${L.id})`;
+      const subject = `Linguora — Writing correction (${L.id})`;
       const body = `${ref}\nLevel: ${L.id}\nTask: ${t ? t.type + " — " + t.prompt : "own task"}\nWords: ${n}\n\n${txt}`;
       $("#tSend").innerHTML = n < 50 ? `<p class="muted small">Write at least 50 words to send your essay.</p>` : `<button class="btn btn-primary" id="sendReq">Send to the teacher ${ic("arrow", "sm arrow")}</button>`;
       const sb = $("#sendReq");
@@ -3036,14 +2907,14 @@ const initials = name => (name || "?").trim().split(/\s+/).map(w => w[0]).slice(
 function authShell(kind, title, sub, formHtml) {
   const teacher = kind === "signup" && S.signupAs === "teacher";
   const perks = teacher
-    ? ["Students book live video classes with you", "Your own timetable and profile", "See each student's level and progress", "Monthly subscription from " + money(TEACHER_PLANS[0].price)]
+    ? ["Correct students' Writing and Speaking", "Your own teacher profile", "See each student's level and progress", "Monthly subscription from " + money(TEACHER_PLANS[0].price)]
     : ["One click with your Google account", "No new password to remember", "Your level and scores saved online", "Continue on phone and computer"];
   return `<div class="wrap auth-wrap">
     <div class="auth-card fade-in">
       <aside class="auth-side">
         <img src="${photo(kind === "signup" ? "hero" : "reading", 900)}" alt="">
         <div class="auth-side-in">
-          <span class="eyebrow" style="color:#fff">IELTS Pro account</span>
+          <span class="eyebrow" style="color:#fff">Linguora account</span>
           <h2>${teacher ? "Teach IELTS online." : kind === "signup" ? "Start your journey to band 7." : "Welcome back."}</h2>
           <ul>${perks.map(p => `<li>${p}</li>`).join("")}</ul>
           <div class="flag-pair foot"><span class="flag">${flagDZ()}</span><span class="flag">${flagUK()}</span></div>
@@ -3065,7 +2936,7 @@ function googleSignIn(kind) {
     <div class="auth-form">
       ${kind === "signup" ? `<div class="role-pick" role="radiogroup" aria-label="Account type">
         <button type="button" class="role-opt ${as === "student" ? "on" : ""}" data-as="student"><b>I'm a student</b><span>Find my level and prepare for IELTS</span></button>
-        <button type="button" class="role-opt ${as === "teacher" ? "on" : ""}" data-as="teacher"><b>I'm a teacher</b><span>Teach live classes and correct students</span></button>
+        <button type="button" class="role-opt ${as === "teacher" ? "on" : ""}" data-as="teacher"><b>I'm a teacher</b><span>Correct students' Writing and Speaking</span></button>
       </div>` : ""}
       <div id="gBtn" class="g-btn-slot"><div class="muted small">Loading Google sign-in…</div></div>
       <p class="auth-msg" id="authMsg" role="status"></p>
@@ -3090,8 +2961,8 @@ function viewAdminLogin() {
   app.innerHTML = `<div class="wrap auth-wrap"><div class="auth-card admin-login fade-in">
     <aside class="auth-side"><img src="${photo("progress", 900)}" alt=""><div class="auth-side-in">
       <span class="eyebrow" style="color:#fff">Solvarynlabs</span><h2>Administration</h2>
-      <ul><li>Students, teachers and payments</li><li>Activation codes</li><li>Live classes and corrections</li></ul></div></aside>
-    <section class="auth-main"><h1>Admin login</h1><p class="muted">Reserved for the IELTS Pro administrator.</p>
+      <ul><li>Students, teachers and payments</li><li>Activation codes</li><li>Teacher corrections</li></ul></div></aside>
+    <section class="auth-main"><h1>Admin login</h1><p class="muted">Reserved for the Linguora administrator.</p>
       <form class="auth-form" id="admForm" autocomplete="on">
         <label>Email<input name="email" type="email" required autocomplete="username" placeholder="admin@example.com"></label>
         <label>Password<span class="pw-wrap"><input name="password" type="password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="Show password">Show</button></span></label>
@@ -3138,23 +3009,17 @@ function viewAccount() {
     <div class="grid grid-3" style="margin-top:20px">
       <div class="card acc-stat"><small>Level</small><b>${L ? L.id + " · " + L.name : "Not tested yet"}</b>${L ? `<a href="#/dashboard">Open my dashboard →</a>` : `<a href="#/test">Take the placement test →</a>`}</div>
       <div class="card acc-stat"><small>My plan</small><b>${planRank() ? esc((planOf(PROFILE.plan) || { name: isAdmin() ? "Admin · everything" : "—" }).name) : "No plan yet"}</b><a href="#/plans">${planRank() ? "See the plans →" : "Choose a plan →"}</a></div>
-      <div class="card acc-stat"><small>Live sessions left</small><b>${PROFILE.live_credits || 0}</b><a href="#/live">Live classes →</a></div>
+      <div class="card acc-stat"><small>Plan valid until</small><b>${PROFILE.plan && PROFILE.plan_until ? new Date(PROFILE.plan_until).toLocaleDateString("en-GB") : PROFILE.plan ? "No end date" : PROFILE.plan_expired ? "Expired" : "—"}</b><a href="#/plans">${PROFILE.plan_expired && !PROFILE.plan ? "Renew my plan →" : "See the plans →"}</a></div>
     </div>
     <p class="small muted" style="margin-top:16px">Your level, scores and progress are saved in your account and loaded on every device where you log in.${lastSync ? " Last saved " + lastSync.toLocaleTimeString("en-GB") + "." : ""}</p>
     <div class="grid grid-2 acc-tools">
-      <div class="card"><h3>📱 IELTS Pro on your phone</h3><p class="muted small">Install the app on your home screen: it opens in one tap, full screen.</p><button class="btn btn-dark btn-sm" data-install>Install the app</button></div>
-      <div class="card"><h3>🔔 Class reminders</h3><p class="muted small">Get a notification 15 minutes before each live class (while IELTS Pro is open), and a reminder bar on the site 24 h before.</p><button class="btn btn-dark btn-sm" id="notifBtn">${"Notification" in window && Notification.permission === "granted" ? "Reminders are on ✓" : "Turn on reminders"}</button></div>
+      <div class="card"><h3>📱 Linguora on your phone</h3><p class="muted small">Install the app on your home screen: it opens in one tap, full screen.</p><button class="btn btn-dark btn-sm" data-install>Install the app</button></div>
+      <div class="card"><h3>🎯 TOEFL iBT too</h3><p class="muted small">Your plan includes the two TOEFL iBT practice tests (2026 format), with your band from 1 to 6 for each section.</p><a class="btn btn-dark btn-sm" href="#/toefl">Open TOEFL</a></div>
     </div>
     <div id="refBox"></div><div id="schoolBox"></div>
   </div>`;
   $("#logout").onclick = logout;
   fillReferral($("#refBox")); fillSchool($("#schoolBox"));
-  $("#notifBtn").onclick = async () => {
-    if (!("Notification" in window)) { toast("Your browser does not support notifications"); return; }
-    const r = await Notification.requestPermission();
-    $("#notifBtn").textContent = r === "granted" ? "Reminders are on ✓" : "Turn on reminders";
-    if (r === "granted") { toast("Reminders are on"); checkReminders(); } else toast("Notifications are blocked in your browser settings");
-  };
 }
 
 
@@ -3166,7 +3031,7 @@ const ALL_SLOTS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00"
 function teacherPlansHTML(withCode) {
   return `<div class="plan-grid tplans">${TEACHER_PLANS.map((tp, i) => `<article class="plan-card ${tp.best ? "best" : ""}" style="--d:${i * .08}s">
       ${tp.best ? `<span class="plan-badge">${esc(tp.note)}</span>` : ""}
-      <h3>Teacher · ${esc(tp.name)}</h3><p class="plan-tag">${tp.best ? "Three months of classes" : esc(tp.note)}</p>
+      <h3>Teacher · ${esc(tp.name)}</h3><p class="plan-tag">${tp.best ? "Three months of corrections" : esc(tp.note)}</p>
       <div class="plan-price">${Number(tp.price).toLocaleString("fr-FR").replace(/\s/g, " ")}<small>${PC.currency}</small></div>
       <span class="plan-note">${tp.months > 1 ? money(Math.round(tp.price / tp.months)) + " per month" : "per month"}</span>
       <ul>${TEACHER_FEATURES.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
@@ -3178,8 +3043,8 @@ function viewTeach() {
   if (!PROFILE) { location.hash = "#/login"; return; }
   if (!isTeacherAcc() && !isAdmin()) {
     app.innerHTML = `<div class="${wrapCls}" style="${wrapSty}">
-      <section class="plans-head fade-in"><span class="eyebrow">Teach on IELTS Pro</span><h1 class="display">Are you an IELTS teacher?</h1>
-        <p class="lead">Get your own teacher space: students book live video classes with you and send you their Writing to correct.</p>
+      <section class="plans-head fade-in"><span class="eyebrow">Teach on Linguora</span><h1 class="display">Are you an IELTS teacher?</h1>
+        <p class="lead">Get your own teacher space: Premium students send you their Writing and Speaking, and you send back a band and personal feedback.</p>
         <button class="btn btn-primary btn-lg" id="becomeT">Switch my account to teacher ${ic("arrow", "arrow")}</button></section>
       ${teacherPlansHTML(false)}</div>`;
     $("#becomeT").onclick = async () => { try { const d = await api("becomeTeacher", {}); setProfile(d.profile); toast("Your account is now a teacher account"); render(); } catch (e) { toast(e.message); } };
@@ -3200,21 +3065,14 @@ function viewTeach() {
       ${teacherPlansHTML(true)}
       <form class="pm-code" id="tCode" autocomplete="off"><input id="tCodeIn" placeholder="TEACH-XXXX-XXXX" maxlength="20" aria-label="Teacher code"><button class="btn btn-primary">Activate</button></form><p class="small" id="tCodeMsg"></p>
     </section>` : ""}
-    <section class="live-block"><h2 class="h2-sec">My classes</h2><div id="tBook"><p class="muted">Loading…</p></div></section>
     <section class="live-block"><h2 class="h2-sec">Corrections to do</h2><div id="tReq"><p class="muted">Loading…</p></div></section>
-    <section class="live-block live-book"><h2 class="h2-sec">My profile and timetable</h2>
+    <section class="live-block live-book"><h2 class="h2-sec">My profile</h2>
       <form id="tProf">
         <label class="tp-label">About me (students read this)<textarea name="bio" maxlength="1500" style="min-height:110px" placeholder="e.g. CELTA teacher, 8 years of IELTS preparation, band 8.5. I help you with Speaking and Writing Task 2.">${esc(P.teacher_bio || "")}</textarea></label>
-        <p class="small muted">Days off</p>
-        <div class="chip-row">${DAY_NAMES.map((d, i) => `<label class="chip chip-wide"><input type="checkbox" name="closed" value="${i}" ${(P.teacher_closed || []).includes(i) ? "checked" : ""}><span>${d}</span></label>`).join("")}</div>
-        <p class="small muted">Hours you teach (each class is ${LC.minutes} min)</p>
-        <div class="chip-row">${ALL_SLOTS.map(h => `<label class="chip chip-wide"><input type="checkbox" name="slots" value="${h}" ${(P.teacher_slots || []).includes(h) ? "checked" : ""}><span>${h}</span></label>`).join("")}</div>
         <button class="btn btn-primary" type="submit">Save my profile</button>
       </form>
     </section>
-    ${camTestHTML()}
   </div>`;
-  bindCamTest();
   $$("[data-tplan]").forEach(b => b.onclick = () => { const tp = TEACHER_PLANS.find(x => String(x.months) === b.dataset.tplan); openPayForm({ kind: "teacher", value: tp.months, name: "Teacher subscription · " + tp.name, price: tp.price }); });
   const tc = $("#tCode");
   if (tc) tc.onsubmit = async e => {
@@ -3224,29 +3082,16 @@ function viewTeach() {
   };
   $("#tProf").onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target);
-    try { const d = await api("updateTeacher", { bio: f.get("bio"), slots: f.getAll("slots"), closed: f.getAll("closed").map(Number) }); setProfile(d.profile); toast("Profile saved"); }
+    try { const d = await api("updateTeacher", { bio: f.get("bio"), slots: P.teacher_slots || [], closed: P.teacher_closed || [] }); setProfile(d.profile); toast("Profile saved"); }
     catch (err) { toast(err.message); }
-  };
-  const loadBook = async () => {
-    const box = $("#tBook"); if (!box) return;
-    try {
-      const { bookings } = await api("myBookings");
-      const now = Date.now();
-      const up = bookings.filter(b => b.status === "booked" && bkStart(b).getTime() + LC.minutes * 60000 > now);
-      const done = bookings.filter(b => b.status === "done");
-      const students = {}; bookings.forEach(b => { if (b.student) students[b.student_id] = b.student; });
-      const st = $("#tStats");
-      if (st) st.innerHTML = [["Next classes", up.length], ["Classes given", done.length], ["My students", Object.keys(students).length], ["Hours / week", (P.teacher_slots || []).length * (7 - (P.teacher_closed || []).length)]].map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
-      box.innerHTML = (up.length ? `<div class="sess-list">${up.map(b => bookingCard(b, true)).join("")}</div>` : `<p class="muted">No class booked yet. ${active ? "Students see your profile and your free hours on the Live classes page." : "Activate your subscription so students can book you."}</p>`)
-        + (Object.keys(students).length ? `<h3 style="margin-top:22px">My students</h3><div class="stu-grid">${Object.values(students).map(x => `<div class="stu-card"><b>${esc(x.name)}</b><span>${x.summary && x.summary.level ? "Level " + esc(x.summary.level) + (x.summary.band ? " · band " + Number(x.summary.band).toFixed(1) : "") : "Not tested yet"}</span><small>${x.summary ? x.summary.fullTests + " full test(s) · " + x.summary.xp + " XP" : ""}</small></div>`).join("")}</div>` : "");
-      bindBookingActions(loadBook);
-    } catch (e) { box.innerHTML = `<p class="pm-err">${esc(e.message)}</p>`; }
   };
   const loadReq = async () => {
     const box = $("#tReq"); if (!box) return;
     try {
       const { requests } = await api("myRequests");
       const open = requests.filter(r => r.status === "open"), answered = requests.filter(r => r.status === "answered").slice(0, 10);
+      const st = $("#tStats");
+      if (st) st.innerHTML = [["Waiting", open.length], ["Corrected", requests.filter(r => r.status === "answered").length], ["Writing", requests.filter(r => r.kind === "writing").length], ["Speaking", requests.filter(r => r.kind === "speaking").length]].map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
       box.innerHTML = (open.length ? `<div class="req-list">${open.map(r => reqCard(r, true)).join("")}</div>` : `<p class="muted">No correction waiting. 👍</p>`)
         + (answered.length ? `<details style="margin-top:16px"><summary>Recently corrected (${answered.length})</summary><div class="req-list" style="margin-top:12px">${answered.map(r => reqCard(r, true)).join("")}</div></details>` : "");
       $$(".req-answer").forEach(f => f.onsubmit = async e => {
@@ -3256,15 +3101,14 @@ function viewTeach() {
       });
     } catch (e) { box.innerHTML = `<p class="pm-err">${esc(e.message)}</p>`; }
   };
-  loadBook(); loadReq();
+  loadReq();
 }
 
 /* =========================================================
    TABLEAU DE BORD ADMIN : #/admin
    ========================================================= */
 const CODE_TYPES = [
-  ["plan", "level", "Student · Know my level"], ["plan", "prep", "Student · IELTS preparation"], ["plan", "premium", "Student · Preparation + Teacher"],
-  ["live", "1", "Live · 1 session"], ["live", "4", "Live · pack 4 sessions"], ["live", "8", "Live · pack 8 sessions"],
+  ["plan", "level", "Student · Diagnostic (1 month)"], ["plan", "prep", "Student · Full preparation (1 month)"], ["plan", "premium", "Student · Premium + Expert (1 month)"],
   ["teacher", "1", "Teacher · 1 month"], ["teacher", "3", "Teacher · 3 months"], ["teacher", "12", "Teacher · 12 months"]
 ];
 function viewAdmin(p) {
@@ -3274,14 +3118,14 @@ function viewAdmin(p) {
     <section class="admin-head fade-in"><div><span class="eyebrow">Solvarynlabs · administration</span><h1>Admin dashboard</h1><p class="muted">Students, teachers, payments, codes and classes in one place.</p></div>
       <div class="row"><a class="btn btn-ghost btn-sm" href="#/teach">Teacher space</a><a class="btn btn-ghost btn-sm" href="#/dashboard">Student view</a></div></section>
     <div class="admin-stats" id="aStats"><p class="muted">Loading…</p></div>
-    <div class="tabs admin-tabs">${[["sales", "Sales"], ["users", "Users"], ["orders", "Payments"], ["promos", "Promo codes"], ["schools", "Schools"], ["codes", "Activation codes"], ["classes", "Live classes"], ["log", "Log"], ["security", "Password"]].map(([k, l]) => `<button data-atab="${k}" class="${tab === k ? "active" : ""}">${l}</button>`).join("")}</div>
+    <div class="tabs admin-tabs">${[["sales", "Sales"], ["users", "Users"], ["orders", "Payments"], ["promos", "Promo codes"], ["schools", "Schools"], ["codes", "Activation codes"], ["log", "Log"], ["security", "Password"]].map(([k, l]) => `<button data-atab="${k}" class="${tab === k ? "active" : ""}">${l}</button>`).join("")}</div>
     <div id="aBody"><p class="muted">Loading…</p></div>
   </div>`;
   $$("[data-atab]").forEach(b => b.onclick = () => { location.hash = "#/admin/" + b.dataset.atab; });
   api("adminStats").then(st => {
     const box = $("#aStats"); if (!box) return;
     box.innerHTML = [["Users", st.users, `${st.newThisWeek} new this week`], ["Students", st.students, `${st.activeToday} active today`], ["Teachers", st.teachers, `${st.teachersPending} waiting`],
-      ["Plans sold", st.plans.level + st.plans.prep + st.plans.premium, `${st.plans.level} level · ${st.plans.prep} prep · ${st.plans.premium} teacher`], ["Live classes", st.bookingsActive, `${st.bookingsDone} done`], ["Corrections", st.openRequests, "waiting"]]
+      ["Plans sold", st.plans.level + st.plans.prep + st.plans.premium, `${st.plans.level} level · ${st.plans.prep} prep · ${st.plans.premium} teacher`], ["Corrections", st.openRequests, "waiting"]]
       .map(([l, v, sub]) => `<div class="a-stat"><small>${l}</small><b>${v}</b><span>${esc(sub)}</span></div>`).join("");
     window.__codeStats = st.codeStats;
   }).catch(e => { const b = $("#aStats"); if (b) b.innerHTML = `<p class="pm-err">${esc(e.message)}</p>`; });
@@ -3321,10 +3165,9 @@ function adminUsers(body, search = "", roleF = "") {
 function adminEditUser(u, done) {
   const m = openModal(`<div class="modal-head" style="--img:url('${photo("grad", 900)}')"><span class="eyebrow">Manage user</span><h2>${esc(u.name || u.email)}</h2><p>${esc(u.email)} · ${roleLabel(u.role)}</p></div>
     <form class="modal-body a-edit" id="aEdit">
-      <p class="small muted">Use this when a student or teacher sends you a payment receipt: give the plan, sessions or subscription directly, without a code.</p>
+      <p class="small muted">Use this when a student or teacher sends you a payment receipt: give the plan or the teacher subscription directly, without a code.</p>
       <label>Role<select name="role">${["student", "teacher", "admin"].map(r => `<option value="${r}" ${u.role === r ? "selected" : ""}>${roleLabel(r)}</option>`).join("")}</select></label>
       <label>Student plan<select name="plan"><option value="">No plan</option>${PLAN_LIST.map(pl => `<option value="${pl.id}" ${u.plan === pl.id ? "selected" : ""}>${esc(pl.name)} · ${money(pl.price)}</option>`).join("")}</select></label>
-      <label>Add live sessions (now ${u.live_credits})<select name="addCredits"><option value="0">No change</option>${[1, 4, 8, -1].map(n => `<option value="${n}">${n > 0 ? "+" + n : n} session${Math.abs(n) > 1 ? "s" : ""}</option>`).join("")}</select></label>
       <label>Teacher subscription<select name="teacherMonths"><option value="0">No change</option>${TEACHER_PLANS.map(tp => `<option value="${tp.months}">+ ${esc(tp.name)} · ${money(tp.price)}</option>`).join("")}</select></label>
       <label>Teacher status<select name="teacherStatus"><option value="">No change</option>${["pending", "active", "suspended", "none"].map(x => `<option value="${x}">${x}</option>`).join("")}</select></label>
       <label>Note (e.g. receipt number)<input name="note" maxlength="200"></label>
@@ -3416,33 +3259,33 @@ function openRating(bookingId, tname, done) {
 function drawCertificate(c, P, L, name) {
   const x = c.getContext("2d"), W = 1600, H = 1131, F = "Barlow, Arial, sans-serif";
   x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
-  x.fillStyle = "#e4002b"; x.fillRect(0, 0, W, 26); x.fillRect(0, H - 26, W, 26);
+  x.fillStyle = "#f47b20"; x.fillRect(0, 0, W, 26); x.fillRect(0, H - 26, W, 26);
   x.strokeStyle = "#141414"; x.lineWidth = 3; x.strokeRect(60, 70, W - 120, H - 140);
-  x.strokeStyle = "#e4002b"; x.lineWidth = 1.5; x.strokeRect(78, 88, W - 156, H - 176);
-  x.fillStyle = "#e4002b"; x.beginPath(); x.moveTo(130, 140); x.lineTo(214, 140); x.lineTo(214, 209); x.lineTo(199, 224); x.lineTo(130, 224); x.fill();
+  x.strokeStyle = "#f47b20"; x.lineWidth = 1.5; x.strokeRect(78, 88, W - 156, H - 176);
+  x.fillStyle = "#f47b20"; x.beginPath(); x.moveTo(130, 140); x.lineTo(214, 140); x.lineTo(214, 209); x.lineTo(199, 224); x.lineTo(130, 224); x.fill();
   x.fillStyle = "#fff"; x.font = `900 62px ${F}`; x.textAlign = "center"; x.fillText("i", 172, 205);
-  x.textAlign = "left"; x.fillStyle = "#141414"; x.font = `800 52px ${F}`; x.fillText("IELTS", 236, 200); const w = x.measureText("IELTS").width; x.fillStyle = "#e4002b"; x.fillText("Pro", 236 + w, 200);
-  x.textAlign = "center"; x.fillStyle = "#e4002b"; x.font = `800 26px ${F}`; x.fillText("CERTIFICATE OF LEVEL", W / 2, 330);
+  x.textAlign = "left"; x.fillStyle = "#141414"; x.font = `800 52px ${F}`; x.fillText("IELTS", 236, 200); const w = x.measureText("IELTS").width; x.fillStyle = "#f47b20"; x.fillText("Pro", 236 + w, 200);
+  x.textAlign = "center"; x.fillStyle = "#f47b20"; x.font = `800 26px ${F}`; x.fillText("CERTIFICATE OF LEVEL", W / 2, 330);
   x.fillStyle = "#141414"; x.font = `600 30px ${F}`; x.fillText("This certifies that", W / 2, 400);
   x.font = `900 92px ${F}`; x.fillText(name, W / 2, 510, W - 300);
-  x.fillStyle = "#e4002b"; x.fillRect(W / 2 - 160, 540, 320, 5);
-  x.fillStyle = "#141414"; x.font = `600 30px ${F}`; x.fillText(`completed the IELTS Pro ${P.test ? "full placement test " + P.test : "placement test"} with an estimated band of`, W / 2, 610);
-  x.font = `900 150px ${F}`; x.fillStyle = "#e4002b"; x.fillText(P.band.toFixed(1), W / 2, 780);
+  x.fillStyle = "#f47b20"; x.fillRect(W / 2 - 160, 540, 320, 5);
+  x.fillStyle = "#141414"; x.font = `600 30px ${F}`; x.fillText(`completed the Linguora ${P.test ? "full placement test " + P.test : "placement test"} with an estimated band of`, W / 2, 610);
+  x.font = `900 150px ${F}`; x.fillStyle = "#f47b20"; x.fillText(P.band.toFixed(1), W / 2, 780);
   x.fillStyle = "#141414"; x.font = `800 40px ${F}`; x.fillText(`Level ${L.id} — ${L.name}`, W / 2, 845);
   const sk = Object.entries(P.skills || {}).map(([k, v]) => `${SKILL_NAMES[k] || k} ${Number(v.band).toFixed(1)}`).join("   ·   ");
   x.fillStyle = "#555"; x.font = `600 24px ${F}`; x.fillText(sk, W / 2, 900, W - 260);
   x.textAlign = "left"; x.fillStyle = "#141414"; x.font = `700 24px ${F}`; x.fillText("Date: " + new Date(P.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 140, 990);
   x.textAlign = "right"; x.fillText("Solvarynlabs · Aïn Beïda", W - 140, 990);
-  x.textAlign = "center"; x.fillStyle = "#888"; x.font = `500 18px ${F}`; x.fillText("Estimated band from an IELTS Pro practice test — not an official IELTS result. " + SITE_URL.replace("https://", ""), W / 2, 1040);
+  x.textAlign = "center"; x.fillStyle = "#888"; x.font = `500 18px ${F}`; x.fillText("Estimated band from an Linguora practice test — not an official IELTS result. " + SITE_URL.replace("https://", ""), W / 2, 1040);
 }
 function openCertificate(P, L) {
   const m = openModal(`<div class="modal-head" style="--img:url('${photo("grad", 900)}')"><span class="eyebrow">Certificate</span><h2>Your level certificate</h2><p>Download it and share it with your friends and family.</p></div>
     <div class="modal-body"><label class="cert-name">Name on the certificate<input id="certName" maxlength="60" value="${esc((PROFILE && PROFILE.name) || "")}" placeholder="Your full name"></label>
       <canvas id="certCv" width="1600" height="1131" class="cert-cv"></canvas>
       <div class="row" style="margin-top:14px"><button class="btn btn-primary" id="certPdf">Download PDF</button><button class="btn btn-ghost" id="certPng">Download image (PNG)</button></div></div>`, "modal-wide");
-  const cv = $("#certCv", m), draw = () => drawCertificate(cv, P, L, $("#certName").value.trim() || "IELTS Pro student");
+  const cv = $("#certCv", m), draw = () => drawCertificate(cv, P, L, $("#certName").value.trim() || "Linguora student");
   document.fonts.ready.then(draw); $("#certName").oninput = draw;
-  const file = () => "ielts-pro-certificate-" + (($("#certName").value || "student").replace(/[^a-z0-9]+/gi, "-").toLowerCase());
+  const file = () => "linguora-certificate-" + (($("#certName").value || "student").replace(/[^a-z0-9]+/gi, "-").toLowerCase());
   $("#certPng").onclick = () => { const a = document.createElement("a"); a.download = file() + ".png"; a.href = cv.toDataURL("image/png"); a.click(); };
   $("#certPdf").onclick = async () => {
     try {
@@ -3479,10 +3322,10 @@ async function fillReferral(box) {
   try {
     const d = await api("referrals");
     const link = SITE_URL + "?ref=" + d.code;
-    const msg = `I prepare IELTS with IELTS Pro. Create your account with my link: ${link}`;
-    box.innerHTML = `<div class="ref-card"><div><span class="eyebrow">Invite your friends</span><h3>Get a free live class</h3><p class="muted">When a friend creates an account with your link and buys a plan, you get <b>1 free live session</b> with a teacher.</p></div>
+    const msg = `I prepare IELTS with Linguora. Create your account with my link: ${link}`;
+    box.innerHTML = `<div class="ref-card"><div><span class="eyebrow">Invite your friends</span><h3>Get a free month</h3><p class="muted">When a friend creates an account with your link and buys a plan, you get <b>1 free month</b> on your plan.</p></div>
       <div class="ref-link"><input readonly value="${esc(link)}" aria-label="Your invitation link" id="refLink"><button class="btn btn-dark btn-sm" id="refCopy">Copy</button><a class="btn btn-primary btn-sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Share on WhatsApp</a></div>
-      ${d.friends.length ? `<ul class="ref-friends">${d.friends.map(f => `<li><b>${esc(f.name)}</b><span class="st ${f.paid ? "st-ok" : "st-wait"}">${f.paid ? "bought · +1 session" : "signed up"}</span></li>`).join("")}</ul>` : `<p class="small muted">No friend invited yet.</p>`}</div>`;
+      ${d.friends.length ? `<ul class="ref-friends">${d.friends.map(f => `<li><b>${esc(f.name)}</b><span class="st ${f.paid ? "st-ok" : "st-wait"}">${f.paid ? "bought · +1 month" : "signed up"}</span></li>`).join("")}</ul>` : `<p class="small muted">No friend invited yet.</p>`}</div>`;
     $("#refCopy").onclick = async () => { try { await navigator.clipboard.writeText(link); toast("Link copied"); } catch { $("#refLink").select(); } };
   } catch (e) { box.innerHTML = ""; }
 }
@@ -3501,14 +3344,14 @@ async function fillSchool(box) {
 function viewMessages(withId) {
   app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
     <div class="chat-wrap"><aside class="chat-list" id="chatList"><p class="muted small" style="padding:14px">Loading…</p></aside>
-      <section class="chat-main" id="chatMain"><div class="chat-empty"><h3>Your messages</h3><p class="muted">Write to your teacher (or your students) before or after a class. Choose a conversation on the left.</p></div></section></div></div>`;
+      <section class="chat-main" id="chatMain"><div class="chat-empty"><h3>Your messages</h3><p class="muted">Write to the teacher who corrected your work (or to your students). Choose a conversation on the left.</p></div></section></div></div>`;
   let poll = 0; onLeave(() => clearTimeout(poll));
   const loadList = async () => {
     try {
       const { chats } = await api("chatList");
       const box = $("#chatList"); if (!box) return;
       box.innerHTML = chats.length ? chats.map(c => `<a class="chat-item ${c.id === withId ? "on" : ""}" href="#/messages/${c.id}">${c.photo ? `<img src="${esc(c.photo)}" alt="" referrerpolicy="no-referrer">` : `<i>${initials(c.name)}</i>`}<span><b>${esc(c.name)}</b><small>${c.last ? (c.last.fromMe ? "You: " : "") + esc(c.last.body.slice(0, 40)) : roleLabel(c.role)}</small></span>${c.unread ? `<em>${c.unread}</em>` : ""}</a>`).join("")
-        : `<p class="muted small" style="padding:14px">Book a live class first: you can then write to your teacher here.</p>`;
+        : `<p class="muted small" style="padding:14px">Send your Writing or Speaking for correction first: you can then write to your teacher here.</p>`;
     } catch (e) { $("#chatList").innerHTML = `<p class="pm-err small" style="padding:14px">${esc(e.message)}</p>`; }
   };
   const loadThread = async (scroll) => {
@@ -3539,37 +3382,27 @@ async function pollUnread() {
   setTimeout(pollUnread, 60000);
 }
 
-// ---------- 3. Rappels de cours (sur le site + notification) ----------
-async function checkReminders() {
-  if (!PROFILE) return;
-  try {
-    const { bookings } = await api("myBookings");
-    const now = Date.now();
-    const soon = bookings.filter(b => b.status === "booked" && bkStart(b).getTime() > now - 10 * 60000 && bkStart(b).getTime() - now < 24 * 3600e3)
-      .sort((a, b) => bkStart(a) - bkStart(b))[0];
-    let bar = $("#classBar");
-    if (!soon) { if (bar) bar.remove(); return; }
-    const mins = Math.round((bkStart(soon).getTime() - now) / 60000);
-    if (!bar) { bar = document.createElement("div"); bar.id = "classBar"; document.body.appendChild(bar); }
-    bar.innerHTML = `<span>📅 ${mins > 0 ? `Your live class starts in <b>${mins > 60 ? Math.round(mins / 60) + " h" : mins + " min"}</b>` : "<b>Your live class is now</b>"} · ${esc(soon.slot)} · ${esc((soon.teacher && soon.teacher.name) || (soon.student && soon.student.name) || "")}</span>
-      <a class="btn btn-white btn-sm" href="${LC.roomBase + soon.room}" target="_blank" rel="noopener">${mins <= 15 ? "Join now" : "Open the room"}</a><button class="cb-x" aria-label="Hide">×</button>`;
-    $(".cb-x", bar).onclick = () => bar.remove();
-    // notification du navigateur 15 min avant, si l'élève l'a autorisée
-    if ("Notification" in window && Notification.permission === "granted" && mins > 15 && mins < 24 * 60) {
-      clearTimeout(window.__remT);
-      window.__remT = setTimeout(() => { try { new Notification("IELTS Pro · your class starts in 15 min", { body: soon.topic + " · " + soon.slot, icon: "assets/icon-192.png" }); } catch { } }, (mins - 15) * 60000);
-    }
-  } catch { }
+// ---------- 3. Rappel : fin de l'abonnement mensuel ----------
+function checkReminders() {
+  let bar = $("#classBar");
+  const until = PROFILE && PROFILE.plan && PROFILE.plan_until ? new Date(PROFILE.plan_until).getTime() : 0;
+  const days = until ? Math.ceil((until - Date.now()) / 864e5) : 99;
+  const expired = PROFILE && !PROFILE.plan && PROFILE.plan_expired;
+  if (!(expired || days <= 3) || sessionStorage.getItem("lgBarHidden")) { if (bar) bar.remove(); return; }
+  if (!bar) { bar = document.createElement("div"); bar.id = "classBar"; document.body.appendChild(bar); }
+  bar.innerHTML = `<span>📅 ${expired ? "<b>Your monthly plan has ended.</b> Renew it to open your course and tests again." : `Your plan ends in <b>${days} day${days > 1 ? "s" : ""}</b>.`}</span>
+    <a class="btn btn-white btn-sm" href="#/plans">Renew</a><button class="cb-x" aria-label="Hide">×</button>`;
+  $(".cb-x", bar).onclick = () => { try { sessionStorage.setItem("lgBarHidden", "1"); } catch { } bar.remove(); };
 }
 
 // ---------- 4. Application installable ----------
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; document.body.classList.add("can-install"); });
-window.addEventListener("appinstalled", () => { installEvt = null; document.body.classList.remove("can-install"); toast("IELTS Pro is installed on your phone!"); });
+window.addEventListener("appinstalled", () => { installEvt = null; document.body.classList.remove("can-install"); toast("Linguora is installed on your phone!"); });
 async function installApp() {
   if (installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null; document.body.classList.remove("can-install"); return; }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  openModal(`<div class="modal-head" style="--img:url('${photo("hero", 900)}')"><span class="eyebrow">Install the app</span><h2>IELTS Pro on your home screen</h2><p>Open IELTS Pro like an app, in one tap, full screen.</p></div>
+  openModal(`<div class="modal-head" style="--img:url('${photo("hero", 900)}')"><span class="eyebrow">Install the app</span><h2>Linguora on your home screen</h2><p>Open Linguora like an app, in one tap, full screen.</p></div>
     <div class="modal-body"><ol class="method-list">${ios ? `<li>Open this site in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>`
       : `<li>Open this site in <b>Chrome</b>.</li><li>Tap the menu <b>⋮</b> at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>`}</ol></div>`);
 }
@@ -3578,13 +3411,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
 // ---------- 2. Bouton de contact flottant ----------
 function contactFab() {
   if (!PC.whatsapp || $("#contactFab")) return;
-  const a = document.createElement("a"); a.id = "contactFab"; a.href = waLink("Hello IELTS Pro, "); a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Contact us on WhatsApp");
+  const a = document.createElement("a"); a.id = "contactFab"; a.href = waLink("Hello Linguora, "); a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Contact us on WhatsApp");
   a.innerHTML = `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>`;
   document.body.appendChild(a);
 }
 
 // ---------- 12. Admin : ventes ----------
-const OFFER_NAMES = { "plan:level": "Know my level", "plan:prep": "IELTS preparation", "plan:premium": "Preparation + Teacher", "live:1": "Live · 1 session", "live:4": "Live · 4 sessions", "live:8": "Live · 8 sessions", "teacher:1": "Teacher · 1 month", "teacher:3": "Teacher · 3 months", "teacher:12": "Teacher · 12 months" };
+const OFFER_NAMES = { "plan:level": "Diagnostic", "plan:prep": "Full preparation", "plan:premium": "Premium + Expert", "live:1": "Live · 1 session", "live:4": "Live · 4 sessions", "live:8": "Live · 8 sessions", "teacher:1": "Teacher · 1 month", "teacher:3": "Teacher · 3 months", "teacher:12": "Teacher · 12 months" };
 function adminSales(body) {
   api("adminRevenue").then(d => {
     const months = []; for (let i = 5; i >= 0; i--) { const dt = new Date(); dt.setDate(1); dt.setMonth(dt.getMonth() - i); months.push(dt.toISOString().slice(0, 7)); }
@@ -3709,11 +3542,11 @@ function viewToefl() {
   app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
     <section class="toefl-hero fade-in">
       <div>
-        <span class="eyebrow" style="color:#fff">New on IELTS Pro</span>
+        <span class="eyebrow" style="color:#fff">New on Linguora</span>
         <h1 class="display">TOEFL iBT, the 2026 format.</h1>
         <p>Since 21 January 2026, the TOEFL iBT is shorter, with 12 new task types and scores from 1 to 6. Practise every task in real conditions, get your band for each section, and see your CEFR level and IELTS equivalent.</p>
         <div class="row" style="margin-top:22px">${TOEFL_TESTS.map((tt, i) => `<a class="btn ${i ? "btn-outline-white" : "btn-white"} btn-lg" href="#/toefl-test/${tt.id}">${S.toeflDone && S.toeflDone[tt.id] ? "Retake" : "Start"} TOEFL test ${tt.id} ${ic("arrow", "arrow")}</a>`).join("")}</div>
-        <p class="small" style="opacity:.85;margin-top:14px">About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in every IELTS Pro plan.</p>
+        <p class="small" style="opacity:.85;margin-top:14px">About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in every Linguora plan.</p>
       </div>
       <div class="toefl-score-card">
         <small>${last ? "Your last TOEFL result" : "Example result"}</small>
@@ -3942,10 +3775,10 @@ function viewToeflResult() {
     </section>
     <div class="grid grid-2" style="margin-top:20px;align-items:start">
       <div class="card"><h3>Work on ${weakest.name} first</h3><p class="muted">${advice[weakest.key]}</p>
-        <div class="row"><a class="btn btn-primary" href="#/live">Practise with a teacher ${ic("arrow", "sm arrow")}</a><a class="btn btn-ghost" href="#/toefl">Take another test</a></div></div>
+        <div class="row"><a class="btn btn-primary" href="#/teacher/speaking">Get a teacher's feedback ${ic("arrow", "sm arrow")}</a><a class="btn btn-ghost" href="#/toefl">Take another test</a></div></div>
       <div class="card"><h3>Writing feedback</h3>${R.writingFb.length ? `<ul class="wr-fb">${R.writingFb.map(([i, x]) => `<li><span>${i}</span>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">No writing was submitted.</p>`}</div>
     </div>
-    <p class="small muted" style="margin-top:16px">Estimate from an IELTS Pro practice test — not an official ETS score. CEFR, 0–120 and IELTS equivalents are approximate.</p>
+    <p class="small muted" style="margin-top:16px">Estimate from an Linguora practice test — not an official ETS score. CEFR, 0–120 and IELTS equivalents are approximate.</p>
   </div>`;
 }
 
@@ -3954,7 +3787,7 @@ function viewToeflResult() {
    ========================================================= */
 const ROUTES = {
   "": viewHome, test: viewTest, result: viewResult,
-  dashboard: viewDashboard, grammar: viewGrammar, vocab: p => viewVocab(p, "cards"), toolkit: viewToolkit, books: viewBooks, book: viewBook, about: viewAbout, premium: viewPremium, plans: viewPlans, live: viewLive, owner: viewOwner, teach: viewTeach, admin: viewAdmin, adminlogin: viewAdminLogin, messages: viewMessages, rank: viewRank, toefl: viewToefl, "toefl-test": viewToeflTest, "toefl-result": viewToeflResult, teacher: viewTeacher, login: viewLogin, signup: viewSignup, forgot: viewForgot, account: viewAccount,
+  dashboard: viewDashboard, grammar: viewGrammar, vocab: p => viewVocab(p, "cards"), toolkit: viewToolkit, books: viewBooks, book: viewBook, about: viewAbout, premium: viewPremium, plans: viewPlans, owner: viewOwner, teach: viewTeach, admin: viewAdmin, adminlogin: viewAdminLogin, messages: viewMessages, rank: viewRank, toefl: viewToefl, "toefl-test": viewToeflTest, "toefl-result": viewToeflResult, teacher: viewTeacher, login: viewLogin, signup: viewSignup, forgot: viewForgot, account: viewAccount,
   reading: viewReading, listening: viewListening, writing: viewWriting, speaking: p => viewSpeaking(p, "2"), progress: viewProgress
 };
 const NEEDS_LEVEL = ["toolkit", "dashboard", "grammar", "vocab", "reading", "listening", "writing", "speaking", "progress"];
@@ -3969,10 +3802,10 @@ function render() {
   if (S.ownerTest && !fbUser) fbUser = { uid: "owner-test", displayName: "Owner Test", email: "", photoURL: "" };
   if (["teach", "admin"].includes(r) && !PROFILE) { if (r === "teach") { S.signupAs = "teacher"; toast("Create your teacher account"); location.hash = "#/signup"; } else { location.hash = "#/adminlogin"; } return; }
   if (["messages", "rank"].includes(r) && !PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }
-  if (r === "live" && !fbUser) { toast("Create your free account first"); location.hash = "#/signup"; return; }
+  if (r === "live") { location.hash = "#/plans"; return; } // les cours en direct ont été retirés
   if ((needsTest || needsPrep) && !fbUser) { toast("Create your free account first"); location.hash = "#/signup"; return; }
   if (needsTest && planRank() < 1 && !isTeacherAcc()) { toast("Choose a plan to take the test"); location.hash = "#/plans"; return; }
-  if (needsPrep && planRank() < 2) { toast("The course is in the IELTS preparation plan"); location.hash = "#/plans"; return; }
+  if (needsPrep && planRank() < 2) { toast("The course is in the Full preparation plan"); location.hash = "#/plans"; return; }
   if (NEEDS_LEVEL.includes(r) && !S.level) { toast("Take the placement test first"); location.hash = "#/test"; return; }
   updateTop();
   (ROUTES[r] || viewHome)(p);

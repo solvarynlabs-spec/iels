@@ -1,11 +1,11 @@
 /* =========================================================
-   IELTS Pro — RÉGLAGES (à modifier par Solvarynlabs)
+   Linguora — RÉGLAGES (à modifier par Solvarynlabs)
    ========================================================= */
 const PREMIUM_CONFIG = {
   // Prix affiché sur la page Premium
-  price: 5000,
+  price: 3000,
   currency: "DA",
-  priceNote: "one payment",
+  priceNote: "per month",
 
   // Compte marchand SofizPay : ton adresse PUBLIQUE (commence par G). Elle peut être publiée sans risque.
   // Ne mets JAMAIS ici une clé secrète (qui commence par S).
@@ -34,48 +34,21 @@ const PREMIUM_CONFIG = {
    Les codes Premium existants (codeHashes ci-dessus) activent l'offre « Prep + Teacher ».
    ========================================================= */
 const PLANS = [
-  { id: "level", rank: 1, name: "Know my level", price: 1500, tagline: "Just find out your IELTS band",
-    features: ["Quick placement test (15 min)", "5 full timed tests: Listening, Reading, Grammar, Writing", "Band score for each skill", "Writing feedback"],
+  { id: "level", rank: 1, name: "Diagnostic", price: 1500, tagline: "Know your IELTS and TOEFL level",
+    features: ["IELTS placement test and 5 full timed tests", "TOEFL iBT: 2 full practice tests (2026 format)", "Your band for each skill", "Instant Writing analysis"],
     codeHashes: [] },
-  { id: "prep", rank: 2, name: "IELTS preparation", price: 4500, tagline: "Find your level, then prepare for the exam", best: true,
-    features: ["Everything in Know my level", "Full course at your level: 72 corrected exercises", "Grammar, vocabulary, reading, listening, writing, speaking", "Study book for your level", "Dashboard and 7-day plan"],
+  { id: "prep", rank: 2, name: "Full preparation", price: 2500, tagline: "Find your level, then train every day", best: true,
+    features: ["Everything in Diagnostic", "Full course at your level: 72 corrected exercises", "The four skills, grammar and vocabulary", "Study book for your level", "Dashboard and weekly study plan"],
     codeHashes: [] },
-  { id: "premium", rank: 3, name: "Preparation + Teacher", price: 8000, tagline: "The full course with a real teacher",
-    features: ["Everything in IELTS preparation", "Writing essays corrected by a teacher", "Speaking recordings assessed by a teacher", "Personal advice on what to improve"],
-    codeHashes: [] }
-];
-
-/* =========================================================
-   COURS EN DIRECT (vidéo, comme Zoom) — élève + professeur
-   Chaque formule donne des séances. L'élève choisit un créneau, envoie la demande
-   au professeur (WhatsApp / e-mail) avec le lien de la salle, puis rejoint la salle vidéo.
-   Salle vidéo : Jitsi Meet (gratuit, sans installation). Le professeur se connecte
-   avec son compte Google dans la salle pour l'ouvrir.
-   Les codes d'activation sont dans codes-PRIVES-cours-en-direct.txt (jamais publié).
-   ========================================================= */
-const LIVE_CONFIG = {
-  teacher: "Your IELTS teacher",
-  minutes: 60,                       // durée d'une séance
-  closedDays: [5],                   // 0 = dimanche … 5 = vendredi (fermé)
-  slots: ["09:00", "11:00", "14:00", "17:00", "20:00"],
-  roomBase: "https://meet.jit.si/"
-};
-const LIVE_PACKS = [
-  { id: "live1", sessions: 1, name: "1 live session", price: 2000, tagline: "Try a 1-to-1 video class",
-    features: ["60 min video call with a teacher", "Speaking practice and feedback", "Questions about your level"],
-    codeHashes: [] },
-  { id: "live4", sessions: 4, name: "Pack 4 sessions", price: 7000, tagline: "One class a week for a month", best: true,
-    features: ["4 × 60 min video calls", "Speaking mock tests (Parts 1, 2, 3)", "Writing reviewed live, on screen", "Personal plan for your level"],
-    codeHashes: [] },
-  { id: "live8", sessions: 8, name: "Pack 8 sessions", price: 12000, tagline: "Intensive preparation before the exam",
-    features: ["8 × 60 min video calls", "Full mock exam with the teacher", "Speaking and Writing every session", "Best price per session"],
+  { id: "premium", rank: 3, name: "Premium + Expert", price: 3000, tagline: "The full course with expert correctors",
+    features: ["Everything in Full preparation", "Writing essays corrected by an expert", "Speaking recordings assessed by an expert", "Personal advice and messages with your corrector"],
     codeHashes: [] }
 ];
 
 /* =========================================================
    MODE TEST DU PROPRIÉTAIRE (Solvarynlabs)
    Page secrète : #/owner. Avec le bon code PIN, tout est débloqué sur CET appareil
-   (test, cours, cours en direct, professeur) sans payer. Le PIN n'est pas ici :
+   (test, cours, TOEFL, professeur) sans payer. Le PIN n'est pas ici :
    seulement son empreinte SHA-256.
    ========================================================= */
 const OWNER_PIN_HASH = "852929f230c61f736c1e60871b869cb130206db5f7333da3f65eba4e145d85c6";
@@ -93,7 +66,7 @@ const TEACHER_PLANS = [
   { months: 3, name: "3 months", price: 8000, note: "Most chosen", best: true },
   { months: 12, name: "12 months", price: 28000, note: "Best value" }
 ];
-const TEACHER_FEATURES = ["Your teacher profile shown to all students", "Students book live video classes with you", "Your own timetable: days and hours", "See each student's level, band and progress", "Correct Writing and Speaking requests", "Teacher dashboard with all your classes"];
+const TEACHER_FEATURES = ["Your teacher profile", "Correct Premium students' Writing and Speaking", "See each student's level, band and progress", "Message the students you correct", "Teacher dashboard with all your corrections"];
 
 /* =========================================================
    COMPTES ÉLÈVES (Google Cloud — « Se connecter avec Google »)

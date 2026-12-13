@@ -1,5 +1,5 @@
 /* =========================================================
-   IELTS Pro — 5 tests de niveau complets (textes originaux)
+   Linguora — 5 tests de niveau complets (textes originaux)
    Chaque test : Listening (2 parties), Reading (2 textes),
    Grammar & Vocabulary (10 questions), Writing (1 tâche).
    a = index de la bonne réponse (les options sont mélangées à l'écran)

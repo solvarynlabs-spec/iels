@@ -1,5 +1,5 @@
 /* =========================================================
-   IELTS Pro — TOEFL iBT (format en vigueur depuis le 21 janvier 2026)
+   Linguora — TOEFL iBT (format en vigueur depuis le 21 janvier 2026)
    4 sections, 12 types de tâches, notes de 1 à 6 (demi-points).
    Textes originaux. a = index de la bonne réponse (les options sont mélangées à l'écran).
    Complete the Words : les lettres manquantes sont entre accolades, ex. "anim{als}".

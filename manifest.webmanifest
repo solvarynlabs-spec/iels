@@ -1,13 +1,13 @@
 {
-  "name": "IELTS Pro — find your level and prepare",
-  "short_name": "IELTS Pro",
-  "description": "IELTS placement tests, a course at your level and live classes with teachers.",
+  "name": "Linguora — IELTS & TOEFL preparation",
+  "short_name": "Linguora",
+  "description": "IELTS and TOEFL iBT preparation for Algerian learners: diagnostic tests, a course at your level and mock tests.",
   "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#e4002b",
+  "theme_color": "#0c1a40",
   "icons": [
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

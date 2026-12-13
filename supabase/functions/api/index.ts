@@ -1,4 +1,4 @@
-// IELTS Pro — API du site (Supabase Edge Function « api »).
+// Linguora — API du site (Supabase Edge Function « api »).
 // Le site appelle POST /functions/v1/api avec { action, ... } et l'en-tête x-session.
 // Toutes les tables sont fermées au public : seule cette fonction (clé service) y accède.
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -11,14 +11,14 @@ const PLAN_RANK: Record<string, number> = { level: 1, prep: 2, premium: 3 };
 const SITE = "https://solvarynlabs-spec.github.io/iels/";
 // Prix en DA (les mêmes que config.js). Le serveur calcule toujours le montant lui-même.
 const PRICES: Record<string, Record<string, number>> = {
-  plan: { level: 1500, prep: 4500, premium: 8000 },
+  plan: { level: 1500, prep: 2500, premium: 3000 }, // par mois
   live: { "1": 2000, "4": 7000, "8": 12000 },
   teacher: { "1": 3000, "3": 8000, "12": 28000 }
 };
 const SOFIZ_ACCOUNT = "GCBOEMS52WXFD2IC2YUJVQI74TTP3RBETE74TM6ZHGQL3R4B43RMMMKI";
 // Clé publique de SofizPay (kit officiel sofizpay-sdk-js) pour vérifier ses confirmations signées
 const SOFIZ_PUBLIC_KEY = `MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1N+bDPxpqeB9QB0affr/02aeRXAAnqHuLrgiUlVNdXtF7t+2w8pnEg+m9RRlc+4YEY6UyKTUjVe6k7v2p8JjUItk/fMNOEg/zY222EbqsKZ2mF4hzqgyJ3QHPXjZEEqABkbcYVv4ZyV2Wq0x0ykI+Hy/5YWKeah4RP2uEML1FlXGpuacnMXpW6n36dne3fUN+OzILGefeRpmpnSGO5+iJmpF2mRdKL3hs9WgaLSg6uQyrQuJA9xqcCpUmpNbIGYXN9QZxjdyRGnxivTE8awxTHV3WRcKrP2krz3ruRGF6yP6PVHEuPc0YDLsYjV5uhfs7JtIksNKhRRAQ16bAsj/9wIDAQAB`;
-const REFERRAL_REWARD = 1; // séance offerte au parrain
+const REFERRAL_MONTHS = 1; // mois offert au parrain
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
@@ -52,11 +52,15 @@ async function readSession(tok: string | null): Promise<string | null> {
 class HttpError extends Error { constructor(public status: number, msg: string) { super(msg); } }
 const fail = (status: number, msg: string): never => { throw new HttpError(status, msg); };
 const clean = (s: unknown, max = 2000) => String(s ?? "").slice(0, max);
+// Offre active : plan_until vide = sans limite (anciens achats, écoles, admin) ; sinon abonnement mensuel
+const planActive = (p: any) => !!p.plan && (!p.plan_until || new Date(p.plan_until) > new Date());
+const effPlan = (p: any) => planActive(p) ? p.plan : null;
+const addMonths = (from: Date, n: number) => { const d = new Date(from); d.setMonth(d.getMonth() + n); return d.toISOString(); };
 const isTeacherActive = (p: any) => p.role === "teacher" && p.teacher_status === "active" && (!p.teacher_until || new Date(p.teacher_until) > new Date());
 
 function publicProfile(p: any) {
   return {
-    id: p.id, email: p.email, name: p.name, photo: p.photo, role: p.role, plan: p.plan, plan_since: p.plan_since,
+    id: p.id, email: p.email, name: p.name, photo: p.photo, role: p.role, plan: effPlan(p), plan_since: p.plan_since, plan_until: p.plan_until, plan_expired: !!p.plan && !planActive(p) ? p.plan : null,
     live_credits: p.live_credits, teacher_status: p.teacher_status, teacher_until: p.teacher_until, teacher_active: isTeacherActive(p),
     teacher_bio: p.teacher_bio, teacher_slots: p.teacher_slots, teacher_closed: p.teacher_closed, created_at: p.created_at,
     ref_code: p.ref_code, group_id: p.group_id
@@ -95,7 +99,13 @@ async function applyGrant(uid: string, kind: string, value: string, source: stri
   const p = await getProfile(uid);
   const upd: any = {};
   if (kind === "plan") {
-    if ((PLAN_RANK[value] || 0) > (PLAN_RANK[p.plan] || 0)) { upd.plan = value; upd.plan_since = new Date().toISOString(); }
+    if (source === "school" || source === "admin") { upd.plan = value; upd.plan_until = null; upd.plan_since = new Date().toISOString(); }
+    else {
+      // abonnement d'un mois : prolongé si même offre encore active, sinon un mois à partir d'aujourd'hui
+      const cur = effPlan(p), same = cur === value && p.plan_until;
+      if (cur && !p.plan_until && (PLAN_RANK[cur] || 0) >= (PLAN_RANK[value] || 0)) { /* offre sans limite déjà meilleure */ }
+      else { upd.plan = value; upd.plan_until = addMonths(same ? new Date(p.plan_until) : new Date(), 1); if (!same) upd.plan_since = new Date().toISOString(); }
+    }
   } else if (kind === "live") {
     upd.live_credits = p.live_credits + Number(value);
   } else if (kind === "teacher") {
@@ -104,13 +114,16 @@ async function applyGrant(uid: string, kind: string, value: string, source: stri
     upd.teacher_until = base.toISOString(); upd.teacher_status = "active";
     if (p.role !== "admin") upd.role = "teacher";
   }
-  // parrainage : le premier achat du filleul offre une séance au parrain
+  // parrainage : le premier achat du filleul offre un mois au parrain (sur son offre, ou « Know my level » s'il n'en a pas)
   if (p.referred_by && !p.ref_rewarded && source !== "admin") {
     upd.ref_rewarded = true;
-    const { data: r } = await db.from("profiles").select("id, live_credits").eq("id", p.referred_by).maybeSingle();
+    const { data: r } = await db.from("profiles").select("id, plan, plan_until").eq("id", p.referred_by).maybeSingle();
     if (r) {
-      await db.from("profiles").update({ live_credits: r.live_credits + REFERRAL_REWARD }).eq("id", r.id);
-      await db.from("grants").insert({ user_id: r.id, kind: "live", value: String(REFERRAL_REWARD), granted_by: "referral", note: "friend: " + (p.name || p.email) });
+      const cur = effPlan(r);
+      if (!(cur && !r.plan_until)) {
+        await db.from("profiles").update({ plan: cur || "level", plan_until: addMonths(cur ? new Date(r.plan_until) : new Date(), REFERRAL_MONTHS), ...(cur ? {} : { plan_since: new Date().toISOString() }) }).eq("id", r.id);
+      }
+      await db.from("grants").insert({ user_id: r.id, kind: "plan", value: cur || "level", granted_by: "referral", note: REFERRAL_MONTHS + " month · friend: " + (p.name || p.email) });
     }
   }
   const { data: np } = Object.keys(upd).length ? await db.from("profiles").update(upd).eq("id", uid).select("*").single() : { data: p };
@@ -148,9 +161,13 @@ async function markOrderPaid(o: any, source: string, raw: unknown) {
 }
 const weekXP = (st: any) => { const a = st?.activity || {}; let n = 0; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); n += a[d] || 0; } return n; };
 const shortName = (n: string) => { const w = String(n || "Student").trim().split(/\s+/); return w[0] + (w[1] ? " " + w[1][0] + "." : ""); };
+// élève et professeur peuvent s'écrire s'ils ont eu un cours ou une correction ensemble
 async function sharesBooking(a: string, b: string) {
-  const { count } = await db.from("bookings").select("*", { count: "exact", head: true }).or(`and(student_id.eq.${a},teacher_id.eq.${b}),and(student_id.eq.${b},teacher_id.eq.${a})`);
-  return (count || 0) > 0;
+  const pair = `and(student_id.eq.${a},teacher_id.eq.${b}),and(student_id.eq.${b},teacher_id.eq.${a})`;
+  const { count } = await db.from("bookings").select("*", { count: "exact", head: true }).or(pair);
+  if ((count || 0) > 0) return true;
+  const { count: c2 } = await db.from("requests").select("*", { count: "exact", head: true }).or(pair);
+  return (c2 || 0) > 0;
 }
 const stateSummary = (st: any) => st ? { level: st.level || null, band: st.placement?.band ?? null, xp: st.xp || 0, fullTests: Object.keys(st.fullTests || {}).length, lastTest: st.placement?.date || null } : null;
 
@@ -333,7 +350,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
 
   async requestCorrection({ uid, body }) {
     const p = await getProfile(uid!);
-    if ((PLAN_RANK[p.plan] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Preparation + Teacher plan.");
+    if ((PLAN_RANK[effPlan(p)] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Premium plan.");
     const kind = body.kind === "speaking" ? "speaking" : "writing";
     const content = clean(body.content, 12000);
     const audio = body.audioPath ? clean(body.audioPath, 200) : null;
@@ -378,7 +395,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
 
   async createOrder({ uid, body }) {
     const kind = clean(body.kind, 10), value = clean(body.value, 10);
-    const base = priceOf(kind, value);
+    const base = kind === "live" ? 0 : priceOf(kind, value); // les cours en direct ne sont plus vendus
     if (!base) fail(400, "Unknown offer.");
     let amount = base, promo: string | null = null;
     if (body.promo) {
@@ -423,7 +440,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
   /* ----- enregistrements Speaking ----- */
   async uploadUrl({ uid, body }) {
     const p = await getProfile(uid!);
-    if ((PLAN_RANK[p.plan] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Preparation + Teacher plan.");
+    if ((PLAN_RANK[effPlan(p)] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Premium plan.");
     const ext = ["webm", "ogg", "mp3", "m4a", "wav", "mp4"].includes(String(body.ext)) ? body.ext : "webm";
     const path = `${uid}/${crypto.randomUUID()}.${ext}`;
     const { data, error } = await db.storage.from("recordings").createSignedUploadUrl(path);
@@ -459,7 +476,8 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
       partnerIds = (data || []).map(m => m.sender_id === uid ? m.receiver_id : m.sender_id);
     }
     const { data: bk } = await db.from("bookings").select("student_id, teacher_id").or(`student_id.eq.${uid},teacher_id.eq.${uid}`);
-    partnerIds = [...new Set([...partnerIds, ...(bk || []).map(b => b.student_id === uid ? b.teacher_id : b.student_id)])].filter(x => x !== uid);
+    const { data: rq } = await db.from("requests").select("student_id, teacher_id").not("teacher_id", "is", null).or(`student_id.eq.${uid},teacher_id.eq.${uid}`);
+    partnerIds = [...new Set([...partnerIds, ...[...(bk || []), ...(rq || [])].map(b => b.student_id === uid ? b.teacher_id : b.student_id)])].filter(x => x && x !== uid);
     if (!partnerIds.length) return { chats: [] };
     const { data: people } = await db.from("profiles").select("id, name, photo, role").in("id", partnerIds);
     const { data: msgs } = await db.from("messages").select("*").or(`sender_id.eq.${uid},receiver_id.eq.${uid}`).order("created_at", { ascending: false }).limit(1000);
@@ -576,7 +594,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
   /* ----- admin ----- */
   async adminStats({ uid }) {
     await requireAdmin(uid!);
-    const { data: users } = await db.from("profiles").select("role, plan, teacher_status, live_credits, created_at, last_seen");
+    const { data: users } = await db.from("profiles").select("role, plan, plan_until, teacher_status, live_credits, created_at, last_seen");
     const u = users || [];
     const day = 864e5, now = Date.now();
     const { count: bookingsActive } = await db.from("bookings").select("*", { count: "exact", head: true }).eq("status", "booked");
@@ -588,7 +606,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
     return {
       users: u.length, students: u.filter(x => x.role === "student").length, teachers: u.filter(x => x.role === "teacher").length,
       teachersPending: u.filter(x => x.role === "teacher" && x.teacher_status === "pending").length, admins: u.filter(x => x.role === "admin").length,
-      plans: { level: u.filter(x => x.plan === "level").length, prep: u.filter(x => x.plan === "prep").length, premium: u.filter(x => x.plan === "premium").length },
+      plans: { level: u.filter(x => effPlan(x) === "level").length, prep: u.filter(x => effPlan(x) === "prep").length, premium: u.filter(x => effPlan(x) === "premium").length },
       newThisWeek: u.filter(x => now - new Date(x.created_at).getTime() < 7 * day).length,
       activeToday: u.filter(x => now - new Date(x.last_seen).getTime() < day).length,
       bookingsActive, bookingsDone, openRequests: openReq, codeStats
@@ -609,7 +627,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
     await requireAdmin(uid!);
     const id = clean(body.id, 100); const upd: any = {}; const notes: string[] = [];
     if (body.role && ["student", "teacher", "admin"].includes(body.role)) { upd.role = body.role; notes.push("role=" + body.role); }
-    if (body.plan !== undefined) { upd.plan = PLAN_RANK[body.plan] ? body.plan : null; upd.plan_since = upd.plan ? new Date().toISOString() : null; notes.push("plan=" + upd.plan); }
+    if (body.plan !== undefined) { upd.plan = PLAN_RANK[body.plan] ? body.plan : null; upd.plan_until = null; upd.plan_since = upd.plan ? new Date().toISOString() : null; notes.push("plan=" + upd.plan); }
     if (body.addCredits) { const p = await getProfile(id); upd.live_credits = Math.max(0, p.live_credits + Number(body.addCredits)); notes.push("credits" + (body.addCredits > 0 ? "+" : "") + body.addCredits); }
     if (body.teacherStatus && ["none", "pending", "active", "suspended"].includes(body.teacherStatus)) { upd.teacher_status = body.teacherStatus; notes.push("teacher=" + body.teacherStatus); }
     if (body.teacherMonths) {
