@@ -227,12 +227,12 @@ function toggleTheme() {
   save(); applyTheme(); updateTop();
 }
 
-const PAGE_TITLES = { dashboard: "Dashboard", grammar: "Grammar", vocab: "Vocabulary", reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking", progress: "My progress", toolkit: "Toolkit", books: "Collins books", book: "My study book", plans: "My plan", premium: "My plan", live: "Live classes", teach: "Teacher space", admin: "Admin", messages: "Messages", rank: "Weekly ranking", account: "My account", teacher: "Teacher correction" };
+const PAGE_TITLES = { dashboard: "Dashboard", grammar: "Grammar", vocab: "Vocabulary", reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking", progress: "My progress", toolkit: "Toolkit", books: "Collins books", book: "My study book", plans: "My plan", premium: "My plan", live: "Live classes", teach: "Teacher space", admin: "Admin", messages: "Messages", rank: "Weekly ranking", toefl: "TOEFL iBT", "toefl-test": "TOEFL test", "toefl-result": "TOEFL result", account: "My account", teacher: "Teacher correction" };
 const brandHTML = `<a href="#/" class="brand"><span class="brand-logo">i</span><span>IELTS<b>Pro</b></span></a>`;
 
 function updateTop() {
   const [route, p] = location.hash.replace(/^#\/?/, "").split("/");
-  const isApp = !!S.level && (NEEDS_LEVEL.includes(route) || ["books", "book", "premium", "plans", "live", "teacher", "account", "teach", "admin", "messages", "rank"].includes(route));
+  const isApp = !!S.level && (NEEDS_LEVEL.includes(route) || ["books", "book", "premium", "plans", "live", "teacher", "account", "teach", "admin", "messages", "rank", "toefl", "toefl-test", "toefl-result"].includes(route));
   document.body.classList.toggle("appmode", isApp);
   document.body.classList.toggle("public", !isApp);
   const dark = document.documentElement.dataset.theme === "dark";
@@ -256,6 +256,7 @@ function updateTop() {
       <div class="side-label">Premium</div>
       ${isAdmin() ? link("admin", "grid", "Admin dashboard", null, "#141414") : ""}
       ${isAdmin() || isTeacherAcc() ? link("teach", "group", "Teacher space", null, "#0ea5e9") : ""}
+      ${link("toefl", "target", "TOEFL iBT", null, "#0f6fb5")}
       ${link("live", "play", "Live classes", null, "#e4002b")}
       ${PROFILE ? link("messages", "group", "Messages" + (window.__unread ? ` <b class="unread-dot">${window.__unread}</b>` : ""), null, "#0ea5e9") : ""}
       ${link("rank", "trophy", "Weekly ranking", null, "#f59e0b")}
@@ -280,7 +281,7 @@ function updateTop() {
     $("#sidebar").innerHTML = "";
     const onHome = route === "";
     $("#topbar").innerHTML = `${brandHTML}
-      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="live">Live classes</button>${isAdmin() ? `<button data-go="admin">Admin</button>` : isTeacherAcc() ? `<button data-go="teach">Teacher space</button>` : `<button data-go="teach">Teach</button>`}<button data-go="plans" class="nav-premium">Plans</button></nav>
+      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="toefl" class="nav-toefl">TOEFL <em>new</em></button><button data-go="live">Live classes</button>${isAdmin() ? `<button data-go="admin">Admin</button>` : isTeacherAcc() ? `<button data-go="teach">Teacher space</button>` : `<button data-go="teach">Teach</button>`}<button data-go="plans" class="nav-premium">Plans</button></nav>
       <div class="top-actions">${themeBtn}${fbUser ? `<a class="avatar" href="#/account" title="My account">${initials(fbUser.displayName || fbUser.email)}</a>` : `<a class="btn btn-ghost btn-sm auth-link" href="#/login">Log in</a>`}
         ${S.level ? `<a class="btn btn-dark btn-sm" href="#/dashboard">My dashboard ${ic("arrow", "sm arrow")}</a>` : route === "test" ? "" : `<a class="btn btn-primary btn-sm" href="#/test">Take the test ${ic("arrow", "sm arrow")}</a>`}
       </div>`;
@@ -761,6 +762,14 @@ function viewHome() {
       <div style="--mc:#ec4899"><div class="n" data-count="24">0</div><div class="l">writing and speaking tasks</div></div>
     </section>
 
+
+    <section class="toefl-band reveal">
+      <div class="tb-badge">NEW</div>
+      <div class="tb-copy"><span class="eyebrow">TOEFL iBT · 2026 format</span><h2>Preparing for TOEFL too?</h2>
+        <p>Two complete practice tests with the 12 new task types — Complete the Words, Build a Sentence, Listen and Repeat, Take an Interview… — and your band from 1 to 6 for each section.</p></div>
+      <div class="tb-scale">${[["1–2", "A1–A2"], ["3", "B1"], ["4", "B2"], ["5", "C1"], ["6", "C2"]].map(([b, c]) => `<div><b>${b}</b><span>${c}</span></div>`).join("")}</div>
+      <a class="btn btn-primary btn-lg" href="#/toefl">Discover TOEFL ${ic("arrow", "arrow")}</a>
+    </section>
 
     <section class="route reveal">
       <div class="route-copy">
@@ -2520,6 +2529,7 @@ function viewPlans(p) {
       <span class="eyebrow">${name ? `Welcome, ${esc(name)}` : "Choose your plan"}</span>
       <h1 class="display">What do you want to do?</h1>
       <p class="lead">Only want your IELTS band? Or want to prepare for the exam at your level? Choose a plan: you take the test right after, and the course for your level opens automatically.</p>
+      <p class="plan-both">✅ Every plan includes <b>IELTS and TOEFL iBT</b> — the two TOEFL practice tests (2026 format) are included. <a href="#/toefl">See TOEFL →</a></p>
       ${cur ? `<div class="plan-current">${ic("check", "sm")} Your plan: <b>${esc(cur.name)}</b> ${PROFILE.plan_since ? " · since " + new Date(PROFILE.plan_since).toLocaleDateString("en-GB") : ""}${!S.level ? ` · <a href="#/test">Take the test now →</a>` : ` · <a href="#/dashboard">Open my course →</a>`}</div>` : ""}
     </section>
 
@@ -2750,7 +2760,7 @@ function viewLive(p) {
     const upcoming = B.bookings.filter(b => b.status === "booked" && bkStart(b).getTime() + LC.minutes * 60000 > now);
     const past = B.bookings.filter(b => b.status === "done" || (b.status === "booked" && bkStart(b).getTime() + LC.minutes * 60000 <= now));
     const teachers = T.teachers || [];
-    const topics = ["Speaking practice", "Writing review", "Listening & Reading strategies", "Full mock test", "My questions"];
+    const topics = ["Speaking practice", "Writing review", "Listening & Reading strategies", "Full mock test", "TOEFL Speaking", "TOEFL Writing", "My questions"];
     body.innerHTML = `
       ${upcoming.length ? `<section class="live-block"><h2 class="h2-sec">My next classes</h2><div class="sess-list">${upcoming.map(b => bookingCard(b, false)).join("")}</div></section>` : ""}
       <section class="live-block live-book">
@@ -3679,12 +3689,272 @@ function setLang(l) {
 function langSwitch() { return `<div class="lang-sw" role="group" aria-label="Language">${Object.entries(UI_LANGS).map(([k, v]) => `<button data-lang="${k}" class="${UI_LANG === k ? "on" : ""}" aria-pressed="${UI_LANG === k}">${v}</button>`).join("")}</div>`; }
 document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); const ins = e.target.closest("[data-install]"); if (ins) installApp(); });
 
+
+/* =========================================================
+   TOEFL iBT (format 2026) : présentation #/toefl, test #/toefl-test/A, résultat #/toefl-result
+   ========================================================= */
+const toeflBand = pct => Math.max(1, Math.min(6, Math.round((1 + clamp01(pct / 100) * 5) * 2) / 2));
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+const toeflRow = b => TOEFL_BANDS.reduce((best, r) => Math.abs(r[0] - b) < Math.abs(best[0] - b) ? r : best, TOEFL_BANDS[0]);
+const normWords = s => (s || "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+function wordMatch(target, said) { // part des mots de la phrase retrouvés dans l'ordre (LCS)
+  const a = normWords(target), b = normWords(said); if (!a.length) return 0;
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  return dp[a.length][b.length] / a.length;
+}
+
+function viewToefl() {
+  const last = S.toefl;
+  app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
+    <section class="toefl-hero fade-in">
+      <div>
+        <span class="eyebrow" style="color:#fff">New on IELTS Pro</span>
+        <h1 class="display">TOEFL iBT, the 2026 format.</h1>
+        <p>Since 21 January 2026, the TOEFL iBT is shorter, with 12 new task types and scores from 1 to 6. Practise every task in real conditions, get your band for each section, and see your CEFR level and IELTS equivalent.</p>
+        <div class="row" style="margin-top:22px">${TOEFL_TESTS.map((tt, i) => `<a class="btn ${i ? "btn-outline-white" : "btn-white"} btn-lg" href="#/toefl-test/${tt.id}">${S.toeflDone && S.toeflDone[tt.id] ? "Retake" : "Start"} TOEFL test ${tt.id} ${ic("arrow", "arrow")}</a>`).join("")}</div>
+        <p class="small" style="opacity:.85;margin-top:14px">About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in every IELTS Pro plan.</p>
+      </div>
+      <div class="toefl-score-card">
+        <small>${last ? "Your last TOEFL result" : "Example result"}</small>
+        <b>${last ? last.overall.toFixed(1) : "4.5"}</b><span>out of 6 · CEFR ${last ? last.cefr : "B2"}</span>
+        <div class="tsc-bars">${["reading", "listening", "writing", "speaking"].map(k => { const v = last ? last.bands[k] : { reading: 5, listening: 4.5, writing: 4, speaking: 4.5 }[k]; return `<div><i style="height:${v / 6 * 100}%"></i><em>${v.toFixed(1)}</em><span>${k[0].toUpperCase()}</span></div>`; }).join("")}</div>
+        ${last ? `<a href="#/toefl-result">See the details →</a>` : ""}
+      </div>
+    </section>
+
+    <section class="live-block">
+      <span class="eyebrow">The test</span><h2 class="h2-sec">4 sections, 12 task types</h2>
+      <div class="toefl-grid">${TOEFL_FORMAT.map(sec => `<article class="toefl-sec" style="--sc:${sec.color}">
+        <header><b>${sec.name}</b><span>${sec.time}</span></header>
+        <ol>${sec.tasks.map(([n, d]) => `<li><b>${n}</b><span>${d}</span></li>`).join("")}</ol></article>`).join("")}</div>
+      <p class="small muted">Reading and Listening are adaptive in the real test: the second part gets easier or harder depending on your first answers.</p>
+    </section>
+
+    <section class="live-block">
+      <span class="eyebrow">The score</span><h2 class="h2-sec">From 1 to 6 — and what it means</h2>
+      <p class="muted" style="max-width:760px">Each section gets a band from 1 to 6 in half points; the overall score is the average. During the transition, ETS also gives a comparable score on the old 0–120 scale. The equivalents below are estimates to help you plan, not official conversions.</p>
+      <div class="a-table-wrap"><table class="a-table toefl-table"><thead><tr><th>TOEFL band</th><th>CEFR</th><th>≈ old score /120</th><th>≈ IELTS band</th></tr></thead><tbody>
+        ${TOEFL_BANDS.map(([b, cefr, old, ielts]) => `<tr class="${last && Math.abs(last.overall - b) < .01 ? "me" : ""}"><td><b>${b.toFixed(1)}</b></td><td>${cefr}</td><td>${old}</td><td>${ielts.toFixed(1)}</td></tr>`).join("")}
+      </tbody></table></div>
+    </section>
+
+    <section class="live-block toefl-vs">
+      <div><span class="eyebrow">IELTS or TOEFL?</span><h2 class="h2-sec">Which one should you take?</h2></div>
+      <div class="grid grid-2">
+        <div class="card"><h3>IELTS</h3><ul class="ad-list"><li>Preferred by most UK universities and for UK visas</li><li>Speaking face to face with an examiner</li><li>Bands from 0 to 9</li></ul></div>
+        <div class="card"><h3>TOEFL iBT</h3><ul class="ad-list"><li>Widely accepted in the USA and Canada, and by many UK universities</li><li>Fully on computer, about 1 h 30</li><li>Bands from 1 to 6</li></ul></div>
+      </div>
+      <p class="small muted">Always check which test and which score your university asks for.</p>
+    </section>
+  </div>`;
+}
+
+/* ---------- le test ---------- */
+let TT = null;
+function buildToeflSteps(t) {
+  const st = [];
+  st.push({ sec: "reading", kind: "cw", title: "Complete the Words" });
+  t.daily.forEach((d, i) => st.push({ sec: "reading", kind: "mcq", title: "Read in Daily Life", passage: { title: `${d.kind} · ${d.title}`, text: d.text }, qs: d.qs, key: "daily" + i }));
+  st.push({ sec: "reading", kind: "mcq", title: "Read an Academic Passage", passage: t.academic, qs: t.academic.qs, key: "academic" });
+  t.choose.forEach((c, i) => st.push({ sec: "listening", kind: "mcq", title: "Listen and Choose a Response", audio: c.say, qs: [{ q: "Choose the best response.", o: c.o, a: c.a }], key: "choose" + i, sub: `${i + 1} / ${t.choose.length}` }));
+  st.push({ sec: "listening", kind: "mcq", title: "Listen to a Conversation", audio: t.conversation.script, qs: t.conversation.qs, key: "conv" });
+  st.push({ sec: "listening", kind: "mcq", title: "Listen to an Announcement", audio: t.announcement.script, qs: t.announcement.qs, key: "ann" });
+  st.push({ sec: "listening", kind: "mcq", title: "Listen to an Academic Talk", audio: t.talk.script, qs: t.talk.qs, key: "talk" });
+  t.build.forEach((b, i) => st.push({ sec: "writing", kind: "build", title: "Build a Sentence", item: b, key: "build" + i, sub: `${i + 1} / ${t.build.length}` }));
+  st.push({ sec: "writing", kind: "email", title: "Write an Email", minutes: 7, min: 80 });
+  st.push({ sec: "writing", kind: "disc", title: "Write for an Academic Discussion", minutes: 10, min: 100 });
+  t.repeat.forEach((r, i) => st.push({ sec: "speaking", kind: "repeat", title: "Listen and Repeat", text: r, key: "rep" + i, sub: `${i + 1} / ${t.repeat.length}` }));
+  t.interview.forEach((q, i) => st.push({ sec: "speaking", kind: "interview", title: "Take an Interview", text: q, key: "int" + i, sub: `Question ${i + 1} / ${t.interview.length}` }));
+  return st;
+}
+function viewToeflTest(id) {
+  stopSpeak();
+  const t = TOEFL_TESTS.find(x => x.id === id) || TOEFL_TESTS[0];
+  TT = { t, steps: buildToeflSteps(t), i: 0, ans: {}, sec: null, secEnd: 0, start: Date.now() };
+  const iv = setInterval(() => {
+    if (!TT) return;
+    const c = $("#tCount"); if (!c) return;
+    const left = (TT.secEnd - Date.now()) / 1000; c.textContent = fmt(left); c.classList.toggle("low", left < 60);
+    if (left <= 0) toeflTimeUp();
+  }, 1000);
+  onLeave(() => { clearInterval(iv); stopSpeak(); TT = null; });
+  renderToeflStep();
+}
+function toeflTimeUp() {
+  stopSpeak(); const sec = TT.sec; toast("Time is up for this section");
+  while (TT.i < TT.steps.length && TT.steps[TT.i].sec === sec) TT.i++;
+  if (TT.i < TT.steps.length) renderToeflStep(); else finishToefl();
+}
+function toeflNext() { stopSpeak(); TT.i++; if (TT.i < TT.steps.length) { renderToeflStep(); scrollTo(0, 0); } else finishToefl(); }
+
+function renderToeflStep() {
+  const s = TT.steps[TT.i], n = TT.steps.length, t = TT.t;
+  if (s.sec !== TT.sec) { TT.sec = s.sec; TT.secEnd = Date.now() + TOEFL_TIMES[s.sec] * 60000; }
+  const secName = TOEFL_FORMAT.find(f => f.key === s.sec);
+  const head = `<div class="test-head">
+      <div class="row"><span class="tag" style="background:${secName.color};color:#fff">${secName.name}</span><span class="muted small" style="font-weight:700">TOEFL test ${t.id} · ${esc(s.title)}${s.sub ? " · " + s.sub : ""}</span></div>
+      <div class="row muted small" style="font-weight:700;gap:6px"><span class="countdown-wrap">Time left in ${secName.name} <b id="tCount">${fmt((TT.secEnd - Date.now()) / 1000)}</b></span></div>
+    </div>
+    <div class="progress-steps">${TT.steps.map((x, k) => `<i class="${k < TT.i ? "done" : k === TT.i ? "cur" : ""}"></i>`).join("")}</div>`;
+  const nextBtn = (label = TT.i < n - 1 ? "Next →" : "Finish the test", dis = false) => `<div class="row" style="margin-top:18px"><div class="spacer"></div><button class="btn btn-primary" id="tNext" ${dis ? "disabled" : ""}>${label}</button></div>`;
+  let body = "";
+  if (s.kind === "cw") {
+    let k = 0;
+    const html = esc(t.cw).replace(/\{([^}]+)\}/g, (m, miss) => `<input class="cw-in" data-k="${k++}" maxlength="${miss.length}" style="width:${miss.length * 0.66 + .35}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing letters">`);
+    body = `<div class="explain" style="margin-top:16px">✍️ <b>Complete the Words</b> — type the missing letters to complete each word.</div>
+      <div class="card" style="max-width:860px;margin:18px auto 0"><p class="cw-text">${html}</p>${nextBtn()}</div>`;
+  } else if (s.kind === "mcq") {
+    const audio = s.audio ? audioWidget(s.audio, s.title.startsWith("Listen and Choose") ? 1 : 2) : null;
+    body = `${s.audio && (TT.i === 0 || TT.steps[TT.i - 1].title !== s.title) ? `<div class="explain" style="margin-top:16px">🎧 <b>${esc(s.title)}</b> — listen, then answer. ${s.title.startsWith("Listen and Choose") ? "You hear the sentence once." : "You can listen twice."}</div>` : ""}
+      <div style="margin-top:18px" class="${s.passage ? "split" : ""}">
+        ${s.passage ? `<div class="passage"><h3>${esc(s.passage.title)}</h3>${paras(s.passage.text)}</div>` : ""}
+        <div class="card" style="${s.passage ? "" : "max-width:760px;margin:0 auto"}">${audio ? audio.html : ""}
+          ${s.qs.map((q, qi) => { const pq = prep({ ...q, noShuffle: false }); TT.cur = TT.cur || {}; TT.cur[qi] = pq; return `<div class="t-q"><div class="question">${s.qs.length > 1 ? `${qi + 1}. ` : ""}${esc(q.q)}</div><div class="options" data-qi="${qi}">${optionButtons(pq)}</div></div>`; }).join("")}
+          ${nextBtn(undefined, true)}</div></div>`;
+    TT.cur = null;
+    app.innerHTML = `<div class="wrap test-wrap fade-in" style="padding-bottom:60px">${head}${body}</div>`;
+    audio && audio.bind();
+    const picks = {};
+    $$(".options", app).forEach(box => $$(".option", box).forEach(b => b.onclick = () => {
+      picks[box.dataset.qi] = +b.dataset.oi; $$(".option", box).forEach(x => x.classList.toggle("selected", x === b));
+      $("#tNext").disabled = Object.keys(picks).length < s.qs.length;
+    }));
+    $("#tNext").onclick = () => { s.qs.forEach((q, qi) => TT.ans[`${s.key}_${qi}`] = picks[qi] === q.a); toeflNext(); };
+    return;
+  } else if (s.kind === "build") {
+    body = `<div class="explain" style="margin-top:16px">🧩 <b>Build a Sentence</b> — click the words in the right order to answer.</div>
+      <div class="card" style="max-width:820px;margin:18px auto 0">
+        <div class="bs-prompt"><span>🗨️</span>${esc(s.item.prompt)}</div>
+        <div class="bs-answer" id="bsAns"><span class="muted small">Your answer appears here…</span></div>
+        <div class="bs-tiles" id="bsTiles"></div>
+        <div class="row" style="margin-top:12px"><button class="link-btn" id="bsReset">Reset</button><div class="spacer"></div><button class="btn btn-primary" id="tNext" disabled>${TT.i < n - 1 ? "Next →" : "Finish the test"}</button></div></div>`;
+    app.innerHTML = `<div class="wrap test-wrap fade-in" style="padding-bottom:60px">${head}${body}</div>`;
+    const words = s.item.words.map((w, i) => ({ w, i })); let order = shuffle(words.slice()); if (order.every((o, k) => o.i === k)) order.reverse();
+    const chosen = [];
+    const draw = () => {
+      $("#bsAns").innerHTML = chosen.length ? chosen.map((o, k) => `<button class="bs-tile on" data-r="${k}">${esc(o.w)}</button>`).join("") + `<span class="bs-end">.</span>` : `<span class="muted small">Your answer appears here…</span>`;
+      $("#bsTiles").innerHTML = order.map((o, k) => chosen.includes(o) ? `<span class="bs-tile ghost">${esc(o.w)}</span>` : `<button class="bs-tile" data-a="${k}">${esc(o.w)}</button>`).join("");
+      $$("[data-a]").forEach(b => b.onclick = () => { chosen.push(order[+b.dataset.a]); draw(); });
+      $$("[data-r]").forEach(b => b.onclick = () => { chosen.splice(+b.dataset.r, 1); draw(); });
+      $("#tNext").disabled = chosen.length < words.length;
+    };
+    draw(); $("#bsReset").onclick = () => { chosen.length = 0; draw(); };
+    $("#tNext").onclick = () => { TT.ans[s.key] = chosen.map(o => o.w).join(" ") === s.item.words.join(" "); toeflNext(); };
+    return;
+  } else if (s.kind === "email" || s.kind === "disc") {
+    const task = s.kind === "email" ? `<p class="book-prompt">${esc(t.email.situation)}</p><p class="small muted" style="margin:8px 0 4px">In your email, do the following:</p><ul class="ad-list">${t.email.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+      : `<div class="disc"><div class="disc-prof"><b>Professor</b><p>${esc(t.discussion.professor)}</p></div>${t.discussion.students.map(st => `<div class="disc-st"><b>${esc(st.name)}</b><p>${esc(st.text)}</p></div>`).join("")}</div><p class="small muted">Write a post that gives your opinion and adds something new to the discussion.</p>`;
+    body = `<div class="explain" style="margin-top:16px">✍️ <b>${esc(s.title)}</b> — ${s.minutes} minutes. Aim for at least ${s.min} words.</div>
+      <div class="grid grid-2" style="align-items:start;margin-top:18px"><div class="card">${task}</div>
+      <div class="card"><div class="row"><span class="tag" id="wTimer">${fmt(s.minutes * 60)}</span><div class="spacer"></div><span class="muted small" style="font-weight:700"><span id="wCount">0</span> words</span></div>
+        <textarea id="wText" style="min-height:300px;margin-top:10px" placeholder="${s.kind === "email" ? "Dear …," : "I think…"}"></textarea>${nextBtn()}</div></div>`;
+    app.innerHTML = `<div class="wrap test-wrap fade-in" style="padding-bottom:60px">${head}${body}</div>`;
+    const ta = $("#wText"), end = Date.now() + s.minutes * 60000;
+    ta.oninput = () => { $("#wCount").textContent = countWords(ta.value); }; ta.focus();
+    const wiv = setInterval(() => { const l = (end - Date.now()) / 1000, w = $("#wTimer"); if (!w) { clearInterval(wiv); return; } w.textContent = fmt(l); if (l <= 0) { clearInterval(wiv); $("#tNext").click(); } }, 500);
+    onLeave(() => clearInterval(wiv));
+    $("#tNext").onclick = () => { clearInterval(wiv); TT.ans[s.kind] = ta.value; toeflNext(); };
+    return;
+  } else if (s.kind === "repeat" || s.kind === "interview") {
+    const isRep = s.kind === "repeat";
+    body = `${TT.i === 0 || TT.steps[TT.i - 1].kind !== s.kind ? `<div class="explain" style="margin-top:16px">🎙️ <b>${esc(s.title)}</b> — ${isRep ? "listen to the sentence, then repeat it exactly." : "listen to the question, then answer for about 45 seconds."} Allow the microphone when your browser asks.</div>` : ""}
+      <div class="card sp-card" style="max-width:760px;margin:18px auto 0">
+        ${isRep ? `<p class="muted small" style="margin:0">Sentence ${s.sub}</p><div class="sp-hidden" id="spText">${"•".repeat(Math.min(40, s.text.length))}</div>` : `<div class="question">${esc(s.text)}</div>`}
+        <div class="row" style="margin-top:14px"><button class="btn btn-dark" id="spPlay">▶ ${isRep ? "Listen" : "Hear the question"}</button><button class="btn btn-primary" id="spRec" disabled>🎙️ ${isRep ? "Repeat" : "Answer"}</button><span class="rec-time" id="spTime"></span></div>
+        <div class="transcript" id="spOut" style="margin-top:14px"><span class="muted">Your words will appear here…</span></div>
+        ${nextBtn(undefined, true)}</div>`;
+    app.innerHTML = `<div class="wrap test-wrap fade-in" style="padding-bottom:60px">${head}${body}</div>`;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition, maxS = isRep ? 10 : 45;
+    let rec = null, said = "", t0 = 0, tiv = 0, running = false, played = false;
+    $("#spPlay").onclick = () => { speak(s.text, { rate: .95, onend: () => { $("#spRec").disabled = false; } }); played = true; if (isRep) $("#spPlay").disabled = true; setTimeout(() => { $("#spRec").disabled = false; }, 2500); };
+    const stop = () => {
+      if (!running) return; running = false; clearInterval(tiv); try { rec && rec.stop(); } catch { }
+      const dur = (Date.now() - t0) / 1000;
+      setTimeout(() => {
+        const w = normWords(said).length;
+        let score;
+        if (!SR || (!said.trim() && dur > 1.5)) score = dur > 1.5 ? .55 : 0; // pas de transcription : note estimée
+        else if (isRep) score = wordMatch(s.text, said);
+        else { const wpm = dur > 5 ? w / (dur / 60) : 0; score = clamp01(Math.min(w / 70, 1) * .6 + Math.min(wpm / 110, 1) * .25 + Math.min(dur / 35, 1) * .15); }
+        TT.ans[s.key] = score;
+        if (isRep && $("#spText")) $("#spText").textContent = s.text;
+        $("#spOut").innerHTML = (said ? esc(said) : `<span class="muted">${SR ? "No words were recognised." : "Automatic transcription works in Chrome or Edge."}</span>`) + `<div class="small" style="margin-top:8px;font-weight:700">${isRep ? `Accuracy: ${Math.round(score * 100)} %` : `${w} words · ${fmt(dur)}`}</div>`;
+        $("#spRec").textContent = "🎙️ Again"; $("#spRec").disabled = false; $("#tNext").disabled = false;
+      }, 600);
+    };
+    $("#spRec").onclick = () => {
+      if (running) { stop(); return; }
+      said = ""; running = true; t0 = Date.now(); $("#spRec").textContent = "⏹ Stop"; $("#spOut").innerHTML = `<span class="muted">Listening…</span>`;
+      if (SR) { rec = new SR(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true; rec.onresult = e => { let fin = "", tmp = ""; for (let k = 0; k < e.results.length; k++) { if (e.results[k].isFinal) fin += e.results[k][0].transcript + " "; else tmp += e.results[k][0].transcript; } said = fin + tmp; $("#spOut").textContent = said; }; rec.onend = () => { if (running) try { rec.start(); } catch { } }; try { rec.start(); } catch { } }
+      tiv = setInterval(() => { const sec = (Date.now() - t0) / 1000; $("#spTime").textContent = `${fmt(sec)} / ${fmt(maxS)}`; if (sec >= maxS) stop(); }, 250);
+    };
+    onLeave(() => { running = false; clearInterval(tiv); try { rec && rec.abort(); } catch { } });
+    $("#tNext").onclick = () => { if (running) { stop(); setTimeout(toeflNext, 700); } else toeflNext(); };
+    return;
+  }
+  app.innerHTML = `<div class="wrap test-wrap fade-in" style="padding-bottom:60px">${head}${body}</div>`;
+  if (s.kind === "cw") {
+    const missing = [...t.cw.matchAll(/\{([^}]+)\}/g)].map(m => m[1].toLowerCase());
+    const ins = $$(".cw-in");
+    ins.forEach((inp, k) => inp.oninput = () => { if (inp.value.length >= missing[k].length && ins[k + 1]) ins[k + 1].focus(); });
+    ins[0] && ins[0].focus();
+    $("#tNext").onclick = () => { ins.forEach((inp, k) => TT.ans["cw" + k] = inp.value.trim().toLowerCase() === missing[k]); toeflNext(); };
+  }
+}
+
+function finishToefl() {
+  const a = TT.ans, t = TT.t, keys = Object.keys(a);
+  const pct = pred => { const ks = keys.filter(pred); return ks.length ? ks.reduce((s, k) => s + (a[k] === true ? 1 : typeof a[k] === "number" ? a[k] : 0), 0) / ks.length * 100 : 0; };
+  const cwN = (t.cw.match(/\{/g) || []).length;
+  // Reading : mots à compléter + questions (les tâches non faites comptent 0)
+  const rTotal = cwN + t.daily.reduce((s, d) => s + d.qs.length, 0) + t.academic.qs.length;
+  const rGood = keys.filter(k => /^(cw|daily|academic)/.test(k) && a[k] === true).length;
+  const lTotal = t.choose.length + t.conversation.qs.length + t.announcement.qs.length + t.talk.qs.length;
+  const lGood = keys.filter(k => /^(choose|conv|ann|talk)/.test(k) && a[k] === true).length;
+  const bGood = keys.filter(k => /^build/.test(k) && a[k] === true).length / t.build.length;
+  const we = a.email ? analyzeWriting(a.email, 80) : null, wd = a.disc ? analyzeWriting(a.disc, 100) : null;
+  const wPct = (bGood * .3 + (we ? clamp01((we.band - 3.5) / 4.5) : 0) * .35 + (wd ? clamp01((wd.band - 3.5) / 4.5) : 0) * .35) * 100;
+  const rep = t.repeat.map((_, i) => a["rep" + i] || 0), itv = t.interview.map((_, i) => a["int" + i] || 0);
+  const sPct = (rep.reduce((p, q) => p + q, 0) / rep.length * .5 + itv.reduce((p, q) => p + q, 0) / itv.length * .5) * 100;
+  const bands = { reading: toeflBand(rGood / rTotal * 100), listening: toeflBand(lGood / lTotal * 100), writing: toeflBand(wPct), speaking: toeflBand(sPct) };
+  const overall = Math.round((bands.reading + bands.listening + bands.writing + bands.speaking) / 4 * 2) / 2;
+  const row = toeflRow(overall);
+  S.toefl = { test: t.id, date: new Date().toISOString(), bands, overall, cefr: row[1], comparable: row[2], ielts: row[3], duration: Math.round((Date.now() - TT.start) / 1000),
+    detail: { reading: `${rGood}/${rTotal}`, listening: `${lGood}/${lTotal}`, build: `${Math.round(bGood * t.build.length)}/${t.build.length}`, emailWords: we ? we.wc : 0, discWords: wd ? wd.wc : 0 },
+    writingFb: [...(we ? we.fb.slice(0, 3) : []), ...(wd ? wd.fb.slice(0, 3) : [])] };
+  S.toeflDone = S.toeflDone || {}; S.toeflDone[t.id] = { overall, date: S.toefl.date };
+  S.toeflHistory = S.toeflHistory || []; S.toeflHistory.push({ test: t.id, overall, date: S.toefl.date });
+  addXP(60); save(); TT = null; location.hash = "#/toefl-result";
+}
+
+function viewToeflResult() {
+  const R = S.toefl; if (!R) { location.hash = "#/toefl"; return; }
+  const secs = TOEFL_FORMAT;
+  const weakest = secs.slice().sort((p, q) => R.bands[p.key] - R.bands[q.key])[0];
+  const advice = { reading: "Practise skimming short everyday texts and filling missing letters: read one article a day and note new words.", listening: "Listen to short campus conversations and lectures at normal speed; answer before reading the transcript.", writing: "Practise 7-minute emails and 10-minute discussion posts: give a clear opinion and one example.", speaking: "Repeat sentences out loud every day and answer interview questions for 45 seconds without stopping." };
+  app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:24px;padding-bottom:60px"}">
+    ${pageHero("grad", `TOEFL test ${R.test} · result`, "Your TOEFL iBT estimate", "Scores from 1 to 6 for each section, like the real 2026 test.")}
+    <section class="card toefl-res">
+      <div class="tr-main"><small>Overall</small><b>${R.overall.toFixed(1)}</b><span>out of 6</span></div>
+      <div class="tr-eq"><div><small>CEFR level</small><b>${R.cefr}</b></div><div><small>≈ old score</small><b>${R.comparable}<em>/120</em></b></div><div><small>≈ IELTS band</small><b>${R.ielts.toFixed(1)}</b></div></div>
+      <div class="tr-secs">${secs.map(sx => `<div style="--sc:${sx.color}"><span>${sx.name}</span><div class="tr-bar"><i style="width:${R.bands[sx.key] / 6 * 100}%"></i></div><b>${R.bands[sx.key].toFixed(1)}</b><small>${sx.key === "reading" ? R.detail.reading + " correct" : sx.key === "listening" ? R.detail.listening + " correct" : sx.key === "writing" ? `${R.detail.build} sentences · ${R.detail.emailWords}+${R.detail.discWords} words` : "repeat + interview"}</small></div>`).join("")}</div>
+    </section>
+    <div class="grid grid-2" style="margin-top:20px;align-items:start">
+      <div class="card"><h3>Work on ${weakest.name} first</h3><p class="muted">${advice[weakest.key]}</p>
+        <div class="row"><a class="btn btn-primary" href="#/live">Practise with a teacher ${ic("arrow", "sm arrow")}</a><a class="btn btn-ghost" href="#/toefl">Take another test</a></div></div>
+      <div class="card"><h3>Writing feedback</h3>${R.writingFb.length ? `<ul class="wr-fb">${R.writingFb.map(([i, x]) => `<li><span>${i}</span>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">No writing was submitted.</p>`}</div>
+    </div>
+    <p class="small muted" style="margin-top:16px">Estimate from an IELTS Pro practice test — not an official ETS score. CEFR, 0–120 and IELTS equivalents are approximate.</p>
+  </div>`;
+}
+
 /* =========================================================
    ROUTEUR
    ========================================================= */
 const ROUTES = {
   "": viewHome, test: viewTest, result: viewResult,
-  dashboard: viewDashboard, grammar: viewGrammar, vocab: p => viewVocab(p, "cards"), toolkit: viewToolkit, books: viewBooks, book: viewBook, about: viewAbout, premium: viewPremium, plans: viewPlans, live: viewLive, owner: viewOwner, teach: viewTeach, admin: viewAdmin, adminlogin: viewAdminLogin, messages: viewMessages, rank: viewRank, teacher: viewTeacher, login: viewLogin, signup: viewSignup, forgot: viewForgot, account: viewAccount,
+  dashboard: viewDashboard, grammar: viewGrammar, vocab: p => viewVocab(p, "cards"), toolkit: viewToolkit, books: viewBooks, book: viewBook, about: viewAbout, premium: viewPremium, plans: viewPlans, live: viewLive, owner: viewOwner, teach: viewTeach, admin: viewAdmin, adminlogin: viewAdminLogin, messages: viewMessages, rank: viewRank, toefl: viewToefl, "toefl-test": viewToeflTest, "toefl-result": viewToeflResult, teacher: viewTeacher, login: viewLogin, signup: viewSignup, forgot: viewForgot, account: viewAccount,
   reading: viewReading, listening: viewListening, writing: viewWriting, speaking: p => viewSpeaking(p, "2"), progress: viewProgress
 };
 const NEEDS_LEVEL = ["toolkit", "dashboard", "grammar", "vocab", "reading", "listening", "writing", "speaking", "progress"];
@@ -3695,7 +3965,7 @@ function render() {
   stopSpeak();
   const [r, p] = location.hash.replace(/^#\/?/, "").split("/");
   // Parcours : compte Google → choix de l'offre → test de niveau → préparation de son niveau
-  const needsTest = ["test", "result"].includes(r), needsPrep = NEEDS_LEVEL.includes(r) || ["books", "book"].includes(r);
+  const needsTest = ["test", "result", "toefl-test", "toefl-result"].includes(r), needsPrep = NEEDS_LEVEL.includes(r) || ["books", "book"].includes(r);
   if (S.ownerTest && !fbUser) fbUser = { uid: "owner-test", displayName: "Owner Test", email: "", photoURL: "" };
   if (["teach", "admin"].includes(r) && !PROFILE) { if (r === "teach") { S.signupAs = "teacher"; toast("Create your teacher account"); location.hash = "#/signup"; } else { location.hash = "#/adminlogin"; } return; }
   if (["messages", "rank"].includes(r) && !PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }

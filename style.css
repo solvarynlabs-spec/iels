@@ -1717,3 +1717,85 @@ body.rtl .prefs-pop { right: auto; left: 0; }
 body.rtl .pubnav { gap: 0; }
 body.rtl .pubnav button { padding: 0 10px; font-size: .95rem; }
 @media (max-width: 1280px) { body.rtl .pubnav button[data-scroll="faq"], body.rtl .pubnav button[data-scroll="criteres"] { display: none; } }
+
+/* ===================== TOEFL iBT ===================== */
+.nav-toefl em { font-style: normal; font-size: .62rem; font-weight: 900; letter-spacing: .05em; background: #0f6fb5; color: #fff; padding: 2px 6px; border-radius: 6px; margin-left: 4px; vertical-align: 2px; }
+.toefl-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: center; color: #fff; padding: clamp(26px, 5vw, 52px); background: radial-gradient(120% 120% at 90% 10%, #2a8de0 0%, #0f6fb5 40%, #0a3d6b 100%); position: relative; overflow: hidden; }
+.toefl-hero > div:first-child { min-width: 0; }
+.toefl-hero .display { font-size: clamp(2.1rem, 4.4vw, 3.4rem); color: #fff; margin: 10px 0; }
+.toefl-hero p { color: #dbeafe; max-width: 600px; }
+.toefl-hero::after { content: "TOEFL"; position: absolute; right: -20px; bottom: -40px; font-weight: 900; font-size: 11rem; color: rgba(255,255,255,.06); pointer-events: none; }
+@media (max-width: 860px) { .toefl-hero { grid-template-columns: 1fr; } }
+.toefl-score-card { background: #fff; color: #0a2540; padding: 24px; border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); display: grid; gap: 4px; position: relative; z-index: 1; }
+.toefl-score-card small { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #0f6fb5; font-size: .72rem; }
+.toefl-score-card > b { font-size: 4rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.toefl-score-card > span { color: #52607a; font-weight: 700; }
+.toefl-score-card a { color: #0f6fb5; font-weight: 800; margin-top: 8px; }
+.tsc-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; height: 130px; margin-top: 14px; align-items: end; }
+.tsc-bars div { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.tsc-bars i { width: 100%; background: linear-gradient(#2a8de0, #0f6fb5); border-radius: 8px 8px 3px 3px; animation: barUp 1s var(--ease) both; }
+@keyframes barUp { from { transform: scaleY(0); transform-origin: bottom; } }
+.tsc-bars em { font-style: normal; font-weight: 800; font-size: .8rem; color: #0a2540; }
+.tsc-bars span { font-weight: 800; font-size: .75rem; color: #52607a; }
+.toefl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 10px; }
+.toefl-sec { background: var(--surface); border: 2px solid var(--line); border-top: 6px solid var(--sc); padding: 18px; }
+.toefl-sec header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.toefl-sec header b { font-size: 1.25rem; }
+.toefl-sec header span { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.toefl-sec ol { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.toefl-sec li b { display: block; }
+.toefl-sec li span { color: var(--muted); font-size: .88rem; }
+.toefl-table tr.me td { background: rgba(15,111,181,.12); font-weight: 800; }
+.toefl-vs .card h3 { margin-top: 0; }
+/* bandeau accueil */
+.toefl-band { position: relative; display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 26px; align-items: center; margin: 40px 0; padding: clamp(22px, 4vw, 36px); background: linear-gradient(120deg, #0a3d6b, #0f6fb5 60%, #2a8de0); color: #fff; border-radius: 22px; overflow: hidden; }
+.toefl-band h2 { color: #fff; margin: 6px 0; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.toefl-band p { color: #dbeafe; margin: 0; }
+.toefl-band .eyebrow { color: #bfdbfe; }
+.tb-badge { position: absolute; top: 16px; right: 18px; background: #ffd25a; color: #0a2540; font-weight: 900; font-size: .72rem; letter-spacing: .08em; padding: 4px 10px; border-radius: 8px; }
+.tb-scale { display: flex; gap: 6px; }
+.tb-scale div { flex: 1; text-align: center; background: rgba(255,255,255,.12); border-radius: 10px; padding: 10px 4px; }
+.tb-scale b { display: block; font-size: 1.3rem; font-weight: 900; }
+.tb-scale span { font-size: .72rem; font-weight: 700; color: #dbeafe; }
+@media (max-width: 960px) { .toefl-band { grid-template-columns: 1fr; } }
+.plan-both { margin-top: 12px; display: inline-block; background: rgba(15,111,181,.1); color: var(--text); border-left: 4px solid #0f6fb5; padding: 10px 14px; font-weight: 600; }
+.plan-both a { color: #0f6fb5; font-weight: 800; }
+/* tâches du test */
+.cw-text { font-family: Georgia, serif; font-size: 1.25rem; line-height: 2.3; margin: 0; }
+.cw-in { font: inherit; font-weight: 700; color: #0f6fb5; border: 0; border-bottom: 2px solid #0f6fb5; background: rgba(15,111,181,.08); padding: 0 1px; margin: 0; text-align: left; letter-spacing: .04em; }
+.cw-in:focus { outline: none; background: rgba(15,111,181,.18); }
+.t-q { margin-bottom: 18px; }
+.bs-prompt { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 1.1rem; background: var(--surface-2); padding: 12px 14px; border-radius: 12px; }
+.bs-answer { min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; padding: 12px; border: 2px dashed var(--line-2); border-radius: 12px; }
+.bs-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.bs-tile { font: inherit; font-weight: 700; padding: 9px 14px; border-radius: 10px; border: 2px solid var(--line-2); background: var(--surface); color: var(--text); cursor: pointer; transition: transform .15s, border-color .15s; }
+.bs-tile:hover { transform: translateY(-2px); border-color: #0f6fb5; }
+.bs-tile.on { background: #0f6fb5; border-color: #0f6fb5; color: #fff; }
+.bs-tile.ghost { opacity: .25; cursor: default; }
+.bs-end { font-weight: 900; font-size: 1.4rem; }
+.disc { display: grid; gap: 10px; margin-bottom: 10px; }
+.disc > div { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.disc-prof { border-left: 5px solid #0f6fb5; }
+.disc b { display: block; margin-bottom: 4px; }
+.disc p { margin: 0; }
+.sp-hidden { font-size: 1.6rem; letter-spacing: .12em; color: var(--muted); margin: 10px 0; overflow-wrap: anywhere; }
+/* résultat */
+.toefl-res { display: grid; grid-template-columns: auto 1fr; gap: 24px 36px; padding: clamp(20px, 4vw, 34px); }
+.tr-main { display: grid; justify-items: center; align-content: center; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle at 30% 20%, #2a8de0, #0a3d6b); color: #fff; }
+.tr-main small { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; opacity: .85; }
+.tr-main b { font-size: 4.2rem; font-weight: 900; line-height: 1; }
+.tr-main span { font-weight: 700; opacity: .85; }
+.tr-eq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-content: center; }
+.tr-eq div { background: var(--surface-2); padding: 14px; border-radius: 12px; display: grid; gap: 2px; }
+.tr-eq small { color: var(--muted); font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+.tr-eq b { font-size: 1.8rem; font-weight: 900; }
+.tr-eq em { font-style: normal; font-size: .9rem; color: var(--muted); }
+.tr-secs { grid-column: 1 / -1; display: grid; gap: 12px; }
+.tr-secs > div { display: grid; grid-template-columns: 110px 1fr 50px; grid-template-rows: auto auto; gap: 2px 14px; align-items: center; }
+.tr-secs span { font-weight: 800; }
+.tr-bar { height: 14px; background: var(--surface-2); border-radius: 7px; overflow: hidden; }
+.tr-bar i { display: block; height: 100%; background: var(--sc); border-radius: 7px; animation: barGrow 1.2s var(--ease) both; }
+@keyframes barGrow { from { width: 0; } }
+.tr-secs b { font-size: 1.2rem; font-weight: 900; text-align: right; }
+.tr-secs small { grid-column: 2 / 4; color: var(--muted); font-size: .8rem; }
+@media (max-width: 700px) { .toefl-res { grid-template-columns: 1fr; justify-items: center; } .tr-eq { grid-template-columns: 1fr 1fr 1fr; width: 100%; } .tr-secs { width: 100%; } .tr-secs > div { grid-template-columns: 90px 1fr 44px; } }
