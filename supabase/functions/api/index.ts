@@ -190,7 +190,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
     const email = String(g.email || "").toLowerCase();
     const { data: existing } = await db.from("profiles").select("*").eq("id", g.sub).maybeSingle();
     const admins = await adminEmails();
-    const wantTeacher = body.as === "teacher";
+    const wantTeacher = false; // plus d'inscription professeur : les corrections Premium sont faites par l'admin
     const row: any = { id: g.sub, email, name: clean(g.name, 120), photo: clean(g.picture, 500), last_seen: new Date().toISOString() };
     if (admins.includes(email)) row.role = "admin";
     else if (!existing && wantTeacher) { row.role = "teacher"; row.teacher_status = "pending"; }
@@ -258,6 +258,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
   async becomeTeacher({ uid, body }) {
     const p = await getProfile(uid!);
     if (p.role === "admin") return { profile: publicProfile(p) };
+    fail(403, "Teacher accounts are closed."); void body;
     const { data } = await db.from("profiles").update({ role: "teacher", teacher_status: p.teacher_status === "active" ? "active" : "pending", teacher_bio: clean(body.bio, 1500) }).eq("id", uid).select("*").single();
     return { profile: publicProfile(data) };
   },
@@ -401,7 +402,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
 
   async createOrder({ uid, body }) {
     const kind = clean(body.kind, 10), value = clean(body.value, 10);
-    const base = kind === "live" || (kind === "plan" && !SELLABLE_PLANS.includes(value)) ? 0 : priceOf(kind, value); // les cours en direct ne sont plus vendus
+    const base = kind === "live" || kind === "teacher" || (kind === "plan" && !SELLABLE_PLANS.includes(value)) ? 0 : priceOf(kind, value); // les cours en direct ne sont plus vendus
     if (!base) fail(400, "Unknown offer.");
     let amount = base, promo: string | null = null;
     if (body.promo) {

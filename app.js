@@ -227,7 +227,7 @@ function toggleTheme() {
   save(); applyTheme(); updateTop();
 }
 
-const PAGE_TITLES = { dashboard: "Dashboard", grammar: "Grammar", vocab: "Vocabulary", reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking", progress: "My progress", toolkit: "Toolkit", books: "Collins books", book: "My study book", plans: "My plan", premium: "My plan", live: "Live classes", teach: "Teacher space", admin: "Admin", messages: "Messages", rank: "Weekly ranking", toefl: "TOEFL iBT", "toefl-test": "TOEFL test", "toefl-result": "TOEFL result", account: "My account", teacher: "Teacher correction" };
+const PAGE_TITLES = { dashboard: "Dashboard", grammar: "Grammar", vocab: "Vocabulary", reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking", progress: "My progress", toolkit: "Toolkit", books: "Collins books", book: "My study book", plans: "My plan", premium: "My plan", live: "Live classes", teach: "Corrections", admin: "Admin", messages: "Messages", rank: "Weekly ranking", toefl: "TOEFL iBT", "toefl-test": "TOEFL test", "toefl-result": "TOEFL result", account: "My account", teacher: "Expert correction" };
 const LOGO_SVG = `<svg class="lg-svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0c1a40"/><path d="M13 9.5v19.5h14" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="square"/><rect x="24" y="9.5" width="5.5" height="5.5" fill="#f47b20"/></svg>`;
 const brandHTML = `<a href="#/" class="brand"><span class="brand-logo">${LOGO_SVG}</span><span>Lingu<b>ora</b></span></a>`;
 
@@ -256,10 +256,10 @@ function updateTop() {
       ${link("books", "book", "Collins books", null, "#f47b20")}
       <div class="side-label">Premium</div>
       ${isAdmin() ? link("admin", "grid", "Admin dashboard", null, "#141414") : ""}
-      ${isAdmin() || isTeacherAcc() ? link("teach", "group", "Teacher space", null, "#0ea5e9") : ""}
+      ${isAdmin() ? link("teach", "group", "Corrections", null, "#0ea5e9") : ""}
       ${link("toefl", "target", "TOEFL iBT", null, "#0f6fb5")}
       ${link("rank", "trophy", "Weekly ranking", null, "#f59e0b")}
-      ${link("teacher", "pen", "Teacher correction", null, "#f47b20")}
+      ${link("teacher", "pen", "Expert correction", null, "#f47b20")}
       ${link("plans", "star", planRank() ? "My plan" : "Plans", null, "#f47b20")}
       <div class="side-label">${L.id} modules</div>
       ${MODULES.map(m => link(m.route, m.icon, m.name, m.key, m.color)).join("")}
@@ -280,7 +280,7 @@ function updateTop() {
     $("#sidebar").innerHTML = "";
     const onHome = route === "";
     $("#topbar").innerHTML = `${brandHTML}
-      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="toefl" class="nav-toefl">TOEFL <em>new</em></button>${isAdmin() ? `<button data-go="admin">Admin</button>` : isTeacherAcc() ? `<button data-go="teach">Teacher space</button>` : `<button data-go="teach">Teach</button>`}<button data-go="plans" class="nav-premium">Plans</button></nav>
+      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="toefl" class="nav-toefl">TOEFL <em>new</em></button>${isAdmin() ? `<button data-go="admin">Admin</button>` : ""}<button data-go="plans" class="nav-premium">Plans</button></nav>
       <div class="top-actions">${themeBtn}${fbUser ? `<a class="avatar" href="#/account" title="My account">${initials(fbUser.displayName || fbUser.email)}</a>` : `<a class="btn btn-ghost btn-sm auth-link" href="#/login">Log in</a>`}
         ${S.level ? `<a class="btn btn-dark btn-sm" href="#/dashboard">My dashboard ${ic("arrow", "sm arrow")}</a>` : route === "test" ? "" : `<a class="btn btn-primary btn-sm" href="#/test">Take the test ${ic("arrow", "sm arrow")}</a>`}
       </div>`;
@@ -1204,7 +1204,7 @@ function viewResult() {
       </div>
     </div>
     ${P.writing ? `<div class="card wr-result" style="padding:28px;margin-top:20px">
-      <div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px"><div><span class="eyebrow">Writing task 2 · automatic feedback</span><h3 style="margin:8px 0 4px">${esc(P.writing.prompt)}</h3><p class="muted small">${P.writing.wc} words · estimate only — ask a teacher for a real correction.</p></div><div class="wr-band"><small>Writing band</small><b>${P.writing.band.toFixed(1)}</b></div></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-start;gap:16px"><div><span class="eyebrow">Writing task 2 · automatic feedback</span><h3 style="margin:8px 0 4px">${esc(P.writing.prompt)}</h3><p class="muted small">${P.writing.wc} words · estimate only — ask an expert for a real correction.</p></div><div class="wr-band"><small>Writing band</small><b>${P.writing.band.toFixed(1)}</b></div></div>
       <ul class="wr-fb">${P.writing.fb.map(([i, t]) => `<li><span>${i}</span>${esc(t)}</li>`).join("")}</ul>
     </div>` : ""}
 
@@ -1631,7 +1631,7 @@ function viewWriting(p) {
         <div class="row" style="margin-top:12px">
           <span id="wc" class="tag">0 words</span><span class="muted small">draft saved</span><div class="spacer"></div>
           <button class="btn btn-ghost" id="model">Model answer</button>
-          <button class="btn btn-ghost" id="askTeacher">Ask a teacher</button>
+          <button class="btn btn-ghost" id="askTeacher">Ask an expert</button>
           <button class="btn btn-primary" id="analyze">${ic("chart", "sm")} Analyse</button>
         </div>
         <div id="modelZone"></div>
@@ -2415,7 +2415,7 @@ function viewAbout() {
           <div class="dev-scene">${devScene(i)}</div>
           <div class="dev-medal"><span>${ini}</span></div>
           <div class="dev-body">
-            <span class="dev-role">Developer · ${STUDIO.name}</span>
+            <span class="dev-role">Founder · Master 2 in English</span>
             <h3><span class="dev-first">${first}</span> <span class="dev-last">${last}</span></h3>
             <p class="dev-place"><span class="flag">${flagDZ()}</span> ${STUDIO.city}, ${STUDIO.country}</p>
             <div class="dev-line"><span>0${i + 1}</span><i></i><span>Linguora</span></div>
@@ -2679,7 +2679,7 @@ function viewOwner() {
   app.innerHTML = `<div class="wrap" style="padding-top:40px;padding-bottom:60px"><div class="owner-card fade-in">
     <span class="eyebrow">Solvarynlabs · owner</span>
     <h1>Test mode</h1>
-    <p class="muted">Unlocks everything on <b>this device only</b> so you can test the site without paying: placement tests, TOEFL, the course, books and teacher correction. Students stay locked.</p>
+    <p class="muted">Unlocks everything on <b>this device only</b> so you can test the site without paying: placement tests, TOEFL, the course, books and expert correction. Students stay locked.</p>
     ${on ? `<div class="owner-on">${ic("check", "sm")} Test mode is ON on this device.</div>
       <div class="row" style="margin-top:18px"><a class="btn btn-primary" href="#/test">Test the placement test</a><a class="btn btn-dark" href="#/toefl">Test TOEFL</a><a class="btn btn-ghost" href="#/plans">See the plans page</a></div>
       <button class="btn btn-ghost" id="ownerOff" style="margin-top:22px">Turn test mode off</button>`
@@ -2707,11 +2707,11 @@ function viewTeacher(p) {
   const tab = p === "speaking" ? "speaking" : "writing";
   if (!prem) {
     app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
-      ${pageHero("writing", "Premium", "Teacher correction", "Send your Writing and Speaking to a teacher and get personal feedback on the four official criteria.")}
+      ${pageHero("writing", "Premium", "Expert correction", "Send your Writing and Speaking to a Linguora expert and get personal feedback on the four official criteria.")}
       <div class="pm-lock">
         <div class="pm-lock-ic">${ic("trophy", "lg")}</div>
         <h2>This feature is part of Premium</h2>
-        <p class="muted">Your essays and recordings are corrected by a teacher, with clear advice on Task Achievement, Coherence, Vocabulary and Grammar. Premium costs ${priceTxt()} ${esc(PC.priceNote)}.</p>
+        <p class="muted">Your essays and recordings are corrected by a Linguora expert, with clear advice on Task Achievement, Coherence, Vocabulary and Grammar. Premium costs ${priceTxt()} ${esc(PC.priceNote)}.</p>
         <a class="btn btn-primary btn-lg" href="#/plans">See the plans ${ic("arrow", "arrow")}</a>
       </div>
     </div>`;
@@ -2722,7 +2722,7 @@ function viewTeacher(p) {
   const tasks = L.writing;
   const ref = `Account: ${PROFILE ? PROFILE.email : "not logged in"}`;
   app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
-    ${pageHero("writing", "Premium", "Teacher correction", "Choose Writing or Speaking, then send your work to the teacher in one click.")}
+    ${pageHero("writing", "Premium", "Expert correction", "Choose Writing or Speaking, then send your work to a Linguora expert in one click.")}
     <div class="row" style="margin-bottom:18px"><div class="tabs">
       <button data-tt="writing" class="${tab === "writing" ? "active" : ""}">Writing</button>
       <button data-tt="speaking" class="${tab === "speaking" ? "active" : ""}">Speaking</button></div></div>
@@ -2750,10 +2750,10 @@ function viewTeacher(p) {
         <textarea id="tText" style="min-height:260px" placeholder="Your essay…">${esc(draft.text || "")}</textarea>
         <div class="row" style="margin-top:8px"><span class="tag" id="tWc">0 words</span></div>
       </div>
-      <div class="card"><h3>3. Send to the teacher</h3>
-        <p class="muted">Your essay goes to the Linguora teachers. The correction appears on this page, with your band and advice on the 4 criteria.</p>
+      <div class="card"><h3>3. Send to the expert</h3>
+        <p class="muted">Your essay goes to the Linguora experts. The correction appears on this page, with your band and advice on the 4 criteria.</p>
         <div class="row" id="tSend"></div>
-        <div class="tipbox" style="margin-top:18px">Tip: run the automatic analysis on the Writing page first and fix the easy mistakes. The teacher can then focus on what really matters.</div>
+        <div class="tipbox" style="margin-top:18px">Tip: run the automatic analysis on the Writing page first and fix the easy mistakes. The expert can then focus on what really matters.</div>
       </div></div>`;
     const upd = () => {
       const i = $("#tTask").value, t = i === "own" ? null : tasks[+i], txt = $("#tText").value.trim(), n = countWords(txt);
@@ -2761,13 +2761,13 @@ function viewTeacher(p) {
       $("#tWc").textContent = `${n} word${n === 1 ? "" : "s"}`;
       const subject = `Linguora — Writing correction (${L.id})`;
       const body = `${ref}\nLevel: ${L.id}\nTask: ${t ? t.type + " — " + t.prompt : "own task"}\nWords: ${n}\n\n${txt}`;
-      $("#tSend").innerHTML = n < 50 ? `<p class="muted small">Write at least 50 words to send your essay.</p>` : `<button class="btn btn-primary" id="sendReq">Send to the teacher ${ic("arrow", "sm arrow")}</button>`;
+      $("#tSend").innerHTML = n < 50 ? `<p class="muted small">Write at least 50 words to send your essay.</p>` : `<button class="btn btn-primary" id="sendReq">Send to the expert ${ic("arrow", "sm arrow")}</button>`;
       const sb = $("#sendReq");
       if (sb) sb.onclick = async () => {
         if (!PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }
         sb.disabled = true; sb.textContent = "Sending…";
         try { await api("requestCorrection", { kind: "writing", task: t ? t.type + " — " + t.prompt : "Own task", content: txt }); S.teacherDraft = null; $("#tText").value = ""; save(); toast("Sent! The correction will appear below."); upd(); loadReq(); }
-        catch (e) { toast(e.message); sb.disabled = false; sb.textContent = "Send to the teacher"; }
+        catch (e) { toast(e.message); sb.disabled = false; sb.textContent = "Send to the expert"; }
       };
     };
     $("#tTask").onchange = upd; $("#tText").oninput = () => { S.teacherDraft = { ...(S.teacherDraft || {}), text: $("#tText").value }; save(); upd(); };
@@ -2782,7 +2782,7 @@ function viewTeacher(p) {
         <div class="rec-box"><button class="btn btn-primary" id="recBtn">🎙️ Start recording</button><span class="rec-time" id="recTime">0:00 / 2:00</span></div>
         <audio id="recPlay" controls hidden style="width:100%;margin-top:12px"></audio>
         <p class="small muted" style="margin-top:10px">Or choose an audio file: <input type="file" id="recFile" accept="audio/*"></p>
-        <button class="btn btn-dark" id="recSend" disabled style="margin-top:12px">Send to the teacher ${ic("arrow", "sm arrow")}</button>
+        <button class="btn btn-dark" id="recSend" disabled style="margin-top:12px">Send to the expert ${ic("arrow", "sm arrow")}</button>
         <p class="small" id="recMsg"></p></div></div>`;
     const card = () => L.speaking.cards[+$("#sCard").value];
     const showCard = () => { const c = card(); $("#sPrompt").textContent = [c.topic || c.title || c.q, ...(c.points || c.bullets || [])].filter(Boolean).join(" · "); };
@@ -2812,7 +2812,7 @@ function viewTeacher(p) {
         if (!r.ok) throw new Error("The upload failed. Try again.");
         const c = card();
         await api("requestCorrection", { kind: "speaking", task: "Speaking Part 2 — " + (c.topic || c.title || c.q || ""), content: "", audioPath: u.path });
-        msg.textContent = "✓ Sent! The teacher's feedback will appear below."; msg.className = "small ok-txt"; loadReq();
+        msg.textContent = "✓ Sent! The expert's feedback will appear below."; msg.className = "small ok-txt"; loadReq();
       } catch (err) { msg.textContent = err.message; msg.className = "small pm-err"; b.disabled = false; }
     };
   }
@@ -2905,7 +2905,6 @@ async function onGoogleCredential(resp) {
 }
 function homeForRole() {
   if (isAdmin()) return "#/admin";
-  if (isTeacherAcc()) return "#/teach";
   return !S.level ? "#/test" : planRank() >= 2 ? "#/dashboard" : "#/result";
 }
 
@@ -2936,19 +2935,15 @@ function authShell(kind, title, sub, formHtml) {
   </div>`;
 }
 function googleSignIn(kind) {
-  if (kind === "login") S.signupAs = "student";
+  S.signupAs = "student"; // plus de comptes professeurs
   const as = S.signupAs || "student";
   app.innerHTML = authShell(kind, kind === "signup" ? "Create your account" : "Log in",
-    kind === "signup" ? "Free. Choose your account type, then use your Google account." : "Log in with your Google account. Students, teachers and admin use the same button.", `
+    kind === "signup" ? "Free. Use your Google account — one click." : "Log in with your Google account.", `
     <div class="auth-form">
-      ${kind === "signup" ? `<div class="role-pick" role="radiogroup" aria-label="Account type">
-        <button type="button" class="role-opt ${as === "student" ? "on" : ""}" data-as="student"><b>I'm a student</b><span>Find my level and prepare for IELTS</span></button>
-        <button type="button" class="role-opt ${as === "teacher" ? "on" : ""}" data-as="teacher"><b>I'm a teacher</b><span>Correct students' Writing and Speaking</span></button>
-      </div>` : ""}
       <div id="gBtn" class="g-btn-slot"><div class="muted small">Loading Google sign-in…</div></div>
       <p class="auth-msg" id="authMsg" role="status"></p>
       <p class="small muted">We only receive your name, email and profile photo from Google. We never see your Google password.</p>
-      <p class="auth-switch">${kind === "signup" ? `Already have an account? <a href="#/login">Log in</a>` : `No account yet? <a href="#/signup">Create a free account</a> · <a href="#/signup" data-as-link="teacher">Sign up as a teacher</a>`}</p>
+      <p class="auth-switch">${kind === "signup" ? `Already have an account? <a href="#/login">Log in</a>` : `No account yet? <a href="#/signup">Create a free account</a>`}</p>
       ${kind === "login" ? `<p class="small" style="margin:0"><a href="#/adminlogin" class="adm-link">Administrator? Log in with email and password →</a></p>` : ""}
     </div>`);
   $$("[data-as]").forEach(b => b.onclick = () => { S.signupAs = b.dataset.as; save(); googleSignIn("signup"); });
@@ -2975,7 +2970,7 @@ function viewAdminLogin() {
         <label>Password<span class="pw-wrap"><input name="password" type="password" required autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="Show password">Show</button></span></label>
         <button class="btn btn-primary btn-lg" type="submit">Log in ${ic("arrow", "arrow")}</button>
         <p class="auth-msg" id="authMsg" role="status"></p>
-        <p class="auth-switch"><a href="#/login">← Student or teacher login</a></p>
+        <p class="auth-switch"><a href="#/login">← Student login</a></p>
       </form></section></div></div>`;
   const f = $("#admForm");
   $(".pw-toggle", f).onclick = e => { const i = e.target.previousElementSibling, show = i.type === "password"; i.type = show ? "text" : "password"; e.target.textContent = show ? "Hide" : "Show"; };
@@ -3011,7 +3006,7 @@ function viewAccount() {
       <div><span class="eyebrow">My account · <span class="role-badge r-${PROFILE.role}">${roleLabel(PROFILE.role)}</span></span><h1>${esc(name)}</h1><p class="muted">${esc(PROFILE.email || "")}</p></div>
       <div class="spacer"></div><button class="btn btn-ghost" id="logout">Log out</button>
     </section>
-    ${isAdmin() ? `<div class="pay-back" style="margin-top:18px"><b>You are the administrator.</b><span><a href="#/admin">Open the admin dashboard →</a> · <a href="#/teach">Teacher space →</a></span></div>` : ""}
+    ${isAdmin() ? `<div class="pay-back" style="margin-top:18px"><b>You are the administrator.</b><span><a href="#/admin">Open the admin dashboard →</a> · <a href="#/teach">Corrections →</a></span></div>` : ""}
     ${isTeacherAcc() ? `<div class="pay-back" style="margin-top:18px"><b>Teacher account · ${PROFILE.teacher_active ? "active until " + new Date(PROFILE.teacher_until).toLocaleDateString("en-GB") : PROFILE.teacher_status === "pending" ? "waiting for your subscription" : PROFILE.teacher_status}</b><span><a href="#/teach">Open my teacher space →</a></span></div>` : ""}
     <div class="grid grid-3" style="margin-top:20px">
       <div class="card acc-stat"><small>Level</small><b>${L ? L.id + " · " + L.name : "Not tested yet"}</b>${L ? `<a href="#/dashboard">Open my dashboard →</a>` : `<a href="#/test">Take the placement test →</a>`}</div>
@@ -3048,50 +3043,16 @@ function teacherPlansHTML(withCode) {
 function viewTeach() {
   const wrapCls = S.level ? "" : "wrap", wrapSty = S.level ? "" : "padding-top:30px;padding-bottom:60px";
   if (!PROFILE) { location.hash = "#/login"; return; }
-  if (!isTeacherAcc() && !isAdmin()) {
-    app.innerHTML = `<div class="${wrapCls}" style="${wrapSty}">
-      <section class="plans-head fade-in"><span class="eyebrow">Teach on Linguora</span><h1 class="display">Are you an IELTS teacher?</h1>
-        <p class="lead">Get your own teacher space: Premium students send you their Writing and Speaking, and you send back a band and personal feedback.</p>
-        <button class="btn btn-primary btn-lg" id="becomeT">Switch my account to teacher ${ic("arrow", "arrow")}</button></section>
-      ${teacherPlansHTML(false)}</div>`;
-    $("#becomeT").onclick = async () => { try { const d = await api("becomeTeacher", {}); setProfile(d.profile); toast("Your account is now a teacher account"); render(); } catch (e) { toast(e.message); } };
-    return;
-  }
+  if (!isAdmin()) { location.hash = "#/"; return; }
   const P = PROFILE, active = P.teacher_active || isAdmin();
   const until = P.teacher_until ? new Date(P.teacher_until) : null;
   const daysLeft = until ? Math.ceil((until - Date.now()) / 864e5) : 0;
   app.innerHTML = `<div class="${wrapCls}" style="${wrapSty}">
-    <section class="teach-head fade-in">
-      <div class="acc-avatar">${P.photo ? `<img src="${esc(P.photo)}" alt="" referrerpolicy="no-referrer">` : initials(P.name)}</div>
-      <div><span class="eyebrow">Teacher space</span><h1>${esc(P.name)}</h1>
-        <p class="muted">${active ? `<span class="st st-ok">Active</span>${until ? ` until ${until.toLocaleDateString("en-GB")} · ${daysLeft} day(s) left` : " · admin"}` : `<span class="st st-wait">${P.teacher_status === "suspended" ? "Suspended" : "Waiting for subscription"}</span> Students cannot see you yet.`}</p></div>
-    </section>
-    ${active ? `<div class="teach-stats" id="tStats"></div>` : ""}
-    ${!active || daysLeft <= 7 ? `<section class="live-block"><h2 class="h2-sec">${active ? "Renew your subscription" : "Activate your teacher subscription"}</h2>
-      <p class="muted">Pay with SofizPay, send your receipt, then enter your <b>TEACH-XXXX-XXXX</b> code below.</p>
-      ${teacherPlansHTML(true)}
-      <form class="pm-code" id="tCode" autocomplete="off"><input id="tCodeIn" placeholder="TEACH-XXXX-XXXX" maxlength="20" aria-label="Teacher code"><button class="btn btn-primary">Activate</button></form><p class="small" id="tCodeMsg"></p>
-    </section>` : ""}
+    <section class="teach-head fade-in"><div><span class="eyebrow">Admin · Premium + Expert</span><h1>Corrections</h1>
+      <p class="muted">Writing essays and Speaking recordings sent by Premium students. Answer with a band and personal advice.</p></div></section>
+    <div class="teach-stats" id="tStats"></div>
     <section class="live-block"><h2 class="h2-sec">Corrections to do</h2><div id="tReq"><p class="muted">Loading…</p></div></section>
-    <section class="live-block live-book"><h2 class="h2-sec">My profile</h2>
-      <form id="tProf">
-        <label class="tp-label">About me (students read this)<textarea name="bio" maxlength="1500" style="min-height:110px" placeholder="e.g. CELTA teacher, 8 years of IELTS preparation, band 8.5. I help you with Speaking and Writing Task 2.">${esc(P.teacher_bio || "")}</textarea></label>
-        <button class="btn btn-primary" type="submit">Save my profile</button>
-      </form>
-    </section>
   </div>`;
-  $$("[data-tplan]").forEach(b => b.onclick = () => { const tp = TEACHER_PLANS.find(x => String(x.months) === b.dataset.tplan); openPayForm({ kind: "teacher", value: tp.months, name: "Teacher subscription · " + tp.name, price: tp.price }); });
-  const tc = $("#tCode");
-  if (tc) tc.onsubmit = async e => {
-    e.preventDefault(); const msg = $("#tCodeMsg");
-    try { const d = await api("redeem", { code: $("#tCodeIn").value }); setProfile(d.profile); confetti(); toast("Teacher subscription activated!"); render(); }
-    catch (err) { msg.textContent = err.message; msg.className = "small pm-err"; }
-  };
-  $("#tProf").onsubmit = async e => {
-    e.preventDefault(); const f = new FormData(e.target);
-    try { const d = await api("updateTeacher", { bio: f.get("bio"), slots: P.teacher_slots || [], closed: P.teacher_closed || [] }); setProfile(d.profile); toast("Profile saved"); }
-    catch (err) { toast(err.message); }
-  };
   const loadReq = async () => {
     const box = $("#tReq"); if (!box) return;
     try {
@@ -3115,15 +3076,14 @@ function viewTeach() {
    TABLEAU DE BORD ADMIN : #/admin
    ========================================================= */
 const CODE_TYPES = [
-  ["plan", "ielts", "Student · IELTS preparation (1 month)"], ["plan", "toefl", "Student · TOEFL preparation (1 month)"], ["plan", "premium", "Student · Premium + Expert (1 month)"],
-  ["teacher", "1", "Teacher · 1 month"], ["teacher", "3", "Teacher · 3 months"], ["teacher", "12", "Teacher · 12 months"]
+  ["plan", "ielts", "Student · IELTS preparation (1 month)"], ["plan", "toefl", "Student · TOEFL preparation (1 month)"], ["plan", "premium", "Student · Premium + Expert (1 month)"]
 ];
 function viewAdmin(p) {
   if (!isAdmin()) { app.innerHTML = `<div class="wrap" style="padding-top:40px"><div class="pm-lock"><h2>Admin only</h2><p class="muted">Log in with the administrator's Google account.</p><a class="btn btn-primary" href="#/login">Log in</a></div></div>`; return; }
   const tab = ["sales", "users", "orders", "promos", "schools", "codes", "classes", "log", "security"].includes(p) ? p : "sales";
   app.innerHTML = `<div class="${S.level ? "" : "wrap"}" style="${S.level ? "" : "padding-top:30px;padding-bottom:60px"}">
     <section class="admin-head fade-in"><div><span class="eyebrow">Solvarynlabs · administration</span><h1>Admin dashboard</h1><p class="muted">Students, teachers, payments, codes and classes in one place.</p></div>
-      <div class="row"><a class="btn btn-ghost btn-sm" href="#/teach">Teacher space</a><a class="btn btn-ghost btn-sm" href="#/dashboard">Student view</a></div></section>
+      <div class="row"><a class="btn btn-ghost btn-sm" href="#/teach">Corrections</a><a class="btn btn-ghost btn-sm" href="#/dashboard">Student view</a></div></section>
     <div class="admin-stats" id="aStats"><p class="muted">Loading…</p></div>
     <div class="tabs admin-tabs">${[["sales", "Sales"], ["users", "Users"], ["orders", "Payments"], ["promos", "Promo codes"], ["schools", "Schools"], ["codes", "Activation codes"], ["log", "Log"], ["security", "Password"]].map(([k, l]) => `<button data-atab="${k}" class="${tab === k ? "active" : ""}">${l}</button>`).join("")}</div>
     <div id="aBody"><p class="muted">Loading…</p></div>
@@ -3175,7 +3135,6 @@ function adminEditUser(u, done) {
       <p class="small muted">Use this when a student or teacher sends you a payment receipt: give the plan or the teacher subscription directly, without a code.</p>
       <label>Role<select name="role">${["student", "teacher", "admin"].map(r => `<option value="${r}" ${u.role === r ? "selected" : ""}>${roleLabel(r)}</option>`).join("")}</select></label>
       <label>Student plan<select name="plan"><option value="">No plan</option>${PLAN_LIST.map(pl => `<option value="${pl.id}" ${u.plan === pl.id ? "selected" : ""}>${esc(pl.name)} · ${money(pl.price)}</option>`).join("")}</select></label>
-      <label>Teacher subscription<select name="teacherMonths"><option value="0">No change</option>${TEACHER_PLANS.map(tp => `<option value="${tp.months}">+ ${esc(tp.name)} · ${money(tp.price)}</option>`).join("")}</select></label>
       <label>Teacher status<select name="teacherStatus"><option value="">No change</option>${["pending", "active", "suspended", "none"].map(x => `<option value="${x}">${x}</option>`).join("")}</select></label>
       <label>Note (e.g. receipt number)<input name="note" maxlength="200"></label>
       <div class="row"><button class="btn btn-primary">Save</button><span class="small" id="aEditMsg"></span></div>
@@ -3766,7 +3725,8 @@ function render() {
   // Parcours : compte Google → choix de l'offre → test de niveau → préparation de son niveau
   const needsTest = ["test", "result", "toefl-test", "toefl-result"].includes(r), needsToefl = ["toefl-test", "toefl-result"].includes(r), needsPrep = NEEDS_LEVEL.includes(r) || ["books", "book"].includes(r);
   if (S.ownerTest && !fbUser) fbUser = { uid: "owner-test", displayName: "Owner Test", email: "", photoURL: "" };
-  if (["teach", "admin"].includes(r) && !PROFILE) { if (r === "teach") { S.signupAs = "teacher"; toast("Create your teacher account"); location.hash = "#/signup"; } else { location.hash = "#/adminlogin"; } return; }
+  if (r === "teach" && !isAdmin()) { location.hash = PROFILE ? homeForRole() : "#/"; return; } // l'espace professeur a été retiré : corrections faites par l'admin
+  if (r === "admin" && !PROFILE) { location.hash = "#/adminlogin"; return; }
   if (r === "messages") { location.hash = PROFILE ? homeForRole() : "#/"; return; } // la messagerie a été retirée
   if (["rank"].includes(r) && !PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }
   if (r === "live") { location.hash = "#/plans"; return; } // les cours en direct ont été retirés
