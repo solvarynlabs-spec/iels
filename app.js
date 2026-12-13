@@ -725,7 +725,7 @@ function viewHome() {
     ["How long does it take to improve by half a band?", "It depends on your starting level and how much you study. The higher you go, the longer it takes: moving from 6.5 to 7 usually needs more work than from 5 to 5.5. Regular daily practice works better than long, occasional sessions."],
     ["Which section loses candidates the most marks?", "For most candidates it is Writing: no overview in Task 1, an unclear position in Task 2, and repeated errors (articles, plurals, prepositions). The Toolkit explains them in detail."],
     ["Does Speaking practice work in every browser?", "Voice recording works everywhere. Automatic transcription works in Chrome and Edge."],
-    ["How much does it cost?", "Linguora is a monthly subscription paid in dinars (CIB or Edahabia), from 1,500 DA a month, with no commitment. Every plan includes IELTS and TOEFL iBT."],
+    ["How much does it cost?", "Linguora is a monthly subscription paid in dinars (CIB or Edahabia), with no commitment. The placement test is free; then IELTS preparation or TOEFL preparation costs 2,500 DA a month."],
     ["Can I get explanations in Arabic or French?", "Yes. Use the 🌐 menu at the top to show the interface in English, French or Arabic. The exam content itself stays in English, like the real test."]
   ];
   app.innerHTML = `
@@ -742,7 +742,7 @@ function viewHome() {
         <div class="hero-facts">
           <div><b>2</b><span>tracks: IELTS and TOEFL iBT</span></div>
           <div><b>${exercises}</b><span>corrected exercises</span></div>
-          <div><b>1 500</b><span>DA a month, from</span></div>
+          <div><b>0 DA</b><span>placement test</span></div>
         </div>
       </div>
       <div class="hero-visual">
@@ -973,18 +973,18 @@ function viewTest() {
   app.innerHTML = `<div class="wrap" style="padding-top:30px;padding-bottom:60px"><div class="card test-intro">
     <div class="ti-img"><img src="${photo("test", 1100)}" alt="London"></div>
     <div class="ti-body stagger">
-      <span class="eyebrow">Placement test</span>
+      <span class="eyebrow">Free placement test</span>
       <h1 class="display" style="font-size:clamp(2.4rem,4.5vw,3.4rem);margin:12px 0">Find your <em>band score.</em></h1>
       <p class="muted">Answer honestly, without a dictionary. If you are unsure, go with your first instinct.</p>
       <div class="grid grid-2" style="margin:22px 0;gap:10px">
         ${["grammar", "vocab", "reading", "listening"].map(s => `<div class="metric row" style="gap:12px"><span class="ic-box" style="width:38px;height:38px">${ic(ICONS[s])}</span><div><b>${SKILL_NAMES[s]}</b><div class="muted small">${PLACEMENT.questions.filter(q => q.s === s).length} questions</div></div></div>`).join("")}
       </div>
       <div class="hero-meta" style="margin:0 0 24px"><span>${ic("clock", "sm")} About 15 min</span><span>${ic("volume", "sm")} Turn your sound on</span></div>
-      <button class="btn btn-primary btn-lg" id="startTest">Start the quick test ${ic("arrow", "arrow")}</button>
+      <button class="btn btn-primary btn-lg" id="startTest">Start the free test ${ic("arrow", "arrow")}</button>
     </div>
   </div>
   <section class="full-tests reveal">
-    <div class="sec-head"><span class="eyebrow">Full placement tests</span><h2>5 complete tests — like the real exam</h2>
+    <div class="sec-head"><span class="eyebrow">Full IELTS tests${hasTrack("ielts") ? "" : " · IELTS preparation plan"}</span><h2>5 complete tests — like the real exam</h2>
       <p>Each test has 4 timed parts: Listening (2 recordings, ${TEST_TIMES.listening} min), Reading (2 passages, ${TEST_TIMES.reading} min), Grammar &amp; Vocabulary (10 questions, ${TEST_TIMES.language} min) and a Writing task (${TEST_TIMES.writing} min, ${TEST_WRITING_MIN}+ words). About ${Object.values(TEST_TIMES).reduce((a, b) => a + b, 0)} minutes.</p></div>
     <div class="ft-grid">${TESTS.map((t, i) => {
       const r = done[t.id];
@@ -996,7 +996,7 @@ function viewTest() {
           <li>${ic("book", "sm")} ${t.language.length} grammar &amp; vocabulary questions</li>
           <li>${ic("pen", "sm")} Writing task 2</li>
         </ul>
-        <button class="btn ${r ? "btn-ghost" : "btn-primary"} btn-sm" data-full="${i}">${r ? "Retake" : "Start"} test ${t.id} ${ic("arrow", "sm arrow")}</button>
+        <button class="btn ${r ? "btn-ghost" : hasTrack("ielts") ? "btn-primary" : "btn-ghost"} btn-sm" data-full="${i}">${hasTrack("ielts") || isTeacherAcc() ? `${r ? "Retake" : "Start"} test ${t.id} ${ic("arrow", "sm arrow")}` : "Unlock with IELTS preparation"}</button>
       </div>`;
     }).join("")}</div>
   </section></div>`;
@@ -1019,6 +1019,7 @@ function viewTest() {
     begin();
   };
   $$("[data-full]", app).forEach(b => b.onclick = () => {
+    if (!hasTrack("ielts") && !isTeacherAcc()) { toast("Full IELTS tests are in the IELTS preparation plan"); location.hash = "#/plans"; return; }
     const t = TESTS[+b.dataset.full];
     T = { i: 0, ans: [], qs: buildFullTest(t), start: Date.now(), sel: undefined, full: t, plays: {}, sec: null, secEnd: null };
     begin();
@@ -1199,7 +1200,7 @@ function viewResult() {
             <button class="btn btn-ghost btn-lg" id="certBtn">${ic("trophy", "sm")} My certificate</button>
           </div>
           ${planRank() >= 2 ? `<p class="small muted" style="margin:12px 0 0">Your ${L.id} course is now open. We start with your weakest skill.</p>`
-            : `<div class="plan-upsell"><b>Want to prepare for the exam at level ${L.id}?</b><span>Upgrade to Full preparation to open your ${L.id} course: 72 corrected exercises, your study book and a 7-day plan.</span><a class="btn btn-primary btn-sm" href="#/plans">Upgrade ${ic("arrow", "sm arrow")}</a></div>`}
+            : `<div class="plan-upsell"><b>You know your level. Now prepare for your exam at level ${L.id}.</b><span>Choose IELTS or TOEFL preparation to open your ${L.id} course: 72 corrected exercises, full mock tests in the real format, your study book and a weekly plan.</span><span class="row" style="gap:8px"><a class="btn btn-primary btn-sm" href="#/plans">IELTS preparation · ${money(planOf("ielts").price)} / month</a><a class="btn btn-dark btn-sm" href="#/plans">TOEFL preparation · ${money(planOf("toefl").price)} / month</a></span></div>`}
         </div>
       </div>
     </div>
@@ -2268,7 +2269,7 @@ function linguoraSectionsHTML() {
     <section class="sec lg-barriers" id="why">
       <div class="sec-head reveal"><span class="eyebrow">Why Linguora</span><h2>Three walls between Algerian learners and their score</h2><p>Linguora was designed to break each of them.</p></div>
       <div class="bar-grid">
-        ${[["01", "Cost and difficulty", "The scores needed to pass are hard to reach, and preparation is a heavy budget for a student.", "Monthly plans in dinars, from 1,500 DA."],
+        ${[["01", "Cost and difficulty", "The scores needed to pass are hard to reach, and preparation is a heavy budget for a student.", "A free placement test, then monthly plans in dinars."],
            ["02", "Options that don't fit", "Global platforms are priced in dollars and explained in English only; local centres are expensive and often lack a structured method.", "A structured course, with the interface in English, French or Arabic."],
            ["03", "No feedback", "Candidates lose most of their points in Writing and Speaking, because nobody guides them or corrects their mistakes.", "Instant automatic analysis, plus corrections by expert teachers."]]
           .map(([n, t, d, f], i) => `<article class="bar-card reveal" style="--d:${i * .1}s"><span class="bar-n">${n}</span><h3>${t}</h3><p>${d}</p><div class="bar-fix"><b>Linguora</b>${f}</div></article>`).join("")}
@@ -2353,7 +2354,7 @@ function viewAbout() {
 
   <div class="wrap">
     <section class="ad-strip reveal">
-      ${[["27,675", "Algerian students in France in 2024-2025 (Campus France)"], ["+1,600", "academic programmes taught in English in France alone"], ["2", "tracks: IELTS and TOEFL iBT"], ["1 500", "DA a month, from"]].map(([n, l], i) => `<div style="--d:${i * .08}s"><b>${n}</b><span>${l}</span></div>`).join("")}
+      ${[["27,675", "Algerian students in France in 2024-2025 (Campus France)"], ["+1,600", "academic programmes taught in English in France alone"], ["2", "tracks: IELTS and TOEFL iBT"], ["0 DA", "for the placement test"]].map(([n, l], i) => `<div style="--d:${i * .08}s"><b>${n}</b><span>${l}</span></div>`).join("")}
     </section>
 
     <section class="sec ad-where">
@@ -2477,7 +2478,7 @@ function drawPoster(c) {
   x.fillStyle = "#d21034"; x.beginPath();
   for (let i = 0; i < 10; i++) { const r = i % 2 ? 7 : 16, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(fx + fw / 2 + 18 + Math.cos(a) * r, fy + fh / 2 + Math.sin(a) * r); } x.fill();
   x.fillStyle = "#fff"; x.font = `800 50px ${F}`; x.fillText("For Algerian learners", 260, 830);
-  x.font = `600 40px ${F}`; x.fillStyle = "#0c1a40"; x.fillText("from 1 500 DA / month", 260, 880);
+  x.font = `600 40px ${F}`; x.fillStyle = "#0c1a40"; x.fillText("Free placement test", 260, 880);
   x.fillStyle = "#fff"; x.font = `700 38px ${F}`; x.fillText(SITE_URL.replace("https://", ""), 80, 1000);
 }
 
@@ -2489,6 +2490,8 @@ const planOf = id => PLAN_LIST.find(p => p.id === id);
 // Rang de l'offre active : 0 = aucune, 1 = niveau, 2 = préparation, 3 = préparation + professeur
 const planRank = () => S.ownerTest || isAdmin() ? 3 : PROFILE && planOf(PROFILE.plan) ? planOf(PROFILE.plan).rank : 0;
 const isPremium = () => planRank() >= 3;
+// Parcours payés : "ielts" (5 tests IELTS complets) et/ou "toefl" (tests TOEFL iBT). Le test de niveau rapide est gratuit.
+const hasTrack = t => S.ownerTest || isAdmin() ? true : !!(PROFILE && planOf(PROFILE.plan) && (planOf(PROFILE.plan).tracks || []).includes(t));
 const offerOf = id => planOf(id);
 const money = n => `${Number(n).toLocaleString("fr-FR").replace(/\s/g, " ")} ${PC.currency}`;
 const priceTxt = () => `${PC.price.toLocaleString("fr-FR").replace(/ /g, " ")} ${PC.currency}`;
@@ -2580,15 +2583,23 @@ function viewPlans(p) {
     <section class="plans-head fade-in">
       <span class="eyebrow">${name ? `Welcome, ${esc(name)}` : "Choose your plan"}</span>
       <h1 class="display">What do you want to do?</h1>
-      <p class="lead">A monthly subscription in dinars, with no commitment. Only want your IELTS or TOEFL level? Or want to prepare at your level? Choose a plan: you take the test right after, and the course for your level opens automatically.</p>
-      <p class="plan-both">✅ Every plan includes <b>IELTS and TOEFL iBT</b> — the two TOEFL practice tests (2026 format) are included. <a href="#/toefl">See TOEFL →</a></p>
+      <p class="lead">The placement test is free. Once you know your level, choose the exam you are preparing for — IELTS or TOEFL iBT — and your course opens at your level. A monthly subscription in dinars, with no commitment.</p>
+      <p class="plan-both">${S.level ? `${ic("check", "sm")} Your level: <b>${esc(S.level)}</b>${S.placement ? ` · band ${S.placement.band.toFixed(1)}` : ""}. <a href="#/result">See my result →</a>` : `${ic("check", "sm")} <b>Step 1 is free:</b> take the placement test to know your level. <a href="#/test">Take the free test →</a>`}</p>
       ${cur ? `<div class="plan-current">${ic("check", "sm")} Your plan: <b>${esc(cur.name)}</b> ${PROFILE.plan_until ? " · until " + new Date(PROFILE.plan_until).toLocaleDateString("en-GB") : PROFILE.plan_since ? " · since " + new Date(PROFILE.plan_since).toLocaleDateString("en-GB") : ""}${!S.level ? ` · <a href="#/test">Take the test now →</a>` : ` · <a href="#/dashboard">Open my course →</a>`}</div>` : ""}
     </section>
 
     <section class="plan-grid">
-      ${PLAN_LIST.map((pl, i) => {
-        const owned = rank >= pl.rank, upgrade = rank > 0 && !owned;
-        return `<article class="plan-card ${pl.best ? "best" : ""} ${owned ? "owned" : ""}" style="--d:${i * .08}s">
+      <article class="plan-card plan-free" style="--d:0s">
+        <h3>Placement test</h3>
+        <p class="plan-tag">Know your level before you pay</p>
+        <div class="plan-price">0<small>${PC.currency} · free</small></div>
+        <span class="plan-note">Just create your account</span>
+        <ul><li>Quick test: grammar, vocabulary, reading and listening</li><li>Your estimated IELTS band and CEFR level</li><li>Your strongest and weakest skills</li><li>Your improvement plan</li></ul>
+        ${S.level ? `<a class="btn btn-ghost" href="#/result">${ic("check", "sm")} Done · see my result</a>` : `<a class="btn btn-dark" href="#/test">Take the free test ${ic("arrow", "sm arrow")}</a>`}
+      </article>
+      ${PLAN_LIST.filter(pl => !pl.hidden).map((pl, i) => {
+        const tr = pl.tracks || [], owned = rank >= pl.rank && tr.every(hasTrack), upgrade = rank > 0 && !owned;
+        return `<article class="plan-card ${pl.best ? "best" : ""} ${owned ? "owned" : ""}" style="--d:${(i + 1) * .08}s">
           ${pl.best ? `<span class="plan-badge">Most chosen</span>` : ""}${PROFILE && PROFILE.plan_expired === pl.id && !PROFILE.plan ? `<span class="plan-badge plan-exp">Expired · renew</span>` : ""}
           <h3>${esc(pl.name)}</h3>
           <p class="plan-tag">${esc(pl.tagline)}</p>
@@ -2597,7 +2608,7 @@ function viewPlans(p) {
           <ul>${pl.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
           ${owned && !(cur && cur.id === pl.id && PROFILE.plan_until) ? `<button class="btn btn-ghost" disabled>${ic("check", "sm")} Included in your plan</button>`
             : owned && canPay ? `<button class="btn btn-dark" data-plan="${pl.id}">Add 1 month · ${money(pl.price)} ${ic("arrow", "sm arrow")}</button>`
-            : canPay ? `<button class="btn ${pl.best ? "btn-primary" : "btn-dark"}" data-plan="${pl.id}">${upgrade ? "Upgrade" : "Choose"} · ${money(pl.price)} ${ic("arrow", "sm arrow")}</button>`
+            : canPay ? `<button class="btn ${pl.best ? "btn-primary" : "btn-dark"}" data-plan="${pl.id}">${upgrade ? (pl.rank > rank ? "Upgrade" : "Switch") : "Choose"} · ${money(pl.price)} ${ic("arrow", "sm arrow")}</button>`
             : `<button class="btn btn-ghost" disabled>Online payment coming soon</button>`}
         </article>`;
       }).join("")}
@@ -2622,7 +2633,7 @@ function viewPlans(p) {
       <ol>
         <li><span class="pm-n">01</span><div><b>Choose a plan and pay with SofizPay</b><p>Pay by CIB or Edahabia card. The payment page is run by SofizPay: Linguora never sees your card details. <b>Your purchase is activated automatically</b> when the payment is confirmed.</p></div></li>
         <li><span class="pm-n">02</span><div><b>Not activated after a few minutes?</b><p>Send a screenshot of your receipt${pending ? ` for <b>${esc(pending.name)}</b>` : ""}. We reply with your personal activation code.</p><div class="row">${contactButtons("Linguora — payment receipt", `Hello, I have paid for Linguora (${pending ? pending.name : "plan"}). Here is my receipt (attached). My name: ${fbUser ? fbUser.displayName : ""} · ${fbUser ? fbUser.email : ""}`)}</div></div></li>
-        <li><span class="pm-n">03</span><div><b>Enter your activation code</b><p>The code unlocks your plan. Then you take the placement test and go straight to the course for your level.</p>
+        <li><span class="pm-n">03</span><div><b>Enter your activation code</b><p>The code unlocks your plan and the course for your level opens. Not taken the free placement test yet? Take it first.</p>
           <form class="pm-code" id="codeForm" autocomplete="off"><input id="codeIn" placeholder="IELTS-XXXX-XXXX" maxlength="20" aria-label="Activation code"><button class="btn btn-primary">Activate</button></form>
           <p class="small" id="codeMsg"></p></div></li>
       </ol>
@@ -2657,7 +2668,7 @@ function viewPlans(p) {
       setProfile(d.profile); S.payStarted = null; save(); confetti();
       if (d.kind === "teacher") { toast(`Teacher subscription active for ${d.value} month(s)!`); location.hash = "#/teach"; }
       else if (d.kind === "school") { toast(`Welcome to ${d.school}! Your plan is active.`); location.hash = S.level ? "#/dashboard" : "#/test"; }
-      else { toast(`${planOf(d.value).name} activated!`); location.hash = S.level ? (planRank() >= 2 ? "#/dashboard" : "#/result") : "#/test"; }
+      else { toast(`${planOf(d.value).name} activated!`); location.hash = S.level ? "#/dashboard" : "#/test"; }
     } catch (err) { msg.textContent = err.message; msg.className = "small pm-err"; btn.disabled = false; }
   };
 }
@@ -2896,7 +2907,7 @@ async function onGoogleCredential(resp) {
 function homeForRole() {
   if (isAdmin()) return "#/admin";
   if (isTeacherAcc()) return "#/teach";
-  return planRank() < 1 ? "#/plans" : !S.level ? "#/test" : planRank() >= 2 ? "#/dashboard" : "#/result";
+  return !S.level ? "#/test" : planRank() >= 2 ? "#/dashboard" : "#/result";
 }
 
 const initials = name => (name || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
@@ -3011,7 +3022,7 @@ function viewAccount() {
     <p class="small muted" style="margin-top:16px">Your level, scores and progress are saved in your account and loaded on every device where you log in.${lastSync ? " Last saved " + lastSync.toLocaleTimeString("en-GB") + "." : ""}</p>
     <div class="grid grid-2 acc-tools">
       <div class="card"><h3>Linguora on your phone</h3><p class="muted small">Install the app on your home screen: it opens in one tap, full screen.</p><button class="btn btn-dark btn-sm" data-install>Install the app</button></div>
-      <div class="card"><h3>TOEFL iBT too</h3><p class="muted small">Your plan includes the two TOEFL iBT practice tests (2026 format), with your band from 1 to 6 for each section.</p><a class="btn btn-dark btn-sm" href="#/toefl">Open TOEFL</a></div>
+      <div class="card"><h3>TOEFL iBT</h3><p class="muted small">${hasTrack("toefl") ? "Your plan includes the two TOEFL iBT practice tests (2026 format), with your band from 1 to 6 for each section." : "The two TOEFL iBT practice tests (2026 format) are in the TOEFL preparation and Premium plans."}</p><a class="btn btn-dark btn-sm" href="${hasTrack("toefl") ? "#/toefl" : "#/plans"}">${hasTrack("toefl") ? "Open TOEFL" : "See the plans"}</a></div>
     </div>
     <div id="refBox"></div><div id="schoolBox"></div>
   </div>`;
@@ -3105,7 +3116,7 @@ function viewTeach() {
    TABLEAU DE BORD ADMIN : #/admin
    ========================================================= */
 const CODE_TYPES = [
-  ["plan", "level", "Student · Diagnostic (1 month)"], ["plan", "prep", "Student · Full preparation (1 month)"], ["plan", "premium", "Student · Premium + Expert (1 month)"],
+  ["plan", "ielts", "Student · IELTS preparation (1 month)"], ["plan", "toefl", "Student · TOEFL preparation (1 month)"], ["plan", "premium", "Student · Premium + Expert (1 month)"],
   ["teacher", "1", "Teacher · 1 month"], ["teacher", "3", "Teacher · 3 months"], ["teacher", "12", "Teacher · 12 months"]
 ];
 function viewAdmin(p) {
@@ -3122,7 +3133,7 @@ function viewAdmin(p) {
   api("adminStats").then(st => {
     const box = $("#aStats"); if (!box) return;
     box.innerHTML = [["Users", st.users, `${st.newThisWeek} new this week`], ["Students", st.students, `${st.activeToday} active today`], ["Teachers", st.teachers, `${st.teachersPending} waiting`],
-      ["Plans sold", st.plans.level + st.plans.prep + st.plans.premium, `${st.plans.level} level · ${st.plans.prep} prep · ${st.plans.premium} teacher`], ["Corrections", st.openRequests, "waiting"]]
+      ["Active plans", Object.values(st.plans).reduce((a, b) => a + b, 0), `${st.plans.ielts || 0} IELTS · ${st.plans.toefl || 0} TOEFL · ${st.plans.premium || 0} premium${(st.plans.prep || 0) + (st.plans.level || 0) ? ` · ${(st.plans.prep || 0) + (st.plans.level || 0)} old` : ""}`], ["Corrections", st.openRequests, "waiting"]]
       .map(([l, v, sub]) => `<div class="a-stat"><small>${l}</small><b>${v}</b><span>${esc(sub)}</span></div>`).join("");
     window.__codeStats = st.codeStats;
   }).catch(e => { const b = $("#aStats"); if (b) b.innerHTML = `<p class="pm-err">${esc(e.message)}</p>`; });
@@ -3414,7 +3425,7 @@ function contactFab() {
 }
 
 // ---------- 12. Admin : ventes ----------
-const OFFER_NAMES = { "plan:level": "Diagnostic", "plan:prep": "Full preparation", "plan:premium": "Premium + Expert", "live:1": "Live · 1 session", "live:4": "Live · 4 sessions", "live:8": "Live · 8 sessions", "teacher:1": "Teacher · 1 month", "teacher:3": "Teacher · 3 months", "teacher:12": "Teacher · 12 months" };
+const OFFER_NAMES = { "plan:level": "Diagnostic", "plan:prep": "Full preparation", "plan:ielts": "IELTS preparation", "plan:toefl": "TOEFL preparation", "plan:premium": "Premium + Expert", "live:1": "Live · 1 session", "live:4": "Live · 4 sessions", "live:8": "Live · 8 sessions", "teacher:1": "Teacher · 1 month", "teacher:3": "Teacher · 3 months", "teacher:12": "Teacher · 12 months" };
 function adminSales(body) {
   api("adminRevenue").then(d => {
     const months = []; for (let i = 5; i >= 0; i--) { const dt = new Date(); dt.setDate(1); dt.setMonth(dt.getMonth() - i); months.push(dt.toISOString().slice(0, 7)); }
@@ -3542,8 +3553,8 @@ function viewToefl() {
         <span class="eyebrow" style="color:#fff">New on Linguora</span>
         <h1 class="display">TOEFL iBT, the 2026 format.</h1>
         <p>Since 21 January 2026, the TOEFL iBT is shorter, with 12 new task types and scores from 1 to 6. Practise every task in real conditions, get your band for each section, and see your CEFR level and IELTS equivalent.</p>
-        <div class="row" style="margin-top:22px">${TOEFL_TESTS.map((tt, i) => `<a class="btn ${i ? "btn-outline-white" : "btn-white"} btn-lg" href="#/toefl-test/${tt.id}">${S.toeflDone && S.toeflDone[tt.id] ? "Retake" : "Start"} TOEFL test ${tt.id} ${ic("arrow", "arrow")}</a>`).join("")}</div>
-        <p class="small" style="opacity:.85;margin-top:14px">About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in every Linguora plan.</p>
+        <div class="row" style="margin-top:22px">${hasTrack("toefl") || isTeacherAcc() ? TOEFL_TESTS.map((tt, i) => `<a class="btn ${i ? "btn-outline-white" : "btn-white"} btn-lg" href="#/toefl-test/${tt.id}">${S.toeflDone && S.toeflDone[tt.id] ? "Retake" : "Start"} TOEFL test ${tt.id} ${ic("arrow", "arrow")}</a>`).join("") : `<a class="btn btn-white btn-lg" href="#/plans">TOEFL preparation · ${money(planOf("toefl").price)} / month ${ic("arrow", "arrow")}</a><a class="btn btn-outline-white btn-lg" href="#/test">Free placement test</a>`}</div>
+        <p class="small" style="opacity:.85;margin-top:14px">About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in the TOEFL preparation and Premium plans.</p>
       </div>
       <div class="toefl-score-card">
         <small>${last ? "Your last TOEFL result" : "Example result"}</small>
@@ -3795,14 +3806,14 @@ function render() {
   stopSpeak();
   const [r, p] = location.hash.replace(/^#\/?/, "").split("/");
   // Parcours : compte Google → choix de l'offre → test de niveau → préparation de son niveau
-  const needsTest = ["test", "result", "toefl-test", "toefl-result"].includes(r), needsPrep = NEEDS_LEVEL.includes(r) || ["books", "book"].includes(r);
+  const needsTest = ["test", "result", "toefl-test", "toefl-result"].includes(r), needsToefl = ["toefl-test", "toefl-result"].includes(r), needsPrep = NEEDS_LEVEL.includes(r) || ["books", "book"].includes(r);
   if (S.ownerTest && !fbUser) fbUser = { uid: "owner-test", displayName: "Owner Test", email: "", photoURL: "" };
   if (["teach", "admin"].includes(r) && !PROFILE) { if (r === "teach") { S.signupAs = "teacher"; toast("Create your teacher account"); location.hash = "#/signup"; } else { location.hash = "#/adminlogin"; } return; }
   if (["messages", "rank"].includes(r) && !PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }
   if (r === "live") { location.hash = "#/plans"; return; } // les cours en direct ont été retirés
   if ((needsTest || needsPrep) && !fbUser) { toast("Create your free account first"); location.hash = "#/signup"; return; }
-  if (needsTest && planRank() < 1 && !isTeacherAcc()) { toast("Choose a plan to take the test"); location.hash = "#/plans"; return; }
-  if (needsPrep && planRank() < 2) { toast("The course is in the Full preparation plan"); location.hash = "#/plans"; return; }
+  if (needsToefl && !hasTrack("toefl") && !isTeacherAcc()) { toast("TOEFL tests are in the TOEFL preparation plan"); location.hash = "#/plans"; return; }
+  if (needsPrep && planRank() < 2) { toast(S.level ? "Choose IELTS or TOEFL preparation to open your course" : "Take the free placement test first"); location.hash = S.level ? "#/plans" : "#/test"; return; }
   if (NEEDS_LEVEL.includes(r) && !S.level) { toast("Take the placement test first"); location.hash = "#/test"; return; }
   updateTop();
   (ROUTES[r] || viewHome)(p);

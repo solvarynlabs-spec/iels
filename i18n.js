@@ -580,3 +580,61 @@ I18N_PATTERNS.ar.push(
   I18N_PATTERNS.fr = I18N_PATTERNS.fr || [];
   P.fr.forEach(p => I18N_PATTERNS.fr.unshift(p)); P.ar.forEach(p => I18N_PATTERNS.ar.unshift(p));
 })();
+
+/* Test de niveau gratuit + offres IELTS / TOEFL séparées */
+(() => {
+  const T = [
+    ["IELTS preparation", "Préparation IELTS", "التحضير لـ IELTS"], ["TOEFL preparation", "Préparation TOEFL", "التحضير لـ TOEFL"],
+    ["Prepare for IELTS at your level", "Préparez l'IELTS à votre niveau", "حضّر لاختبار IELTS حسب مستواك"],
+    ["Prepare for TOEFL iBT at your level", "Préparez le TOEFL iBT à votre niveau", "حضّر لاختبار TOEFL iBT حسب مستواك"],
+    ["5 full IELTS tests, timed like the real exam", "5 tests IELTS complets, chronométrés comme le vrai examen", "5 اختبارات IELTS كاملة بتوقيت الامتحان الحقيقي"],
+    ["2 full TOEFL iBT tests (2026 format)", "2 tests TOEFL iBT complets (format 2026)", "اختباران كاملان لـ TOEFL iBT (صيغة 2026)"],
+    ["Your score out of 120 and CEFR level", "Votre score sur 120 et votre niveau CECRL", "نتيجتك من 120 ومستواك حسب الإطار الأوروبي"],
+    ["Study book, dashboard and weekly plan", "Livre d'étude, tableau de bord et plan hebdomadaire", "كتاب دراسة ولوحة متابعة وخطة أسبوعية"],
+    ["IELTS and TOEFL, with expert correctors", "IELTS et TOEFL, avec des correcteurs experts", "IELTS وTOEFL مع مصححين خبراء"],
+    ["IELTS preparation and TOEFL preparation", "Préparation IELTS et préparation TOEFL", "التحضير لـ IELTS والتحضير لـ TOEFL"],
+    ["Placement test", "Test de niveau", "اختبار تحديد المستوى"], ["Know your level before you pay", "Connaissez votre niveau avant de payer", "اعرف مستواك قبل أن تدفع"],
+    ["Just create your account", "Il suffit de créer votre compte", "يكفي إنشاء حسابك"],
+    ["Quick test: grammar, vocabulary, reading and listening", "Test rapide : grammaire, vocabulaire, lecture et écoute", "اختبار سريع: القواعد والمفردات والقراءة والاستماع"],
+    ["Your estimated IELTS band and CEFR level", "Votre note IELTS estimée et votre niveau CECRL", "علامتك التقديرية في IELTS ومستواك الأوروبي"],
+    ["Your strongest and weakest skills", "Vos points forts et vos points faibles", "مهاراتك الأقوى والأضعف"],
+    ["Your improvement plan", "Votre plan de progression", "خطة تحسين مستواك"],
+    ["Take the free test", "Passer le test gratuit", "اجتز الاختبار المجاني"], ["Done · see my result", "Fait · voir mon résultat", "تم · عرض نتيجتي"],
+    ["Start the free test", "Commencer le test gratuit", "ابدأ الاختبار المجاني"], ["Free placement test", "Test de niveau gratuit", "اختبار تحديد المستوى المجاني"],
+    ["Unlock with IELTS preparation", "Débloquer avec la préparation IELTS", "افتحه مع التحضير لـ IELTS"],
+    ["Full IELTS tests", "Tests IELTS complets", "اختبارات IELTS الكاملة"],
+    ["The placement test is free. Once you know your level, choose the exam you are preparing for — IELTS or TOEFL iBT — and your course opens at your level. A monthly subscription in dinars, with no commitment.",
+      "Le test de niveau est gratuit. Une fois votre niveau connu, choisissez l'examen que vous préparez — IELTS ou TOEFL iBT — et votre cours s'ouvre à votre niveau. Un abonnement mensuel en dinars, sans engagement.",
+      "اختبار تحديد المستوى مجاني. بعد معرفة مستواك، اختر الامتحان الذي تحضّر له — IELTS أو TOEFL iBT — ويُفتح لك الدرس حسب مستواك. اشتراك شهري بالدينار ودون التزام."],
+    ["Step 1 is free:", "L'étape 1 est gratuite :", "الخطوة الأولى مجانية:"], ["take the placement test to know your level.", "passez le test de niveau pour connaître votre niveau.", "اجتز اختبار تحديد المستوى لمعرفة مستواك."],
+    ["Take the free test →", "Passer le test gratuit →", "اجتز الاختبار المجاني ←"], ["See my result →", "Voir mon résultat →", "عرض نتيجتي ←"], ["Your level:", "Votre niveau :", "مستواك:"],
+    ["About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in the TOEFL preparation and Premium plans.", "Environ 1 h 30 · activez le son · micro nécessaire pour l'Expression orale. Inclus dans les offres Préparation TOEFL et Premium.", "حوالي ساعة ونصف · شغّل الصوت · الميكروفون ضروري للتحدث. متوفر في باقتي التحضير لـ TOEFL وPremium."],
+    ["Take the test now →", "Passer le test maintenant →", "اجتز الاختبار الآن ←"], ["Open my course →", "Ouvrir mon cours →", "افتح درسي ←"],
+    ["DA · free", "DA · gratuit", "دج · مجانًا"], ["Switch", "Changer", "تغيير"], ["placement test", "test de niveau", "اختبار تحديد المستوى"], ["for the placement test", "pour le test de niveau", "لاختبار تحديد المستوى"],
+    ["A free placement test, then monthly plans in dinars.", "Un test de niveau gratuit, puis des abonnements mensuels en dinars.", "اختبار تحديد مستوى مجاني، ثم اشتراكات شهرية بالدينار."],
+    ["Linguora is a monthly subscription paid in dinars (CIB or Edahabia), with no commitment. The placement test is free; then IELTS preparation or TOEFL preparation costs 2,500 DA a month.",
+      "Linguora est un abonnement mensuel payé en dinars (CIB ou Edahabia), sans engagement. Le test de niveau est gratuit ; ensuite la préparation IELTS ou la préparation TOEFL coûte 2 500 DA par mois.",
+      "Linguora اشتراك شهري يُدفع بالدينار (CIB أو الذهبية) دون التزام. اختبار تحديد المستوى مجاني، ثم يكلّف التحضير لـ IELTS أو لـ TOEFL 2500 دج شهريًا."],
+    ["The code unlocks your plan and the course for your level opens. Not taken the free placement test yet? Take it first.",
+      "Le code débloque votre offre et le cours de votre niveau s'ouvre. Pas encore passé le test de niveau gratuit ? Passez-le d'abord.",
+      "يفتح الرمز باقتك ويُفتح درس مستواك. لم تجتز اختبار تحديد المستوى المجاني بعد؟ اجتزه أولًا."],
+    ["You know your level. Now prepare for your exam at level", "Vous connaissez votre niveau. Préparez maintenant votre examen au niveau", "عرفت مستواك. حضّر الآن لامتحانك في المستوى"],
+    ["TOEFL iBT", "TOEFL iBT", "TOEFL iBT"],
+    ["The two TOEFL iBT practice tests (2026 format) are in the TOEFL preparation and Premium plans.", "Les deux tests TOEFL iBT (format 2026) sont inclus dans les offres Préparation TOEFL et Premium.", "اختبارا TOEFL iBT (صيغة 2026) متوفران في باقتي التحضير لـ TOEFL وPremium."],
+    ["See the plans", "Voir les offres", "عرض الباقات"],
+    ["TOEFL tests are in the TOEFL preparation plan", "Les tests TOEFL sont dans l'offre Préparation TOEFL", "اختبارات TOEFL ضمن باقة التحضير لـ TOEFL"],
+    ["Full IELTS tests are in the IELTS preparation plan", "Les tests IELTS complets sont dans l'offre Préparation IELTS", "اختبارات IELTS الكاملة ضمن باقة التحضير لـ IELTS"],
+    ["Choose IELTS or TOEFL preparation to open your course", "Choisissez la préparation IELTS ou TOEFL pour ouvrir votre cours", "اختر التحضير لـ IELTS أو TOEFL لفتح درسك"],
+    ["Take the free placement test first", "Passez d'abord le test de niveau gratuit", "اجتز أولًا اختبار تحديد المستوى المجاني"]
+  ];
+  T.forEach(([en, fr, ar]) => { I18N.fr[en] = fr; I18N.ar[en] = ar; });
+  const P = {
+    fr: [[/^You know your level\. Now prepare for your exam at level (\w+)\.$/, "Vous connaissez votre niveau. Préparez maintenant votre examen au niveau $1."], [/^Full IELTS tests · IELTS preparation plan$/, "Tests IELTS complets · offre Préparation IELTS"],
+      [/^Choose IELTS or TOEFL preparation to open your (\w+) course: 72 corrected exercises, full mock tests in the real format, your study book and a weekly plan\.$/, "Choisissez la préparation IELTS ou TOEFL pour ouvrir votre cours $1 : 72 exercices corrigés, des examens blancs au vrai format, votre livre d'étude et un plan hebdomadaire."],
+      [/^(IELTS|TOEFL) preparation · (.+) \/ month$/, "Préparation $1 · $2 / mois"], [/^Switch · (.+)$/, "Changer · $1"], [/^Upgrade · (.+)$/, "Passer à cette offre · $1"]],
+    ar: [[/^You know your level\. Now prepare for your exam at level (\w+)\.$/, "عرفت مستواك. حضّر الآن لامتحانك في المستوى $1."], [/^Full IELTS tests · IELTS preparation plan$/, "اختبارات IELTS الكاملة · باقة التحضير لـ IELTS"],
+      [/^Choose IELTS or TOEFL preparation to open your (\w+) course: 72 corrected exercises, full mock tests in the real format, your study book and a weekly plan\.$/, "اختر التحضير لـ IELTS أو TOEFL لفتح درس المستوى $1: 72 تمرينًا مصحّحًا، واختبارات تجريبية بالصيغة الحقيقية، وكتاب الدراسة، وخطة أسبوعية."],
+      [/^(IELTS|TOEFL) preparation · (.+) \/ month$/, "التحضير لـ $1 · $2 / شهر"], [/^Switch · (.+)$/, "تغيير · $1"], [/^Upgrade · (.+)$/, "ترقية · $1"]]
+  };
+  P.fr.forEach(p => I18N_PATTERNS.fr.unshift(p)); P.ar.forEach(p => I18N_PATTERNS.ar.unshift(p));
+})();

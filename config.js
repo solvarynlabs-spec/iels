@@ -28,21 +28,24 @@ const PREMIUM_CONFIG = {
 
 /* =========================================================
    OFFRES (page de paiement après la création du compte)
-   rank : 1 = test de niveau seulement, 2 = préparation de son niveau, 3 = préparation + professeur
+   Le test de niveau rapide est GRATUIT. rank 2 = préparation IELTS ou TOEFL (tracks), 3 = les deux + professeur
    Change les prix ici. Les codes d'activation de chaque offre sont dans codes-PRIVES-ielts.txt
    (jamais publié) ; ici il n'y a que leurs empreintes SHA-256.
    Les codes Premium existants (codeHashes ci-dessus) activent l'offre « Prep + Teacher ».
    ========================================================= */
 const PLANS = [
-  { id: "level", rank: 1, name: "Diagnostic", price: 1500, tagline: "Know your IELTS and TOEFL level",
-    features: ["IELTS placement test and 5 full timed tests", "TOEFL iBT: 2 full practice tests (2026 format)", "Your band for each skill", "Instant Writing analysis"],
+  { id: "ielts", rank: 2, tracks: ["ielts"], name: "IELTS preparation", price: 2500, tagline: "Prepare for IELTS at your level", best: true,
+    features: ["Full course at your level: 72 corrected exercises", "The four skills, grammar and vocabulary", "5 full IELTS tests, timed like the real exam", "Instant Writing analysis", "Study book, dashboard and weekly plan"],
     codeHashes: [] },
-  { id: "prep", rank: 2, name: "Full preparation", price: 2500, tagline: "Find your level, then train every day", best: true,
-    features: ["Everything in Diagnostic", "Full course at your level: 72 corrected exercises", "The four skills, grammar and vocabulary", "Study book for your level", "Dashboard and weekly study plan"],
+  { id: "toefl", rank: 2, tracks: ["toefl"], name: "TOEFL preparation", price: 2500, tagline: "Prepare for TOEFL iBT at your level",
+    features: ["Full course at your level: 72 corrected exercises", "The four skills, grammar and vocabulary", "2 full TOEFL iBT tests (2026 format)", "Your score out of 120 and CEFR level", "Study book, dashboard and weekly plan"],
     codeHashes: [] },
-  { id: "premium", rank: 3, name: "Premium + Expert", price: 3000, tagline: "The full course with expert correctors",
-    features: ["Everything in Full preparation", "Writing essays corrected by an expert", "Speaking recordings assessed by an expert", "Personal advice and messages with your corrector"],
-    codeHashes: [] }
+  { id: "premium", rank: 3, tracks: ["ielts", "toefl"], name: "Premium + Expert", price: 3000, tagline: "IELTS and TOEFL, with expert correctors",
+    features: ["IELTS preparation and TOEFL preparation", "Writing essays corrected by an expert", "Speaking recordings assessed by an expert", "Personal advice and messages with your corrector"],
+    codeHashes: [] },
+  // Anciennes offres : plus vendues, gardées pour les élèves qui les ont déjà
+  { id: "prep", rank: 2, tracks: ["ielts", "toefl"], name: "Full preparation", price: 2500, hidden: true, tagline: "", features: [], codeHashes: [] },
+  { id: "level", rank: 1, tracks: ["ielts", "toefl"], name: "Diagnostic", price: 1500, hidden: true, tagline: "", features: [], codeHashes: [] }
 ];
 
 /* =========================================================

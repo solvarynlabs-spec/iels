@@ -6,12 +6,18 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 const GOOGLE_CLIENT_ID = "244682237571-eoe9ni7aobshloth5c1ss3kdlvnphtat.apps.googleusercontent.com";
 const ALLOWED_ORIGINS = ["https://solvarynlabs-spec.github.io", "http://localhost:8080", "http://localhost:5500"];
 const SESSION_DAYS = 30;
-const PLAN_RANK: Record<string, number> = { level: 1, prep: 2, premium: 3 };
+const PLAN_RANK: Record<string, number> = { level: 1, prep: 2, ielts: 2, toefl: 2, premium: 3 };
+// Le test de niveau rapide est gratuit. Offres vendues : préparation IELTS, préparation TOEFL, Premium (les deux + expert).
+// « level » et « prep » sont les anciennes offres : gardées pour les élèves qui les ont, plus vendues.
+const SELLABLE_PLANS = ["ielts", "toefl", "premium"];
+const PLAN_TRACKS: Record<string, string[]> = { level: ["ielts", "toefl"], prep: ["ielts", "toefl"], ielts: ["ielts"], toefl: ["toefl"], premium: ["ielts", "toefl"] };
+// l'offre a contient-elle déjà tout ce que donne l'offre b ?
+const covers = (a: string, b: string) => (PLAN_RANK[a] || 0) >= (PLAN_RANK[b] || 0) && (PLAN_TRACKS[b] || []).every(t => (PLAN_TRACKS[a] || []).includes(t));
 
 const SITE = "https://solvarynlabs-spec.github.io/iels/";
 // Prix en DA (les mêmes que config.js). Le serveur calcule toujours le montant lui-même.
 const PRICES: Record<string, Record<string, number>> = {
-  plan: { level: 1500, prep: 2500, premium: 3000 }, // par mois
+  plan: { ielts: 2500, toefl: 2500, premium: 3000, level: 1500, prep: 2500 }, // par mois
   live: { "1": 2000, "4": 7000, "8": 12000 },
   teacher: { "1": 3000, "3": 8000, "12": 28000 }
 };
@@ -103,7 +109,7 @@ async function applyGrant(uid: string, kind: string, value: string, source: stri
     else {
       // abonnement d'un mois : prolongé si même offre encore active, sinon un mois à partir d'aujourd'hui
       const cur = effPlan(p), same = cur === value && p.plan_until;
-      if (cur && !p.plan_until && (PLAN_RANK[cur] || 0) >= (PLAN_RANK[value] || 0)) { /* offre sans limite déjà meilleure */ }
+      if (cur && !p.plan_until && covers(cur, value)) { /* offre sans limite déjà meilleure */ }
       else { upd.plan = value; upd.plan_until = addMonths(same ? new Date(p.plan_until) : new Date(), 1); if (!same) upd.plan_since = new Date().toISOString(); }
     }
   } else if (kind === "live") {
@@ -114,16 +120,16 @@ async function applyGrant(uid: string, kind: string, value: string, source: stri
     upd.teacher_until = base.toISOString(); upd.teacher_status = "active";
     if (p.role !== "admin") upd.role = "teacher";
   }
-  // parrainage : le premier achat du filleul offre un mois au parrain (sur son offre, ou « Know my level » s'il n'en a pas)
+  // parrainage : le premier achat du filleul offre un mois au parrain (sur son offre, ou « IELTS preparation » s'il n'en a pas)
   if (p.referred_by && !p.ref_rewarded && source !== "admin") {
     upd.ref_rewarded = true;
     const { data: r } = await db.from("profiles").select("id, plan, plan_until").eq("id", p.referred_by).maybeSingle();
     if (r) {
       const cur = effPlan(r);
       if (!(cur && !r.plan_until)) {
-        await db.from("profiles").update({ plan: cur || "level", plan_until: addMonths(cur ? new Date(r.plan_until) : new Date(), REFERRAL_MONTHS), ...(cur ? {} : { plan_since: new Date().toISOString() }) }).eq("id", r.id);
+        await db.from("profiles").update({ plan: cur || "ielts", plan_until: addMonths(cur ? new Date(r.plan_until) : new Date(), REFERRAL_MONTHS), ...(cur ? {} : { plan_since: new Date().toISOString() }) }).eq("id", r.id);
       }
-      await db.from("grants").insert({ user_id: r.id, kind: "plan", value: cur || "level", granted_by: "referral", note: REFERRAL_MONTHS + " month · friend: " + (p.name || p.email) });
+      await db.from("grants").insert({ user_id: r.id, kind: "plan", value: cur || "ielts", granted_by: "referral", note: REFERRAL_MONTHS + " month · friend: " + (p.name || p.email) });
     }
   }
   const { data: np } = Object.keys(upd).length ? await db.from("profiles").update(upd).eq("id", uid).select("*").single() : { data: p };
@@ -395,7 +401,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
 
   async createOrder({ uid, body }) {
     const kind = clean(body.kind, 10), value = clean(body.value, 10);
-    const base = kind === "live" ? 0 : priceOf(kind, value); // les cours en direct ne sont plus vendus
+    const base = kind === "live" || (kind === "plan" && !SELLABLE_PLANS.includes(value)) ? 0 : priceOf(kind, value); // les cours en direct ne sont plus vendus
     if (!base) fail(400, "Unknown offer.");
     let amount = base, promo: string | null = null;
     if (body.promo) {
@@ -606,7 +612,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
     return {
       users: u.length, students: u.filter(x => x.role === "student").length, teachers: u.filter(x => x.role === "teacher").length,
       teachersPending: u.filter(x => x.role === "teacher" && x.teacher_status === "pending").length, admins: u.filter(x => x.role === "admin").length,
-      plans: { level: u.filter(x => effPlan(x) === "level").length, prep: u.filter(x => effPlan(x) === "prep").length, premium: u.filter(x => effPlan(x) === "premium").length },
+      plans: Object.fromEntries(Object.keys(PLAN_RANK).map(k => [k, u.filter(x => effPlan(x) === k).length])),
       newThisWeek: u.filter(x => now - new Date(x.created_at).getTime() < 7 * day).length,
       activeToday: u.filter(x => now - new Date(x.last_seen).getTime() < day).length,
       bookingsActive, bookingsDone, openRequests: openReq, codeStats
