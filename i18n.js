@@ -4258,3 +4258,17 @@ I18N_PATTERNS.ar.push(
   // monnaie en arabe
   I18N_PATTERNS.ar.push([/^(.*?)(\d[\d  ]*) DA(.*)$/, (m, a, n, b) => a + n + " دج" + b]);
 })();
+/* Accès gratuit */
+(() => {
+  [["Linguora is free. Create your account with Google and use everything: the placement test, the course at your level, the IELTS and TOEFL mock tests and expert correction.",
+    "Linguora est gratuit. Créez votre compte avec Google et utilisez tout : le test de niveau, le cours à votre niveau, les examens blancs IELTS et TOEFL et la correction par un expert.",
+    "Linguora مجاني. أنشئ حسابك عبر Google واستعمل كل شيء: اختبار تحديد المستوى، والدروس حسب مستواك، والاختبارات التجريبية لـ IELTS وTOEFL، وتصحيح الخبير."],
+   ["Free for every student: you only need an account.", "Gratuit pour tous les élèves : il suffit d'un compte.", "مجاني لكل الطلاب: يكفي إنشاء حساب."],
+   ["The human touch", "La touche humaine", "اللمسة الإنسانية"],
+   ["Partner correctors and experts correct your essays and recordings in detail, with a band and personal advice for your next attempt.", "Des correcteurs partenaires et des experts corrigent en détail vos essais et vos enregistrements, avec une note et des conseils personnels pour votre prochaine tentative.", "يصحّح مصحّحون شركاء وخبراء مقالاتك وتسجيلاتك بالتفصيل، مع علامة ونصائح شخصية لمحاولتك القادمة."],
+   ["Send an essay", "Envoyer un essai", "أرسل مقالًا"], ["Create my free account", "Créer mon compte gratuit", "أنشئ حسابي المجاني"],
+   ["Free with your Linguora account.", "Gratuit avec votre compte Linguora.", "مجاني مع حسابك في Linguora."],
+   ["About 1 h 30 · turn your sound on · microphone needed for Speaking. Free with your Linguora account.", "Environ 1 h 30 · activez le son · micro nécessaire pour l'Expression orale. Gratuit avec votre compte Linguora.", "حوالي ساعة ونصف · شغّل الصوت · الميكروفون ضروري للتحدث. مجاني مع حسابك في Linguora."],
+   ["Access", "Accès", "الوصول"], ["Free · everything included", "Gratuit · tout est inclus", "مجاني · كل شيء متاح"], ["IELTS and TOEFL →", "IELTS et TOEFL →", "IELTS وTOEFL ←"]
+  ].forEach(([en, fr, ar]) => { I18N.fr[en] = fr; I18N.ar[en] = ar; });
+})();

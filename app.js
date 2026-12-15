@@ -260,7 +260,7 @@ function updateTop() {
       ${link("toefl", "target", "TOEFL iBT", null, "#0f6fb5")}
       ${link("rank", "trophy", "Weekly ranking", null, "#f59e0b")}
       ${link("teacher", "pen", "Expert correction", null, "#f47b20")}
-      ${link("plans", "star", planRank() ? "My plan" : "Plans", null, "#f47b20")}
+      ${isFree() ? "" : link("plans", "star", planRank() ? "My plan" : "Plans", null, "#f47b20")}
       <div class="side-label">${L.id} modules</div>
       ${MODULES.map(m => link(m.route, m.icon, m.name, m.key, m.color)).join("")}
       <div class="side-level">
@@ -280,7 +280,7 @@ function updateTop() {
     $("#sidebar").innerHTML = "";
     const onHome = route === "";
     $("#topbar").innerHTML = `${brandHTML}
-      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="toefl" class="nav-toefl">TOEFL <em>new</em></button>${isAdmin() ? `<button data-go="admin">Admin</button>` : ""}<button data-go="plans" class="nav-premium">Plans</button></nav>
+      <nav class="pubnav">${onHome ? [["format", "The exam"], ["score", "Score calculator"], ["criteres", "Criteria"], ["modules", "Practice"], ["faq", "FAQ"]].map(([id, n]) => `<button data-scroll="${id}">${n}</button>`).join("") : `<button data-go="">Home</button>`}<button data-go="books">Books</button><button data-go="about">About</button><button data-go="toefl" class="nav-toefl">TOEFL <em>new</em></button>${isAdmin() ? `<button data-go="admin">Admin</button>` : ""}${isFree() ? "" : `<button data-go="plans" class="nav-premium">Plans</button>`}</nav>
       <div class="top-actions">${themeBtn}${fbUser ? `<a class="avatar" href="#/account" title="My account">${initials(fbUser.displayName || fbUser.email)}</a>` : `<a class="btn btn-ghost btn-sm auth-link" href="#/login">Log in</a>`}
         ${S.level ? `<a class="btn btn-dark btn-sm" href="#/dashboard">My dashboard ${ic("arrow", "sm arrow")}</a>` : route === "test" ? "" : `<a class="btn btn-primary btn-sm" href="#/test">Take the test ${ic("arrow", "sm arrow")}</a>`}
       </div>`;
@@ -725,7 +725,7 @@ function viewHome() {
     ["How long does it take to improve by half a band?", "It depends on your starting level and how much you study. The higher you go, the longer it takes: moving from 6.5 to 7 usually needs more work than from 5 to 5.5. Regular daily practice works better than long, occasional sessions."],
     ["Which section loses candidates the most marks?", "For most candidates it is Writing: no overview in Task 1, an unclear position in Task 2, and repeated errors (articles, plurals, prepositions). The Toolkit explains them in detail."],
     ["Does Speaking practice work in every browser?", "Voice recording works everywhere. Automatic transcription works in Chrome and Edge."],
-    ["How much does it cost?", "Linguora is a monthly subscription paid in dinars (CIB or Edahabia), with no commitment. The placement test is free; then IELTS preparation or TOEFL preparation costs 2,500 DA a month."],
+    ["How much does it cost?", "Linguora is free. Create your account with Google and use everything: the placement test, the course at your level, the IELTS and TOEFL mock tests and expert correction."],
     ["Can I get explanations in Arabic or French?", "Yes. Use the 🌐 menu at the top to show the interface in English, French or Arabic. The exam content itself stays in English, like the real test."]
   ];
   app.innerHTML = `
@@ -2269,7 +2269,7 @@ function linguoraSectionsHTML() {
     <section class="sec lg-barriers" id="why">
       <div class="sec-head reveal"><span class="eyebrow">Why Linguora</span><h2>Three walls between Algerian learners and their score</h2><p>Linguora was designed to break each of them.</p></div>
       <div class="bar-grid">
-        ${[["01", "Cost and difficulty", "The scores needed to pass are hard to reach, and preparation is a heavy budget for a student.", "A free placement test, then monthly plans in dinars."],
+        ${[["01", "Cost and difficulty", "The scores needed to pass are hard to reach, and preparation is a heavy budget for a student.", "Free for every student: you only need an account."],
            ["02", "Options that don't fit", "Global platforms are priced in dollars and explained in English only; local centres are expensive and often lack a structured method.", "A structured course, with the interface in English, French or Arabic."],
            ["03", "No feedback", "Candidates lose most of their points in Writing and Speaking, because nobody guides them or corrects their mistakes.", "Instant automatic analysis, plus corrections by Linguora experts."]]
           .map(([n, t, d, f], i) => `<article class="bar-card reveal" style="--d:${i * .1}s"><span class="bar-n">${n}</span><h3>${t}</h3><p>${d}</p><div class="bar-fix"><b>Linguora</b>${f}</div></article>`).join("")}
@@ -2304,7 +2304,7 @@ function linguoraSectionsHTML() {
       <div class="sec-head center reveal"><span class="eyebrow">Hybrid feedback</span><h2>Cracking the two hardest skills</h2><p>Speaking and Writing are where candidates lose the most points, because nobody guides them. Linguora combines two kinds of feedback.</p></div>
       <div class="hyb-grid">
         <article class="hyb-card reveal from-left"><span class="hyb-tag">Automatic · every day</span><h3>Instant correction</h3><p>Your Writing is analysed straight away on the four official criteria, and your Speaking is transcribed with your speed and hesitations measured — so you can practise every day.</p><a href="#/writing" class="link-arrow">Try Writing ${ic("arrow", "sm")}</a></article>
-        <article class="hyb-card human reveal from-right"><span class="hyb-tag">Premium · the human touch</span><h3>Linguora experts</h3><p>In the Premium plan, partner correctors and experts correct your essays and recordings in detail, with a band and personal advice for your next attempt.</p><a href="#/plans" class="link-arrow">See Premium ${ic("arrow", "sm")}</a></article>
+        <article class="hyb-card human reveal from-right"><span class="hyb-tag">The human touch</span><h3>Linguora experts</h3><p>Partner correctors and experts correct your essays and recordings in detail, with a band and personal advice for your next attempt.</p><a href="#/teacher/writing" class="link-arrow">Send an essay ${ic("arrow", "sm")}</a></article>
       </div>
     </section>
 
@@ -2488,10 +2488,11 @@ const PC = typeof PREMIUM_CONFIG !== "undefined" ? PREMIUM_CONFIG : { price: 500
 const PLAN_LIST = typeof PLANS !== "undefined" ? PLANS : [];
 const planOf = id => PLAN_LIST.find(p => p.id === id);
 // Rang de l'offre active : 0 = aucune, 1 = niveau, 2 = préparation, 3 = préparation + professeur
-const planRank = () => S.ownerTest || isAdmin() ? 3 : PROFILE && planOf(PROFILE.plan) ? planOf(PROFILE.plan).rank : 0;
+const isFree = () => typeof FREE_ACCESS !== "undefined" && FREE_ACCESS;
+const planRank = () => S.ownerTest || isAdmin() || (isFree() && (PROFILE || fbUser)) ? 3 : PROFILE && planOf(PROFILE.plan) ? planOf(PROFILE.plan).rank : 0;
 const isPremium = () => planRank() >= 3;
 // Parcours payés : "ielts" (5 tests IELTS complets) et/ou "toefl" (tests TOEFL iBT). Le test de niveau rapide est gratuit.
-const hasTrack = t => S.ownerTest || isAdmin() ? true : !!(PROFILE && planOf(PROFILE.plan) && (planOf(PROFILE.plan).tracks || []).includes(t));
+const hasTrack = t => S.ownerTest || isAdmin() || (isFree() && (PROFILE || fbUser)) ? true : !!(PROFILE && planOf(PROFILE.plan) && (planOf(PROFILE.plan).tracks || []).includes(t));
 const offerOf = id => planOf(id);
 const money = n => `${Number(n).toLocaleString("fr-FR").replace(/\s/g, " ")} ${PC.currency}`;
 const priceTxt = () => `${PC.price.toLocaleString("fr-FR").replace(/ /g, " ")} ${PC.currency}`;
@@ -3011,8 +3012,8 @@ function viewAccount() {
     ${isTeacherAcc() ? `<div class="pay-back" style="margin-top:18px"><b>Teacher account · ${PROFILE.teacher_active ? "active until " + new Date(PROFILE.teacher_until).toLocaleDateString("en-GB") : PROFILE.teacher_status === "pending" ? "waiting for your subscription" : PROFILE.teacher_status}</b><span><a href="#/teach">Open my teacher space →</a></span></div>` : ""}
     <div class="grid grid-3" style="margin-top:20px">
       <div class="card acc-stat"><small>Level</small><b>${L ? L.id + " · " + L.name : "Not tested yet"}</b>${L ? `<a href="#/dashboard">Open my dashboard →</a>` : `<a href="#/test">Take the placement test →</a>`}</div>
-      <div class="card acc-stat"><small>My plan</small><b>${planRank() ? esc((planOf(PROFILE.plan) || { name: isAdmin() ? "Admin · everything" : "—" }).name) : "No plan yet"}</b><a href="#/plans">${planRank() ? "See the plans →" : "Choose a plan →"}</a></div>
-      <div class="card acc-stat"><small>Plan valid until</small><b>${PROFILE.plan && PROFILE.plan_until ? new Date(PROFILE.plan_until).toLocaleDateString("en-GB") : PROFILE.plan ? "No end date" : PROFILE.plan_expired ? "Expired" : "—"}</b><a href="#/plans">${PROFILE.plan_expired && !PROFILE.plan ? "Renew my plan →" : "See the plans →"}</a></div>
+      ${isFree() ? `<div class="card acc-stat"><small>Access</small><b>Free · everything included</b><a href="#/toefl">IELTS and TOEFL →</a></div>` : `      <div class="card acc-stat"><small>My plan</small><b>${planRank() ? esc((planOf(PROFILE.plan) || { name: isAdmin() ? "Admin · everything" : "—" }).name) : "No plan yet"}</b><a href="#/plans">${planRank() ? "See the plans →" : "Choose a plan →"}</a></div>
+      <div class="card acc-stat"><small>Plan valid until</small><b>${PROFILE.plan && PROFILE.plan_until ? new Date(PROFILE.plan_until).toLocaleDateString("en-GB") : PROFILE.plan ? "No end date" : PROFILE.plan_expired ? "Expired" : "—"}</b><a href="#/plans">${PROFILE.plan_expired && !PROFILE.plan ? "Renew my plan →" : "See the plans →"}</a></div>`}
     </div>
     <p class="small muted" style="margin-top:16px">Your level, scores and progress are saved in your account and loaded on every device where you log in.${lastSync ? " Last saved " + lastSync.toLocaleTimeString("en-GB") + "." : ""}</p>
     <div class="grid grid-2 acc-tools">
@@ -3310,6 +3311,7 @@ async function fillSchool(box) {
 
 // ---------- 3. Rappel : fin de l'abonnement mensuel ----------
 function checkReminders() {
+  if (isFree()) return;
   let bar = $("#classBar");
   const until = PROFILE && PROFILE.plan && PROFILE.plan_until ? new Date(PROFILE.plan_until).getTime() : 0;
   const days = until ? Math.ceil((until - Date.now()) / 864e5) : 99;
@@ -3364,7 +3366,7 @@ function adminSales(body) {
 // ---------- 1. Admin : commandes ----------
 function adminOrdersTab(body) {
   api("adminOrders").then(({ orders }) => {
-    body.innerHTML = `<p class="muted small">Online payments. Paid orders are activated automatically. If a student paid but the order stays "pending", check the SofizPay receipt, then click "Mark as paid".</p>` + (orders.length ? `<div class="a-table-wrap"><table class="a-table"><thead><tr><th>Date</th><th>Reference</th><th>Student</th><th>Offer</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>
+    body.innerHTML = `<p class="muted small">Online payments. Paid orders are activated automatically. If a student paid but the order stays "pending", check the payment receipt, then click "Mark as paid".</p>` + (orders.length ? `<div class="a-table-wrap"><table class="a-table"><thead><tr><th>Date</th><th>Reference</th><th>Student</th><th>Offer</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody>
       ${orders.map(o => `<tr><td><small>${new Date(o.created_at).toLocaleString("en-GB")}</small></td><td><code>${esc(o.id)}</code></td><td><b>${esc(o.name || "—")}</b><small>${esc(o.email || "")}</small></td><td>${esc(OFFER_NAMES[o.kind + ":" + o.value] || o.kind)}</td><td>${money(o.amount)}${o.promo ? `<small>promo ${esc(o.promo)}</small>` : ""}</td><td><span class="st ${o.status === "paid" ? "st-ok" : "st-wait"}">${esc(o.status)}</span>${o.source ? `<small>${esc(o.source)}</small>` : ""}</td><td>${o.status === "pending" ? `<button class="btn btn-ghost btn-sm" data-paid="${o.id}">Mark as paid</button>` : ""}</td></tr>`).join("")}
     </tbody></table></div>` : `<p class="muted">No online payment yet.</p>`);
     $$("[data-paid]").forEach(b => b.onclick = async () => {
@@ -3473,8 +3475,8 @@ function viewToefl() {
         <span class="eyebrow" style="color:#fff">New on Linguora</span>
         <h1 class="display">TOEFL iBT, the 2026 format.</h1>
         <p>Since 21 January 2026, the TOEFL iBT is shorter, with 12 new task types and scores from 1 to 6. Practise every task in real conditions, get your band for each section, and see your CEFR level and IELTS equivalent.</p>
-        <div class="row" style="margin-top:22px">${hasTrack("toefl") || isTeacherAcc() ? TOEFL_TESTS.map((tt, i) => `<a class="btn ${i ? "btn-outline-white" : "btn-white"} btn-lg" href="#/toefl-test/${tt.id}">${S.toeflDone && S.toeflDone[tt.id] ? "Retake" : "Start"} TOEFL test ${tt.id} ${ic("arrow", "arrow")}</a>`).join("") : `<a class="btn btn-white btn-lg" href="#/plans">TOEFL preparation · ${money(planOf("toefl").price)} / month ${ic("arrow", "arrow")}</a><a class="btn btn-outline-white btn-lg" href="#/test">Free placement test</a>`}</div>
-        <p class="small" style="opacity:.85;margin-top:14px">About 1 h 30 · turn your sound on · microphone needed for Speaking. Included in the TOEFL preparation and Premium plans.</p>
+        <div class="row" style="margin-top:22px">${hasTrack("toefl") || isTeacherAcc() ? TOEFL_TESTS.map((tt, i) => `<a class="btn ${i ? "btn-outline-white" : "btn-white"} btn-lg" href="#/toefl-test/${tt.id}">${S.toeflDone && S.toeflDone[tt.id] ? "Retake" : "Start"} TOEFL test ${tt.id} ${ic("arrow", "arrow")}</a>`).join("") : (isFree() ? `<a class="btn btn-white btn-lg" href="#/signup">Create my free account ${ic("arrow", "arrow")}</a>` : `<a class="btn btn-white btn-lg" href="#/plans">TOEFL preparation · ${money(planOf("toefl").price)} / month ${ic("arrow", "arrow")}</a>`) + `<a class="btn btn-outline-white btn-lg" href="#/test">Free placement test</a>`}</div>
+        <p class="small" style="opacity:.85;margin-top:14px">About 1 h 30 · turn your sound on · microphone needed for Speaking. ${isFree() ? "Free with your Linguora account." : "Included in the TOEFL preparation and Premium plans."}</p>
       </div>
       <div class="toefl-score-card">
         <small>${last ? "Your last TOEFL result" : "Example result"}</small>
@@ -3732,6 +3734,7 @@ function render() {
   if (r === "admin" && !PROFILE) { location.hash = "#/adminlogin"; return; }
   if (r === "messages") { location.hash = PROFILE ? homeForRole() : "#/"; return; } // la messagerie a été retirée
   if (["rank"].includes(r) && !PROFILE) { toast("Log in first"); location.hash = "#/login"; return; }
+  if (isFree() && ["plans", "premium", "live"].includes(r)) { location.hash = fbUser ? homeForRole() : "#/signup"; return; } // accès gratuit : plus de page d'offres
   if (r === "live") { location.hash = "#/plans"; return; } // les cours en direct ont été retirés
   if ((needsTest || needsPrep) && !fbUser) { toast("Create your free account first"); location.hash = "#/signup"; return; }
   if (needsToefl && !hasTrack("toefl") && !isTeacherAcc()) { toast("TOEFL tests are in the TOEFL preparation plan"); location.hash = "#/plans"; return; }

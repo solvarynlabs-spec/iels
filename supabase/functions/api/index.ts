@@ -21,9 +21,8 @@ const PRICES: Record<string, Record<string, number>> = {
   live: { "1": 2000, "4": 7000, "8": 12000 },
   teacher: { "1": 3000, "3": 8000, "12": 28000 }
 };
-const SOFIZ_ACCOUNT = "GCBOEMS52WXFD2IC2YUJVQI74TTP3RBETE74TM6ZHGQL3R4B43RMMMKI";
-// Clé publique de SofizPay (kit officiel sofizpay-sdk-js) pour vérifier ses confirmations signées
-const SOFIZ_PUBLIC_KEY = `MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1N+bDPxpqeB9QB0affr/02aeRXAAnqHuLrgiUlVNdXtF7t+2w8pnEg+m9RRlc+4YEY6UyKTUjVe6k7v2p8JjUItk/fMNOEg/zY222EbqsKZ2mF4hzqgyJ3QHPXjZEEqABkbcYVv4ZyV2Wq0x0ykI+Hy/5YWKeah4RP2uEML1FlXGpuacnMXpW6n36dne3fUN+OzILGefeRpmpnSGO5+iJmpF2mRdKL3hs9WgaLSg6uQyrQuJA9xqcCpUmpNbIGYXN9QZxjdyRGnxivTE8awxTHV3WRcKrP2krz3ruRGF6yP6PVHEuPc0YDLsYjV5uhfs7JtIksNKhRRAQ16bAsj/9wIDAQAB`;
+// Accès gratuit : le paiement en ligne (SofizPay) est retiré. Tout élève connecté a accès à tout.
+const FREE_ACCESS = true;
 const REFERRAL_MONTHS = 1; // mois offert au parrain
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -138,27 +137,6 @@ async function applyGrant(uid: string, kind: string, value: string, source: stri
 }
 const priceOf = (kind: string, value: string) => (PRICES[kind] || {})[value] || 0;
 function refCodeFor(id: string) { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return "R" + h.toString(36).toUpperCase().slice(0, 6); }
-async function verifySofizSignature(message: string, sigUrlSafe: string) {
-  try {
-    const der = Uint8Array.from(atob(SOFIZ_PUBLIC_KEY), c => c.charCodeAt(0));
-    const k = await crypto.subtle.importKey("spki", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, fromB64u(sigUrlSafe), enc.encode(message));
-  } catch { return false; }
-}
-// Cherche sur le registre public de SofizPay (Stellar) un paiement reçu avec la référence de la commande
-async function findPaymentOnLedger(ref: string, amount: number) {
-  try {
-    const r = await fetch(`https://horizon.stellar.org/accounts/${SOFIZ_ACCOUNT}/payments?order=desc&limit=200&join=transactions`);
-    if (!r.ok) return null;
-    const j = await r.json();
-    for (const op of j._embedded?.records || []) {
-      if (op.to !== SOFIZ_ACCOUNT) continue;
-      const memo = String(op.transaction?.memo || "");
-      if (memo.toUpperCase().includes(ref) && Number(op.amount) >= amount * 0.99) return { tx: op.transaction_hash, amount: op.amount, memo };
-    }
-  } catch { /* registre indisponible */ }
-  return null;
-}
 async function markOrderPaid(o: any, source: string, raw: unknown) {
   const { data: upd } = await db.from("orders").update({ status: "paid", paid_at: new Date().toISOString(), source, raw }).eq("id", o.id).eq("status", "pending").select("*");
   if (!upd || !upd.length) return false; // déjà payée
@@ -357,7 +335,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
 
   async requestCorrection({ uid, body }) {
     const p = await getProfile(uid!);
-    if ((PLAN_RANK[effPlan(p)] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Premium plan.");
+    if (!FREE_ACCESS && (PLAN_RANK[effPlan(p)] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Premium plan.");
     const kind = body.kind === "speaking" ? "speaking" : "writing";
     const content = clean(body.content, 12000);
     const audio = body.audioPath ? clean(body.audioPath, 200) : null;
@@ -400,31 +378,15 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
     return { code, percent: pr.percent };
   },
 
-  async createOrder({ uid, body }) {
-    const kind = clean(body.kind, 10), value = clean(body.value, 10);
-    const base = kind === "live" || kind === "teacher" || (kind === "plan" && !SELLABLE_PLANS.includes(value)) ? 0 : priceOf(kind, value); // les cours en direct ne sont plus vendus
-    if (!base) fail(400, "Unknown offer.");
-    let amount = base, promo: string | null = null;
-    if (body.promo) {
-      const pc = await db.rpc("use_promo", { p_code: clean(body.promo, 30) });
-      if (pc.data) { promo = clean(body.promo, 30).toUpperCase(); amount = Math.round(base * (100 - pc.data) / 100); }
-    }
-    const ref = "P" + crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
-    await db.from("orders").insert({ id: ref, user_id: uid, kind, value, amount, promo });
-    const returnUrl = Deno.env.get("SUPABASE_URL") + "/functions/v1/api?pay=return&ref=" + ref;
-    return { ref, amount, base, promo, memo: "IELTS " + ref, returnUrl, account: SOFIZ_ACCOUNT };
+  async createOrder() {
+    return fail(400, "Online payment is turned off. Linguora is free.");
   },
 
   async checkOrder({ uid, body }) {
     const { data: o } = await db.from("orders").select("*").eq("id", clean(body.ref, 20)).eq("user_id", uid).maybeSingle();
     if (!o) fail(404, "Order not found.");
-    if (o.status === "pending") {
-      const pay = await findPaymentOnLedger(o.id, o.amount);
-      if (pay) await markOrderPaid(o, "ledger", pay);
-    }
-    const { data: o2 } = await db.from("orders").select("*").eq("id", o.id).single();
     const p = await getProfile(uid!);
-    return { order: o2, profile: publicProfile(p) };
+    return { order: o, profile: publicProfile(p) };
   },
 
   async myOrders({ uid }) {
@@ -447,7 +409,7 @@ const actions: Record<string, (c: Ctx) => Promise<unknown>> = {
   /* ----- enregistrements Speaking ----- */
   async uploadUrl({ uid, body }) {
     const p = await getProfile(uid!);
-    if ((PLAN_RANK[effPlan(p)] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Premium plan.");
+    if (!FREE_ACCESS && (PLAN_RANK[effPlan(p)] || 0) < 3 && p.role !== "admin") fail(403, "Teacher correction is in the Premium plan.");
     const ext = ["webm", "ogg", "mp3", "m4a", "wav", "mp4"].includes(String(body.ext)) ? body.ext : "webm";
     const path = `${uid}/${crypto.randomUUID()}.${ext}`;
     const { data, error } = await db.storage.from("recordings").createSignedUploadUrl(path);
@@ -688,24 +650,7 @@ Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const u = new URL(req.url);
   if (req.method === "GET" && u.searchParams.get("pay") === "return") {
-    const ref = (u.searchParams.get("ref") || "").toUpperCase().slice(0, 20);
-    let state = "pending";
-    try {
-      const { data: o } = await db.from("orders").select("*").eq("id", ref).maybeSingle();
-      if (o) {
-        const params = Object.fromEntries(u.searchParams.entries());
-        const message = params.message || "", sig = params.signature_url_safe || params.signature || "";
-        let ok = false, source = "";
-        if (o.status === "paid") { state = "paid"; }
-        else {
-          if (message && sig && message.toUpperCase().includes(ref) && await verifySofizSignature(message, sig)) { ok = true; source = "signature"; }
-          if (!ok) { const pay = await findPaymentOnLedger(ref, o.amount); if (pay) { ok = true; source = "ledger"; } }
-          if (ok && await markOrderPaid(o, source, params)) state = "paid";
-          else await db.from("orders").update({ raw: params }).eq("id", ref);
-        }
-      }
-    } catch (e) { console.error(e); }
-    return new Response(null, { status: 302, headers: { Location: `${SITE}#/plans/paid-${state}-${ref}` } });
+    return new Response(null, { status: 302, headers: { Location: SITE } }); // paiement en ligne retiré
   }
   const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
   try {

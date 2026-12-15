@@ -1,20 +1,14 @@
 /* =========================================================
    Linguora — RÉGLAGES (à modifier par Solvarynlabs)
    ========================================================= */
+/* Accès libre : tout est ouvert gratuitement (il suffit d'un compte). Le paiement en ligne est retiré. */
+const FREE_ACCESS = true;
+
 const PREMIUM_CONFIG = {
   // Prix affiché sur la page Premium
   price: 3000,
   currency: "DA",
   priceNote: "per month",
-
-  // Compte marchand SofizPay : ton adresse PUBLIQUE (commence par G). Elle peut être publiée sans risque.
-  // Ne mets JAMAIS ici une clé secrète (qui commence par S).
-  sofizpayAccount: "GCBOEMS52WXFD2IC2YUJVQI74TTP3RBETE74TM6ZHGQL3R4B43RMMMKI",
-  // Adresse SofizPay qui crée le paiement par carte CIB / Edahabia (d'après le kit officiel sofizpay-sdk-js).
-  sofizpayEndpoint: "https://www.sofizpay.com/make-cib-transaction/",
-
-  // (Optionnel) lien de paiement créé à la main dans ton espace SofizPay, utilisé seulement si le compte est vide.
-  sofizpayLink: "",
 
   // Contact pour envoyer le reçu et les corrections (laisse vide si tu ne veux pas l afficher).
   // WhatsApp : numéro au format international sans + ni espaces, ex. "213XXXXXXXXX"
